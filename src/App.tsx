@@ -235,7 +235,11 @@ export default function App() {
       />
 
       <main>
-        <Hero settings={data.settings} />
+        <Hero
+          settings={data.settings}
+          motorcycles={data.motorcycles}
+          onSelectMotorcycle={setSelectedMoto}
+        />
 
         <CatalogSection
           motorcycles={data.motorcycles}

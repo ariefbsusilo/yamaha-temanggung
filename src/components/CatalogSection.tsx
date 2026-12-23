@@ -162,8 +162,10 @@ export default function CatalogSection({
                     onClick={() => onSelectMotorcycle(moto)}
                   >
                     <img
-                      src={moto.image}
-                      alt={`Yamaha ${moto.name}`}
+                      key={activeColor?.image || moto.image}
+                      src={activeColor?.image || moto.image}
+                      alt={`Yamaha ${moto.name}${activeColor ? ` - ${activeColor.name}` : ''}`}
+                      className="moto-color-fade"
                       loading="lazy"
                     />
                     <div className="moto-top-overlay">

@@ -75,18 +75,24 @@ export default function MotorcycleModal({
           <div className="spec-modal-grid">
             <div>
               <div className="spec-image-wrap">
-                <img src={motorcycle.image} alt={`Yamaha ${motorcycle.name}`} />
+                <img
+                  key={activeColor?.image || motorcycle.image}
+                  src={activeColor?.image || motorcycle.image}
+                  alt={`Yamaha ${motorcycle.name}${activeColor ? ` - ${activeColor.name}` : ''}`}
+                  className="moto-color-fade"
+                />
               </div>
 
               {motorcycle.colors.length > 0 && (
                 <div style={{ marginTop: 18 }}>
                   <div className="field-label" style={{ marginBottom: 8 }}>
-                    <span>Pilihan Warna</span>
+                    <span>Pilihan Warna ({motorcycle.colors.length})</span>
                     <span style={{ color: 'var(--ink-primary)' }}>
                       {activeColor?.name}
+                      {activeColor?.variantName ? ` · ${activeColor.variantName}` : ''}
                     </span>
                   </div>
-                  <div className="swatches" style={{ gap: 10 }}>
+                  <div className="swatches" style={{ gap: 10, flexWrap: 'wrap' }}>
                     {motorcycle.colors.map((color, idx) => (
                       <button
                         key={color.name}

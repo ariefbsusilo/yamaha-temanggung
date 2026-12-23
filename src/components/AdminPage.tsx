@@ -1604,6 +1604,17 @@ export default function AdminPage({
                       >
                         <Trash2 size={15} color="var(--crimson)" />
                       </button>
+                      <input
+                        className="input mono"
+                        style={{ gridColumn: '1 / -1', fontSize: 12, height: 34 }}
+                        placeholder="URL foto khusus warna ini (opsional)"
+                        value={c.image || ''}
+                        onChange={(e) => {
+                          const next = [...editingMoto.colors];
+                          next[idx] = { ...next[idx], image: e.target.value };
+                          setEditingMoto({ ...editingMoto, colors: next });
+                        }}
+                      />
                     </div>
                   ))}
                 </div>

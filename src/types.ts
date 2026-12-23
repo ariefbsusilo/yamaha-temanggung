@@ -51,6 +51,8 @@ export interface MotorcycleVariant {
 export interface MotorcycleColor {
   name: string;
   hex: string;
+  image?: string;
+  variantName?: string;
 }
 
 export interface Motorcycle {

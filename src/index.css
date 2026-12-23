@@ -2142,3 +2142,426 @@ a {
     padding: 0 16px;
   }
 }
+
+.swatches {
+  flex-wrap: wrap;
+}
+
+.moto-color-fade {
+  animation: motoFadeIn 0.28s ease-out;
+}
+
+@keyframes motoFadeIn {
+  from {
+    opacity: 0.2;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   IMMERSIVE DYNAMIC HERO SHOWCASE
+   ========================================================= */
+.hero-immersive {
+  min-height: min(92vh, 840px);
+  position: relative;
+  overflow: hidden;
+  background: #08090c;
+}
+
+.hero-ambient-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 72% at 75% 42%, rgba(184, 20, 39, 0.28) 0%, rgba(102, 10, 22, 0.14) 44%, rgba(8, 9, 12, 0) 76%),
+    radial-gradient(ellipse 52% 45% at 15% 88%, rgba(184, 20, 39, 0.12) 0%, rgba(8, 9, 12, 0) 70%),
+    linear-gradient(180deg, #07080b 0%, #0d0f15 58%, #08090c 100%);
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  width: min(56vw, 760px);
+  height: min(56vw, 760px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(209, 28, 49, 0.26) 0%,
+    rgba(138, 13, 28, 0.1) 42%,
+    rgba(8, 9, 12, 0) 72%
+  );
+  filter: blur(26px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-floor-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 92px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(232, 84, 102, 0.35) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.hero-watermark {
+  position: absolute;
+  right: -2%;
+  top: 16%;
+  font-family: var(--font-display);
+  font-size: clamp(110px, 19vw, 270px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.035);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-immersive-grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.02fr 1.08fr;
+  align-items: center;
+  gap: 44px;
+  padding: 68px 24px 48px;
+}
+
+.hero-immersive .hero-kicker {
+  color: #eb5d6e;
+  margin-bottom: 16px;
+}
+
+.hero-immersive .hero-title {
+  font-size: clamp(36px, 4.9vw, 60px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+.hero-immersive .hero-description {
+  margin-bottom: 30px;
+}
+
+/* Switcher tabs */
+.hero-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 38px;
+  max-width: 500px;
+}
+
+.hero-switch-tab {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-switch-tab:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.hero-switch-tab.active {
+  background: rgba(184, 20, 39, 0.16);
+  border-color: rgba(232, 84, 102, 0.45);
+  color: #ffffff;
+}
+
+.hero-switch-num {
+  font-size: 11px;
+  color: #eb5d6e;
+  opacity: 0.9;
+}
+
+.hero-switch-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-switch-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: #e8485a;
+  width: 0;
+  animation: heroProgress 6.5s linear forwards;
+}
+
+.hero-switch-progress.paused {
+  animation-play-state: paused;
+}
+
+@keyframes heroProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Right stage */
+.hero-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-bike-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-bike-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  max-height: 410px;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.72));
+  animation: heroBikeReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroBikeReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 6px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-bike-shadow {
+  position: absolute;
+  bottom: 18px;
+  width: 72%;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(184, 20, 39, 0.16) 52%,
+    rgba(0, 0, 0, 0) 76%
+  );
+  filter: blur(8px);
+  z-index: 1;
+}
+
+/* Floating spec dock */
+.hero-spec-dock {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(16, 18, 24, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-dock-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #eb5d6e;
+  margin-bottom: 3px;
+}
+
+.hero-dock-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.hero-dock-price {
+  text-align: right;
+}
+
+.hero-dock-price small {
+  display: block;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.hero-dock-price strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hero-dock-bottom {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-dock-colors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hero-swatch {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-swatch.active {
+  box-shadow: 0 0 0 2px #101218, 0 0 0 3.5px #eb5d6e;
+}
+
+.hero-dock-color-name {
+  font-size: 12px;
+  color: #d4d4d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.hero-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-nav-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-detail-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-xs);
+  border: none;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.hero-detail-btn:hover {
+  background: var(--brand-hover);
+}
+
+@media (max-width: 1020px) {
+  .hero-immersive-grid {
+    grid-template-columns: 1fr;
+    padding: 54px 24px 36px;
+    gap: 28px;
+  }
+
+  .hero-bike-wrap {
+    min-height: 270px;
+  }
+
+  .hero-watermark {
+    top: 42%;
+    right: 4%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-immersive-grid {
+    padding: 40px 16px 28px;
+  }
+
+  .hero-switcher {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 26px;
+  }
+
+  .hero-switch-tab {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .hero-bike-wrap {
+    min-height: 220px;
+  }
+
+  .hero-spec-dock {
+    padding: 14px;
+  }
+}
+
+

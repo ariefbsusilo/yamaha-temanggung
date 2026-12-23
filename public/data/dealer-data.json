@@ -13,15 +13,39 @@
     "operatingHours": "Senin – Sabtu, 08.00 – 17.00 WIB",
     "headquartersAddress": "Jl. Jenderal Sudirman No. 65, Mardisari, Kertosari, Kec. Temanggung, Jawa Tengah 56217",
     "stats": [
-      { "value": "29", "label": "Model Resmi Yamaha" },
-      { "value": "3 Lokasi", "label": "Jaringan Sudirman Motor" },
-      { "value": "4.7/5", "label": "Rating 413+ Pelanggan" },
-      { "value": "1 Hari", "label": "Proses Kredit Cepat" }
+      {
+        "value": "29",
+        "label": "Model Resmi Yamaha"
+      },
+      {
+        "value": "3 Lokasi",
+        "label": "Jaringan Sudirman Motor"
+      },
+      {
+        "value": "4.7/5",
+        "label": "Rating 413+ Pelanggan"
+      },
+      {
+        "value": "1 Hari",
+        "label": "Proses Kredit Cepat"
+      }
     ],
     "leasingPartners": [
-      { "id": "baf", "name": "BAF (Bussan Auto Finance)", "flatRateMonthly": 0.0175 },
-      { "id": "adira", "name": "Adira Finance", "flatRateMonthly": 0.0185 },
-      { "id": "oto", "name": "OTO Finance", "flatRateMonthly": 0.019 }
+      {
+        "id": "baf",
+        "name": "BAF (Bussan Auto Finance)",
+        "flatRateMonthly": 0.0175
+      },
+      {
+        "id": "adira",
+        "name": "Adira Finance",
+        "flatRateMonthly": 0.0185
+      },
+      {
+        "id": "oto",
+        "name": "OTO Finance",
+        "flatRateMonthly": 0.019
+      }
     ],
     "githubRepo": {
       "owner": "ariefbsusilo",
@@ -57,11 +81,24 @@
         "Rangka aluminium die-cast dengan suspensi USD"
       ],
       "variants": [
-        { "name": "TMAX Tech MAX", "price": 455000000 }
+        {
+          "name": "TMAX Tech MAX",
+          "price": 455000000
+        }
       ],
       "colors": [
-        { "name": "Dark Magma", "hex": "#2B2627" },
-        { "name": "Ceramic Grey", "hex": "#7D8085" }
+        {
+          "name": "Black MAX",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012109354833782C36890.png",
+          "variantName": "TMAX MAX Special Livery"
+        },
+        {
+          "name": "Crystal Graphite",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012109464595907G85940.png",
+          "variantName": "TMAX Tech MAX"
+        }
       ],
       "sortOrder": 1
     },
@@ -90,13 +127,58 @@
         "Traction Control System (TCS) & Smart Key System"
       ],
       "variants": [
-        { "name": "XMAX 250 Connected", "price": 69215000 },
-        { "name": "XMAX 250 Tech MAX", "price": 75360000 }
+        {
+          "name": "XMAX 250 Connected",
+          "price": 69215000
+        },
+        {
+          "name": "XMAX 250 Tech MAX",
+          "price": 75360000
+        }
       ],
       "colors": [
-        { "name": "Metallic Red", "hex": "#8E1A22" },
-        { "name": "Dark Petrol", "hex": "#253138" },
-        { "name": "Prestige Grey", "hex": "#6E737B" }
+        {
+          "name": "Black MAX",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601211337387306A11348.png",
+          "variantName": "XMAX 250 MAX Special Livery"
+        },
+        {
+          "name": "Avio Blue",
+          "hex": "#2d5076",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112008543591323H80907.png",
+          "variantName": "XMAX 250 TECH MAX"
+        },
+        {
+          "name": "Ceramic Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025092412234469028U9058.png",
+          "variantName": "XMAX 250 TECH MAX"
+        },
+        {
+          "name": "Metallic Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011410361864796E17453.png",
+          "variantName": "XMAX 250 Connected"
+        },
+        {
+          "name": "Metallic Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011410411324315K95315.png",
+          "variantName": "XMAX 250 Connected"
+        },
+        {
+          "name": "Ceramic Grey",
+          "hex": "#919191",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011410370912244S46425.png",
+          "variantName": "XMAX 250 Connected"
+        },
+        {
+          "name": "Elixir Dark Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011410364512389Y58336.png",
+          "variantName": "XMAX 250 Connected"
+        }
       ],
       "sortOrder": 2
     },
@@ -125,16 +207,138 @@
         "Rear Sub-Tank Suspension untuk kenyamanan maksimal"
       ],
       "variants": [
-        { "name": "NMAX Neo", "price": 34065000 },
-        { "name": "NMAX \"TURBO\"", "price": 38615000 },
-        { "name": "NMAX \"TURBO\" Tech MAX", "price": 44115000 },
-        { "name": "NMAX \"TURBO\" Tech MAX Ultimate", "price": 46095000 }
+        {
+          "name": "NMAX Neo",
+          "price": 34065000
+        },
+        {
+          "name": "NMAX \"TURBO\"",
+          "price": 38615000
+        },
+        {
+          "name": "NMAX \"TURBO\" Tech MAX",
+          "price": 44115000
+        },
+        {
+          "name": "NMAX \"TURBO\" Tech MAX Ultimate",
+          "price": 46095000
+        }
       ],
       "colors": [
-        { "name": "Magma Black", "hex": "#1F2124" },
-        { "name": "Elixir Dark Silver", "hex": "#5C636E" },
-        { "name": "Red", "hex": "#9B1D24" },
-        { "name": "Dull Blue Onyx", "hex": "#1F3B68" }
+        {
+          "name": "Matte Green",
+          "hex": "#263336",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715121146967G67533.png",
+          "variantName": "\"TURBO\" TECH MAX Ultimate"
+        },
+        {
+          "name": "Ceramic Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011411065945811R98632.png",
+          "variantName": "\"TURBO\" TECH MAX Ultimate"
+        },
+        {
+          "name": "Black MAX",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012114594317543J23731.png",
+          "variantName": "\"TURBO\" TECH MAX Special Livery"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#263336",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009083814292U45109.png",
+          "variantName": "\"TURBO\" TECH MAX"
+        },
+        {
+          "name": "Ceramic Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009075927087S40820.png",
+          "variantName": "\"TURBO\" TECH MAX"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#263336",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009094651189H70694.png",
+          "variantName": "\"TURBO\""
+        },
+        {
+          "name": "Ceramic Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202611200910166442K3825.png",
+          "variantName": "\"TURBO\""
+        },
+        {
+          "name": "Black MAX",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020414193854411G50709.png",
+          "variantName": "Neo S MAX Special Livery"
+        },
+        {
+          "name": "Light Grey",
+          "hex": "#788a94",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715153634981D13025.png",
+          "variantName": "Neo S Version"
+        },
+        {
+          "name": "Matte Blue",
+          "hex": "#1f3e65",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009124624407H15997.png",
+          "variantName": "Neo S Version"
+        },
+        {
+          "name": "Dark Red",
+          "hex": "#910303",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009132484600X20898.png",
+          "variantName": "Neo S Version"
+        },
+        {
+          "name": "White Metalic",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009141144941E70171.png",
+          "variantName": "Neo S Version"
+        },
+        {
+          "name": "Black Metalic",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009143935115W26005.png",
+          "variantName": "Neo S Version"
+        },
+        {
+          "name": "Black MAX",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020414194471194N62487.png",
+          "variantName": "Neo MAX Special Livery"
+        },
+        {
+          "name": "Light Grey",
+          "hex": "#788a94",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715154590639C48591.png",
+          "variantName": "Neo Version"
+        },
+        {
+          "name": "Matte Blue",
+          "hex": "#1f3e65",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202611200914554038H64319.png",
+          "variantName": "Neo Version"
+        },
+        {
+          "name": "Dark Red",
+          "hex": "#910303",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009151717229O34994.png",
+          "variantName": "Neo Version"
+        },
+        {
+          "name": "White Metalic",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009173299968I52956.png",
+          "variantName": "Neo Version"
+        },
+        {
+          "name": "Black Metalic",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009175188209I56317.png",
+          "variantName": "Neo Version"
+        }
       ],
       "sortOrder": 3
     },
@@ -163,18 +367,86 @@
         "Full Digital TFT Speedometer dengan 3 mode tampilan"
       ],
       "variants": [
-        { "name": "Standard", "price": 30200000 },
-        { "name": "CyberCity", "price": 34490000 },
-        { "name": "CyberCity ABS", "price": 35990000 },
-        { "name": "\"TURBO\"", "price": 39550000 },
-        { "name": "\"TURBO\" Ultimate", "price": 41730000 },
-        { "name": "\"TURBO\" 70th Livery", "price": 42150000 }
+        {
+          "name": "Standard",
+          "price": 30200000
+        },
+        {
+          "name": "CyberCity",
+          "price": 34490000
+        },
+        {
+          "name": "CyberCity ABS",
+          "price": 35990000
+        },
+        {
+          "name": "\"TURBO\"",
+          "price": 39550000
+        },
+        {
+          "name": "\"TURBO\" Ultimate",
+          "price": 41730000
+        },
+        {
+          "name": "\"TURBO\" 70th Livery",
+          "price": 42150000
+        }
       ],
       "colors": [
-        { "name": "Silver", "hex": "#8F96A0" },
-        { "name": "Black", "hex": "#18191D" },
-        { "name": "Red", "hex": "#A81927" },
-        { "name": "Matte Dark Grey", "hex": "#3B3E45" }
+        {
+          "name": "70th Livery",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012212211612160Y45922.png",
+          "variantName": "\"TURBO\" 70th Livery"
+        },
+        {
+          "name": "Elixir Dark Silver",
+          "hex": "#aeadb6",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515031335833N50491.png",
+          "variantName": "\"TURBO\" Ultimate"
+        },
+        {
+          "name": "Elixir Dark Silver",
+          "hex": "#aeadb6",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515050852238N68798.png",
+          "variantName": "\"TURBO\""
+        },
+        {
+          "name": "Matte Purple Black",
+          "hex": "#5541ad",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202602051705357793P60642.png",
+          "variantName": "CyberCity ABS"
+        },
+        {
+          "name": "White Pearl Blue",
+          "hex": "#798fd2",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020516022374054T48660.png",
+          "variantName": "CyberCity ABS"
+        },
+        {
+          "name": "Matte Blue Red",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020516063336640M90207.png",
+          "variantName": "Cybercity"
+        },
+        {
+          "name": "Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515082054412B82352.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515061329919C46613.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Blue",
+          "hex": "#294561",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515060448745C51316.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 4
     },
@@ -202,14 +474,50 @@
         "Tersedia varian Connected ABS dengan Smart Key"
       ],
       "variants": [
-        { "name": "Standard", "price": 27350000 },
-        { "name": "S Version", "price": 28900000 },
-        { "name": "Connected ABS", "price": 32100000 }
+        {
+          "name": "Standard",
+          "price": 27350000
+        },
+        {
+          "name": "S Version",
+          "price": 28900000
+        },
+        {
+          "name": "Connected ABS",
+          "price": 32100000
+        }
       ],
       "colors": [
-        { "name": "Metallic Red", "hex": "#9E1B24" },
-        { "name": "Magma Black", "hex": "#1E2024" },
-        { "name": "Metallic Silver", "hex": "#B5BCC6" }
+        {
+          "name": "Ceramic Grey",
+          "hex": "#919191",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601210136411054B75592.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Sand",
+          "hex": "#b5a89b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012101353067003N34382.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Elixir Dark Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012101360579143I99099.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#84937f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012101320057424B70971.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Metallic Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012101322632009E95399.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 5
     },
@@ -237,14 +545,86 @@
         "Dual Channel ABS & Traction Control System (varian ABS)"
       ],
       "variants": [
-        { "name": "Standard", "price": 32175000 },
-        { "name": "S Version", "price": 33175000 },
-        { "name": "Connected ABS", "price": 36300000 }
+        {
+          "name": "Standard",
+          "price": 32175000
+        },
+        {
+          "name": "S Version",
+          "price": 33175000
+        },
+        {
+          "name": "Connected ABS",
+          "price": 36300000
+        }
       ],
       "colors": [
-        { "name": "Matte Red", "hex": "#8F1822" },
-        { "name": "Matte Black", "hex": "#1B1D21" },
-        { "name": "Prestige Silver", "hex": "#A9AFB8" }
+        {
+          "name": "Prestige Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512553415943O51296.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#293941",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202202151255313503V70891.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Maxi Signature",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512554178402C59171.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512555053894P68754.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#293941",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512554781158U20463.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Prestige Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512555336606I37089.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Maxi Signature",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512555694457A17058.png",
+          "variantName": "S Version"
+        },
+        {
+          "name": "Metallic Blue",
+          "hex": "#143053",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023010515485617128M1683.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Matte Green",
+          "hex": "#293941",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512560375607U73329.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#ab0512",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512560935623Z67542.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Maxi Signature",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022021512561151468X87638.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 6
     },
@@ -272,14 +652,62 @@
         "Fitur Y-Connect notifikasi pesan & panggilan"
       ],
       "variants": [
-        { "name": "Standard", "price": 28880000 },
-        { "name": "CyberCity", "price": 29080000 },
-        { "name": "Connected ABS", "price": 32950000 }
+        {
+          "name": "Standard",
+          "price": 28880000
+        },
+        {
+          "name": "CyberCity",
+          "price": 29080000
+        },
+        {
+          "name": "Connected ABS",
+          "price": 32950000
+        }
       ],
       "colors": [
-        { "name": "Dull Blue Orange", "hex": "#2D4770" },
-        { "name": "Black Silver", "hex": "#1E2025" },
-        { "name": "Metallic Red", "hex": "#A61C24" }
+        {
+          "name": "Prestige Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023041415280563814D66821.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Maxi Signature",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023041415280299726S94464.png",
+          "variantName": "Connected/ABS"
+        },
+        {
+          "name": "Cyber City Livery",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023041415280991628A58578.png",
+          "variantName": "CyberCity"
+        },
+        {
+          "name": "Dull Blue Orange",
+          "hex": "#ff8040",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023102416264470586E6961.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Silver Cyan",
+          "hex": "#008b8b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023102416255597157E83827.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202310241625591732N30808.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Black Grey",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023102416263316247N20315.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 7
     },
@@ -308,14 +736,52 @@
         "Smart Key System & lampu Full LED elegan"
       ],
       "variants": [
-        { "name": "Hybrid Neo", "price": 28315000 },
-        { "name": "Hybrid Lux", "price": 29115000 }
+        {
+          "name": "Hybrid Neo",
+          "price": 28315000
+        },
+        {
+          "name": "Hybrid Lux",
+          "price": 29115000
+        }
       ],
       "colors": [
-        { "name": "Elixir Dark Silver", "hex": "#4B5058" },
-        { "name": "White Pearl", "hex": "#F1F2F4" },
-        { "name": "Royal Iron", "hex": "#62676F" },
-        { "name": "Greenish Gray", "hex": "#7D9386" }
+        {
+          "name": "Royal Iron",
+          "hex": "#bfd4f0",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601231028034876K13777.png",
+          "variantName": "Hybrid Lux"
+        },
+        {
+          "name": "Magma Black",
+          "hex": "#2c2324",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310455516358M58371.png",
+          "variantName": "Hybrid Lux"
+        },
+        {
+          "name": "Prime Gray",
+          "hex": "#afb7c3",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310263681335O86751.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Greenish Gray",
+          "hex": "#afcccf",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310255191745O23444.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Pink Mauve",
+          "hex": "#cba49f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310255677911L16899.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Essential White",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310261915448E14156.png",
+          "variantName": "Hybrid Neo"
+        }
       ],
       "sortOrder": 8
     },
@@ -344,15 +810,92 @@
         "Desain minimalis mudah dikustomisasi"
       ],
       "variants": [
-        { "name": "Hybrid", "price": 22470000 },
-        { "name": "Hybrid Neo", "price": 24300000 },
-        { "name": "Hybrid Lux", "price": 25050000 }
+        {
+          "name": "Hybrid",
+          "price": 22470000
+        },
+        {
+          "name": "Hybrid Neo",
+          "price": 24300000
+        },
+        {
+          "name": "Hybrid Lux",
+          "price": 25050000
+        }
       ],
       "colors": [
-        { "name": "Red", "hex": "#A81E2B" },
-        { "name": "Sage Green", "hex": "#97B09F" },
-        { "name": "Ivory White", "hex": "#EDEAE3" },
-        { "name": "Black", "hex": "#212327" }
+        {
+          "name": "Sunset Blue",
+          "hex": "#b2e0f2",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026080316375451807H45960.png",
+          "variantName": "Special Edition \"Sunset Blue\""
+        },
+        {
+          "name": "Starry Night",
+          "hex": "#798fd2",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202603021616392454D52822.png",
+          "variantName": "Special Edition \"Starry Night\""
+        },
+        {
+          "name": "Greenish Gray",
+          "hex": "#afcccf",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012315110540976J2461.png",
+          "variantName": "Hybrid Lux"
+        },
+        {
+          "name": "Titan",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012315101756736A45457.png",
+          "variantName": "Hybrid Lux"
+        },
+        {
+          "name": "Go Purple",
+          "hex": "#5e51ab",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601231711304860C78501.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Pink Mauve",
+          "hex": "#cba49f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012315073710159J99507.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Green",
+          "hex": "#84937f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012315075513962R64993.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "White",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601231508455255U66303.png",
+          "variantName": "Hybrid Neo"
+        },
+        {
+          "name": "Blue White",
+          "hex": "#294561",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012317153856719H48710.png",
+          "variantName": "Hybrid"
+        },
+        {
+          "name": "Black Red",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012315093684262D3348.png",
+          "variantName": "Hybrid"
+        },
+        {
+          "name": "Grayceful Pink",
+          "hex": "#cba49f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025062114190814455O18634.png",
+          "variantName": "Hybrid"
+        },
+        {
+          "name": "Yolo Black",
+          "hex": "#ecd78e",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025062114193117991G63536.png",
+          "variantName": "Hybrid"
+        }
       ],
       "sortOrder": 9
     },
@@ -381,13 +924,52 @@
         "Bagasi lapang serta gantungan barang ganda"
       ],
       "variants": [
-        { "name": "Standard", "price": 20140000 },
-        { "name": "S Version", "price": 21640000 }
+        {
+          "name": "Standard",
+          "price": 20140000
+        },
+        {
+          "name": "S Version",
+          "price": 21640000
+        }
       ],
       "colors": [
-        { "name": "Tough Grey", "hex": "#52555A" },
-        { "name": "Matte Red", "hex": "#9A1C26" },
-        { "name": "Dull Blue", "hex": "#273A54" }
+        {
+          "name": "Magma Black",
+          "hex": "#2c2324",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210281363446A2951.png",
+          "variantName": "Hybrid Smart"
+        },
+        {
+          "name": "Matte Blue",
+          "hex": "#1f3e65",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210285549459N49815.png",
+          "variantName": "Hybrid Smart"
+        },
+        {
+          "name": "Solid Orange",
+          "hex": "#c43f12",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210302746779S97325.png",
+          "variantName": "Hybrid Solid"
+        },
+        {
+          "name": "Solid Blue",
+          "hex": "#2172ca",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210304321568W76344.png",
+          "variantName": "Hybrid Solid"
+        },
+        {
+          "name": "Putih",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210355699153B34831.png",
+          "variantName": "Hybrid"
+        },
+        {
+          "name": "Hitam",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026040210362244135P20329.png",
+          "variantName": "Hybrid"
+        }
       ],
       "sortOrder": 10
     },
@@ -415,13 +997,46 @@
         "Lampu depan LED dengan hazard lamp"
       ],
       "variants": [
-        { "name": "Standard", "price": 19295000 },
-        { "name": "S Version", "price": 20020000 }
+        {
+          "name": "Standard",
+          "price": 19295000
+        },
+        {
+          "name": "S Version",
+          "price": 20020000
+        }
       ],
       "colors": [
-        { "name": "Matte Red", "hex": "#9C1D24" },
-        { "name": "Matte Silver", "hex": "#9FA5AE" },
-        { "name": "Black", "hex": "#1E1F23" }
+        {
+          "name": "Dull Blue",
+          "hex": "#b0d4ea",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030717193296301C81889.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030717194744688Q33745.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Cyan",
+          "hex": "#008b8b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030717200141027R3909.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Olive",
+          "hex": "#656436",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914163885294K36248.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030717204097901P46596.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 11
     },
@@ -449,13 +1064,70 @@
         "Tersedia varian Connected dengan Y-Connect"
       ],
       "variants": [
-        { "name": "Standard", "price": 22865000 },
-        { "name": "Connected", "price": 24650000 }
+        {
+          "name": "Standard",
+          "price": 22865000
+        },
+        {
+          "name": "Connected",
+          "price": 24650000
+        }
       ],
       "colors": [
-        { "name": "Matte Silver", "hex": "#8D9299" },
-        { "name": "Metallic Red", "hex": "#A31E29" },
-        { "name": "Matte Black", "hex": "#222428" }
+        {
+          "name": "Matte Green",
+          "hex": "#263336",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120314005774863U71661.png",
+          "variantName": "Connected"
+        },
+        {
+          "name": "Magma Black",
+          "hex": "#2c2324",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914385589502M90490.png",
+          "variantName": "Connected"
+        },
+        {
+          "name": "Silver",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914390157601M77440.png",
+          "variantName": "Connected"
+        },
+        {
+          "name": "Glossy Blue",
+          "hex": "#0054d1",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120314344729735M56553.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Glossy Black",
+          "hex": "#101010",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202612031434009005K81805.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "White",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120318315196338K23527.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202506091439118073C8496.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Sand",
+          "hex": "#b5a89b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914391694380Z32312.png",
+          "variantName": "Standard"
+        },
+        {
+          "name": "Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202506091439217808E18394.png",
+          "variantName": "Standard"
+        }
       ],
       "sortOrder": 12
     },
@@ -469,7 +1141,7 @@
       "minDp": 2200000,
       "featured": false,
       "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025070409402252373C51406.png",
-      "officialUrl": "https://www.yamaha-motor.co.id/product/x-ride-125/",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/x-ride/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
       "torque": "9,6 Nm / 5.500 rpm",
@@ -483,11 +1155,30 @@
         "Answer Back System memudahkan mencari motor"
       ],
       "variants": [
-        { "name": "Standard", "price": 21135000 }
+        {
+          "name": "Standard",
+          "price": 21135000
+        }
       ],
       "colors": [
-        { "name": "Black Red", "hex": "#2B1E21" },
-        { "name": "Sand Khaki", "hex": "#A79B84" }
+        {
+          "name": "Blue",
+          "hex": "#112d76",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025070409415976337A27649.png",
+          "variantName": "X-Ride 125"
+        },
+        {
+          "name": "Black Red",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025072208562276568O22561.png",
+          "variantName": "X-Ride 125"
+        },
+        {
+          "name": "Sand",
+          "hex": "#b5a89b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025072208580140423L22332.png",
+          "variantName": "X-Ride 125"
+        }
       ],
       "sortOrder": 13
     },
@@ -502,7 +1193,7 @@
       "featured": false,
       "badge": "Ekonomis",
       "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025051913533472814Q20921.png",
-      "officialUrl": "https://www.yamaha-motor.co.id/product/mio-m3-125/",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/mio-m3/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
       "torque": "9,6 Nm / 5.500 rpm",
@@ -516,12 +1207,42 @@
         "Perawatan mudah & biaya servis terjangkau"
       ],
       "variants": [
-        { "name": "Standard", "price": 18705000 }
+        {
+          "name": "Standard",
+          "price": 18705000
+        }
       ],
       "colors": [
-        { "name": "Metallic Red", "hex": "#B51E2B" },
-        { "name": "Metallic Black", "hex": "#1B1C20" },
-        { "name": "Metallic White", "hex": "#EAEBEF" }
+        {
+          "name": "Orange Blue",
+          "hex": "#e03c06",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120414421824788O95523.png",
+          "variantName": "Mio M3 125"
+        },
+        {
+          "name": "Blue",
+          "hex": "#1686c4",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120414424894730O14678.png",
+          "variantName": "Mio M3 125"
+        },
+        {
+          "name": "Grey",
+          "hex": "#a4b0b8",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120414440972458U52151.png",
+          "variantName": "Mio M3 125"
+        },
+        {
+          "name": "Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120414443582113Q33942.png",
+          "variantName": "Mio M3 125"
+        },
+        {
+          "name": "Metallic Cyan",
+          "hex": "#008b8b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025051911283817688W57116.png",
+          "variantName": "Mio M3 125"
+        }
       ],
       "sortOrder": 14
     },
@@ -535,7 +1256,7 @@
       "minDp": 2100000,
       "featured": false,
       "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202302210939153521B87826.png",
-      "officialUrl": "https://www.yamaha-motor.co.id/product/fino-125/",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/fino/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
       "torque": "9,6 Nm / 5.500 rpm",
@@ -549,14 +1270,68 @@
         "Tersedia varian Sporty, Premium, dan Grande"
       ],
       "variants": [
-        { "name": "Sporty", "price": 20400000 },
-        { "name": "Premium", "price": 20400000 },
-        { "name": "Grande", "price": 21610000 }
+        {
+          "name": "Sporty",
+          "price": 20400000
+        },
+        {
+          "name": "Premium",
+          "price": 20400000
+        },
+        {
+          "name": "Grande",
+          "price": 21610000
+        }
       ],
       "colors": [
-        { "name": "Luxury Red", "hex": "#8B1723" },
-        { "name": "Creamy White", "hex": "#EFE9DC" },
-        { "name": "Matte Blue", "hex": "#2F4562" }
+        {
+          "name": "Luxury Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515231473422V37157.png",
+          "variantName": "Grande"
+        },
+        {
+          "name": "Royal Blue",
+          "hex": "#294561",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515232885178B81916.png",
+          "variantName": "Grande"
+        },
+        {
+          "name": "Black Espresso",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515262544883N54966.png",
+          "variantName": "Premium"
+        },
+        {
+          "name": "White Latte",
+          "hex": "#ffffff",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515265691891E70640.png",
+          "variantName": "Premium"
+        },
+        {
+          "name": "Creamy Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515260944421A45792.png",
+          "variantName": "Premium"
+        },
+        {
+          "name": "Classic Tosca",
+          "hex": "#84937f",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515293157128N76590.png",
+          "variantName": "Sporty"
+        },
+        {
+          "name": "Vintage Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022030515294533437F38560.png",
+          "variantName": "Sporty"
+        },
+        {
+          "name": "Retro Grey",
+          "hex": "#999999",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202203051530006065S13975.png",
+          "variantName": "Sporty"
+        }
       ],
       "sortOrder": 15
     },
@@ -585,12 +1360,36 @@
         "Assist & Slipper Clutch untuk perpindahan gigi halus"
       ],
       "variants": [
-        { "name": "Standard", "price": 39565000 }
+        {
+          "name": "Standard",
+          "price": 39565000
+        }
       ],
       "colors": [
-        { "name": "Metallic Brown Authentic", "hex": "#5C4033" },
-        { "name": "Matte Silver Premium", "hex": "#B5BAC2" },
-        { "name": "Matte Black Elegance", "hex": "#1B1C20" }
+        {
+          "name": "70th Livery",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012212283641750K65588.png",
+          "variantName": "XSR 155 70th Livery"
+        },
+        {
+          "name": "Metallic Brown Authentic",
+          "hex": "#2c2324",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015091380240D96357.png",
+          "variantName": "XSR 155"
+        },
+        {
+          "name": "Metallic Black Elegance",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022122614535230076F30677.png",
+          "variantName": "XSR 155"
+        },
+        {
+          "name": "Matte Silver Premium",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015100168918C54101.png",
+          "variantName": "XSR 155"
+        }
       ],
       "sortOrder": 16
     },
@@ -619,13 +1418,40 @@
         "M-Shaped Air Duct dengan LED Projector headlamp"
       ],
       "variants": [
-        { "name": "R15 Connected", "price": 41500000 },
-        { "name": "R15M Connected-ABS", "price": 46200000 }
+        {
+          "name": "R15 Connected",
+          "price": 41500000
+        },
+        {
+          "name": "R15M Connected-ABS",
+          "price": 46200000
+        }
       ],
       "colors": [
-        { "name": "Icon Performance", "hex": "#C2C7CF" },
-        { "name": "Tech Black", "hex": "#1A1B1E" },
-        { "name": "Racing Blue", "hex": "#0D47E5" }
+        {
+          "name": "70th Livery",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601221233083712A95570.png",
+          "variantName": "R15M C \"ABS\" 70th Livery"
+        },
+        {
+          "name": "Icon Performance",
+          "hex": "#c9c9cd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024072510405534685V24502.png",
+          "variantName": "R15M Connected/ABS"
+        },
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012017035257352I85474.png",
+          "variantName": "R15 Connected"
+        },
+        {
+          "name": "Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012017035413528Z8968.png",
+          "variantName": "R15 Connected"
+        }
       ],
       "sortOrder": 17
     },
@@ -653,11 +1479,24 @@
         "Desain fairing aerodinamis M-Shaped terbaru"
       ],
       "variants": [
-        { "name": "R25 ABS", "price": 75550000 }
+        {
+          "name": "R25 ABS",
+          "price": 75550000
+        }
       ],
       "colors": [
-        { "name": "Midnight Black", "hex": "#16171A" },
-        { "name": "Racing Blue", "hex": "#1242B8" }
+        {
+          "name": "Racing Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015275896690H23938.png",
+          "variantName": "R25"
+        },
+        {
+          "name": "Metallic Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015280236852T12421.png",
+          "variantName": "R25"
+        }
       ],
       "sortOrder": 18
     },
@@ -685,11 +1524,24 @@
         "Assist & Slipper Clutch ringan di tangan"
       ],
       "variants": [
-        { "name": "MT-25 Standard", "price": 65750000 }
+        {
+          "name": "MT-25 Standard",
+          "price": 65750000
+        }
       ],
       "colors": [
-        { "name": "Midnight Black", "hex": "#1C1D21" },
-        { "name": "Ice Storm", "hex": "#9AA0A8" }
+        {
+          "name": "Metallic Light Grey",
+          "hex": "#cad0dd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015174655343P65550.png",
+          "variantName": "MT-25"
+        },
+        {
+          "name": "Matte Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015175849114X62104.png",
+          "variantName": "MT-25"
+        }
       ],
       "sortOrder": 19
     },
@@ -717,11 +1569,24 @@
         "Big Bike Engine Switch terintegrasi"
       ],
       "variants": [
-        { "name": "MT-15 Standard", "price": 40515000 }
+        {
+          "name": "MT-15 Standard",
+          "price": 40515000
+        }
       ],
       "colors": [
-        { "name": "Metallic Dark Grey", "hex": "#3C3F45" },
-        { "name": "Metallic Blue", "hex": "#1841A8" }
+        {
+          "name": "Metallic Light Grey",
+          "hex": "#cad0dd",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202501201512088268P91906.png",
+          "variantName": "MT-15"
+        },
+        {
+          "name": "Matte Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015121063611B452.png",
+          "variantName": "MT-15"
+        }
       ],
       "sortOrder": 20
     },
@@ -749,12 +1614,46 @@
         "Tersedia pilihan Vixion R 155 VVA 6-percepatan"
       ],
       "variants": [
-        { "name": "Vixion Standard", "price": 31050000 },
-        { "name": "Vixion R 155", "price": 34800000 }
+        {
+          "name": "Vixion Standard",
+          "price": 31050000
+        },
+        {
+          "name": "Vixion R 155",
+          "price": 34800000
+        }
       ],
       "colors": [
-        { "name": "Matte Black", "hex": "#1F2024" },
-        { "name": "Matte Red", "hex": "#9E1B24" }
+        {
+          "name": "Matte Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022011109442589529O58043.png",
+          "variantName": "VIXION R 155"
+        },
+        {
+          "name": "Matte Red",
+          "hex": "#ab0512",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022011109443040020G78018.png",
+          "variantName": "VIXION R 155"
+        },
+        {
+          "name": "Matte Blue",
+          "hex": "#1f3e65",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202201110944359935S19728.png",
+          "variantName": "VIXION 150"
+        },
+        {
+          "name": "Matte Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022011109444754536F60179.png",
+          "variantName": "VIXION 150"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022011109445268890M59689.png",
+          "variantName": "VIXION 150"
+        }
       ],
       "sortOrder": 21
     },
@@ -783,11 +1682,30 @@
         "Rangka Semi Double Cradle ringan dan tahan benturan"
       ],
       "variants": [
-        { "name": "WR155R Standard", "price": 40575000 }
+        {
+          "name": "WR155R Standard",
+          "price": 40575000
+        }
       ],
       "colors": [
-        { "name": "Yamaha Blue", "hex": "#1246C9" },
-        { "name": "Yamaha Black", "hex": "#1E1F23" }
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121518211510740K7535.png",
+          "variantName": "WR155R"
+        },
+        {
+          "name": "Black Cyan",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121518221010869C66692.png",
+          "variantName": "WR155R"
+        },
+        {
+          "name": "Black Purple",
+          "hex": "#1a0f18",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121518223539495R84564.png",
+          "variantName": "WR155R"
+        }
       ],
       "sortOrder": 22
     },
@@ -817,10 +1735,18 @@
         "Unit spesial kompetisi (harga Off The Road)"
       ],
       "variants": [
-        { "name": "YZ125X (Off The Road)", "price": 97000000 }
+        {
+          "name": "YZ125X (Off The Road)",
+          "price": 97000000
+        }
       ],
       "colors": [
-        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121111125740933F94679.png",
+          "variantName": "YZ125X"
+        }
       ],
       "sortOrder": 23
     },
@@ -850,10 +1776,18 @@
         "Unit spesial kompetisi (harga Off The Road)"
       ],
       "variants": [
-        { "name": "YZ250X (Off The Road)", "price": 120000000 }
+        {
+          "name": "YZ250X (Off The Road)",
+          "price": 120000000
+        }
       ],
       "colors": [
-        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121111111837329G78374.png",
+          "variantName": "YZ250X"
+        }
       ],
       "sortOrder": 24
     },
@@ -883,10 +1817,18 @@
         "Unit spesial kompetisi (harga Off The Road)"
       ],
       "variants": [
-        { "name": "YZ250F (Off The Road)", "price": 129000000 }
+        {
+          "name": "YZ250F (Off The Road)",
+          "price": 129000000
+        }
       ],
       "colors": [
-        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022060910222174788X38101.png",
+          "variantName": "YZ250F"
+        }
       ],
       "sortOrder": 25
     },
@@ -916,10 +1858,18 @@
         "Unit spesial kompetisi (harga Off The Road)"
       ],
       "variants": [
-        { "name": "YZ250FX (Off The Road)", "price": 124000000 }
+        {
+          "name": "YZ250FX (Off The Road)",
+          "price": 124000000
+        }
       ],
       "colors": [
-        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026121111092132448H58095.png",
+          "variantName": "YZ250FX"
+        }
       ],
       "sortOrder": 26
     },
@@ -948,12 +1898,54 @@
         "Mesin 4-valve liquid cooled Forged Piston & DiASil"
       ],
       "variants": [
-        { "name": "MX King 150", "price": 28725000 }
+        {
+          "name": "MX King 150",
+          "price": 28725000
+        }
       ],
       "colors": [
-        { "name": "Blue", "hex": "#1442B8" },
-        { "name": "Silver", "hex": "#7D8590" },
-        { "name": "Cyber City", "hex": "#2A2E44" }
+        {
+          "name": "Prima Pramac",
+          "hex": "#1a26cb",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026062207303160354M62891.png",
+          "variantName": "MX King 150 Prima Pramac Livery"
+        },
+        {
+          "name": "70th Livery",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012212570650164D72125.png",
+          "variantName": "MX King 150 70th Livery"
+        },
+        {
+          "name": "Blue Orange",
+          "hex": "#505ba6",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120515504440330T62848.png",
+          "variantName": "MX King 150"
+        },
+        {
+          "name": "Blue (New)",
+          "hex": "#253ea5",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120515502254367C84972.png",
+          "variantName": "MX King 150"
+        },
+        {
+          "name": "Black Grey",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120515493512845T2170.png",
+          "variantName": "MX King 150"
+        },
+        {
+          "name": "Blue",
+          "hex": "#000088",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025120815501128784Y48788.png",
+          "variantName": "MX King 150"
+        },
+        {
+          "name": "CyberCity",
+          "hex": "#5e51ab",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025120815502299713A93187.png",
+          "variantName": "MX King 150"
+        }
       ],
       "sortOrder": 27
     },
@@ -981,12 +1973,30 @@
         "Suku cadang melimpah di bengkel resmi Sudirman Motor"
       ],
       "variants": [
-        { "name": "Jupiter Z1", "price": 22280000 }
+        {
+          "name": "Jupiter Z1",
+          "price": 22280000
+        }
       ],
       "colors": [
-        { "name": "Metallic Red", "hex": "#A81C26" },
-        { "name": "Metallic Black", "hex": "#1D1E22" },
-        { "name": "Metallic Cyan", "hex": "#3B7C8C" }
+        {
+          "name": "Metallic Cyan",
+          "hex": "#008b8b",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108303017327J72634.png",
+          "variantName": "Jupiter Z1"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#ff0000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108303670252P60271.png",
+          "variantName": "Jupiter Z1"
+        },
+        {
+          "name": "Metallic Black",
+          "hex": "#000000",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108304364967I28512.png",
+          "variantName": "Jupiter Z1"
+        }
       ],
       "sortOrder": 28
     },
@@ -1015,11 +2025,24 @@
         "Perawatan cepat dan ekonomis"
       ],
       "variants": [
-        { "name": "Vega Force", "price": 19900000 }
+        {
+          "name": "Vega Force",
+          "price": 19900000
+        }
       ],
       "colors": [
-        { "name": "Metallic Black Yellow", "hex": "#1F2024" },
-        { "name": "Metallic Red", "hex": "#9F1D26" }
+        {
+          "name": "Black Yellow",
+          "hex": "#ecd78e",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023060508085578784S98910.png",
+          "variantName": "Vega Force"
+        },
+        {
+          "name": "Black Red",
+          "hex": "#ab0512",
+          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023060508085369609J94854.png",
+          "variantName": "Vega Force"
+        }
       ],
       "sortOrder": 29
     }
@@ -1079,7 +2102,13 @@
       "district": "Temanggung Kota",
       "phone": "(0293) 493555",
       "hours": "Senin – Sabtu, 08.00 – 17.00 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part", "SKY", "Test Ride"],
+      "services": [
+        "Sales",
+        "Service Resmi",
+        "Spare Part",
+        "SKY",
+        "Test Ride"
+      ],
       "mapsQuery": "Yamaha Sudirman Motor Jl Jenderal Sudirman No 65 Temanggung"
     },
     {
@@ -1090,7 +2119,12 @@
       "district": "Ngadirejo",
       "phone": "(0293) 591044",
       "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part", "SKY"],
+      "services": [
+        "Sales",
+        "Service Resmi",
+        "Spare Part",
+        "SKY"
+      ],
       "mapsQuery": "Yamaha Sudirman Motor 2 Ngadirejo Temanggung"
     },
     {
@@ -1101,7 +2135,11 @@
       "district": "Kandangan",
       "phone": "(0293) 493555",
       "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part"],
+      "services": [
+        "Sales",
+        "Service Resmi",
+        "Spare Part"
+      ],
       "mapsQuery": "Yamaha Sudirman Motor 3 Kandangan Temanggung"
     }
   ],
