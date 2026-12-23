@@ -1491,6 +1491,7 @@ a {
 
 .footer-bottom {
   padding-top: 24px;
+  padding-right: 156px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2118,6 +2119,11 @@ a {
 
   .credit-summary-meta {
     grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
+    padding-bottom: 56px;
   }
 
   .wa-fab {

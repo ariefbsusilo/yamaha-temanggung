@@ -443,7 +443,7 @@ export default function AdminPage({
                 </h2>
                 <p style={{ color: 'var(--ink-secondary)', fontSize: 14, marginBottom: 18 }}>
                   Semua harga OTR, unit motor, varian, warna, promo, ulasan, cabang, serta nomor
-                  WhatsApp tersimpan dalam satu file data (`docs/data/dealer-data.json`) di
+                  WhatsApp tersimpan dalam satu file data (<code>docs/data/dealer-data.json</code>) di
                   repositori GitHub Pages Anda.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -1214,7 +1214,7 @@ export default function AdminPage({
 
               <div className="admin-card">
                 <h3 style={{ fontSize: 17, marginBottom: 8 }}>
-                  Alternatif Backup &amp; Upload Manual (`dealer-data.json`)
+                  Alternatif Backup &amp; Upload Manual (<code>dealer-data.json</code>)
                 </h3>
                 <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 16 }}>
                   Anda juga bisa mengunduh file JSON lalu mengunggahnya manual ke folder{' '}
