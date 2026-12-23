@@ -1,9 +1,10 @@
 export type MotorcycleCategory =
-  | 'MAXI'
-  | 'CLASSY'
-  | 'MATIC'
-  | 'SPORT'
-  | 'OFF-ROAD & MOPED';
+  | 'MAXi'
+  | 'Classy'
+  | 'Matic'
+  | 'Sport'
+  | 'Off-Road'
+  | 'Moped';
 
 export interface DealerStat {
   value: string;
@@ -62,7 +63,9 @@ export interface Motorcycle {
   minDp: number;
   featured: boolean;
   badge?: string;
+  priceLabel?: string;
   image: string;
+  officialUrl?: string;
   engineCc: string;
   power: string;
   torque: string;
@@ -127,37 +130,40 @@ export interface SavedInquiry {
   createdAt: string;
 }
 
-export const STUDIO_IMAGE_PRESETS = [
-  { label: 'NMAX "TURBO"', path: './images/nmax_turbo.jpg' },
-  { label: 'AEROX ALPHA', path: './images/aerox_alpha.jpg' },
-  { label: 'XMAX 250', path: './images/xmax_250.jpg' },
-  { label: 'LEXi LX 155', path: './images/lexi_lx155.jpg' },
-  { label: 'Grand Filano Hybrid', path: './images/grand_filano.jpg' },
-  { label: 'Fazzio Hybrid', path: './images/fazzio_hybrid.jpg' },
-  { label: 'Gear Ultima 125', path: './images/gear_ultima.jpg' },
-  { label: 'All New R15 / R15M', path: './images/r15m_abs.jpg' },
-  { label: 'XSR 155', path: './images/xsr_155.jpg' },
-  { label: 'WR 155 R', path: './images/wr155r.jpg' },
-  { label: 'MX King 150', path: './images/mx_king_150.jpg' },
+export const TENOR_OPTIONS = [11, 17, 23, 29, 35] as const;
+
+export const CATEGORY_OPTIONS: MotorcycleCategory[] = [
+  'MAXi',
+  'Classy',
+  'Matic',
+  'Sport',
+  'Off-Road',
+  'Moped',
 ];
 
-export const TENOR_OPTIONS = [11, 17, 23, 29, 35] as const;
-export const CATEGORY_OPTIONS: MotorcycleCategory[] = [
-  'MAXI',
-  'CLASSY',
-  'MATIC',
-  'SPORT',
-  'OFF-ROAD & MOPED',
+export const OFFICIAL_IMAGE_PRESETS = [
+  { label: 'TMAX', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012112000740123E5134.png' },
+  { label: 'XMAX 250', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025092412293259576G76761.png' },
+  { label: 'NMAX Turbo', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png' },
+  { label: 'Aerox Alpha', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026020516255618687C33585.png' },
+  { label: 'LEXi LX 155', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/202601210138425928P94164.png' },
+  { label: 'Grand Filano', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012314263490145D59534.png' },
+  { label: 'Fazzio', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012315293027645K32651.png' },
+  { label: 'Gear Ultima', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/202604021124218894J.png' },
+  { label: 'XSR 155', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015110954865E18335.png' },
+  { label: 'R15', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2024072510414155568H76580.png' },
+  { label: 'WR155R', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012216283431324H51389.png' },
+  { label: 'MX King 150', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025120815512769463M45846.png' },
 ];
 
 export const TEMANGGUNG_DISTRICTS = [
   'Temanggung Kota',
+  'Ngadirejo',
+  'Kandangan',
   'Parakan',
   'Kranggan',
-  'Ngadirejo',
   'Bulu',
   'Candiroto',
-  'Kandangan',
   'Kedu',
   'Kaloran',
   'Pringsurat',

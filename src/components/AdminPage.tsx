@@ -31,7 +31,7 @@ import {
 } from '../lib/dataStore';
 import {
   CATEGORY_OPTIONS,
-  STUDIO_IMAGE_PRESETS,
+  OFFICIAL_IMAGE_PRESETS,
   type Branch,
   type DealerData,
   type Motorcycle,
@@ -61,13 +61,13 @@ function emptyMotorcycle(sortOrder: number): Motorcycle {
     id: `yamaha-baru-${Date.now()}`,
     slug: `yamaha-baru-${sortOrder}`,
     name: 'Model Baru',
-    category: 'MAXI',
+    category: 'MAXi',
     tagline: 'Deskripsi singkat keunggulan unit ini.',
     otrPrice: 25000000,
     minDp: 2500000,
     featured: false,
     badge: 'Baru',
-    image: './images/nmax_turbo.jpg',
+    image: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png',
     engineCc: '155 cc',
     power: '11,3 kW / 8.000 rpm',
     torque: '14,2 Nm / 6.500 rpm',
@@ -620,7 +620,7 @@ export default function AdminPage({
                     setEditingPromo({
                       id: `promo-${Date.now()}`,
                       title: 'Promo Spesial Baru',
-                      subtitle: 'Deskripsi promo dealer Yamaha Temanggung.',
+                      subtitle: 'Deskripsi promo dealer Yamaha Sudirman Motor.',
                       badge: 'Promo Baru',
                       discountLabel: 'Hemat s/d Rp 1 Juta',
                       promoCode: 'TMG-PROMO',
@@ -703,14 +703,14 @@ export default function AdminPage({
                   onClick={() =>
                     setEditingBranch({
                       id: `cabang-${Date.now()}`,
-                      name: 'Yamaha Cabang Baru',
+                      name: 'Yamaha Sudirman Motor (Cabang)',
                       role: 'Cabang 3S',
                       address: 'Jl. Raya Temanggung',
                       district: 'Temanggung',
                       phone: '(0293) 490000',
                       hours: 'Senin – Sabtu, 08.00 – 16.30 WIB',
                       services: ['Sales', 'Service Resmi', 'Spare Part'],
-                      mapsQuery: 'Dealer Yamaha Temanggung',
+                      mapsQuery: 'Yamaha Sudirman Motor Temanggung',
                     })
                   }
                 >
@@ -1379,7 +1379,7 @@ export default function AdminPage({
                     }
                   />
                   <div className="image-preset-grid">
-                    {STUDIO_IMAGE_PRESETS.map((preset) => (
+                    {OFFICIAL_IMAGE_PRESETS.map((preset) => (
                       <button
                         key={preset.path}
                         type="button"
@@ -1555,7 +1555,7 @@ export default function AdminPage({
                         ...editingMoto,
                         colors: [
                           ...editingMoto.colors,
-                          { name: 'Warna Baru', hex: '#0D47E5' },
+                          { name: 'Warna Baru', hex: '#B81427' },
                         ],
                       })
                     }

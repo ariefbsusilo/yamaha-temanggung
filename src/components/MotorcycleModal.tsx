@@ -42,7 +42,7 @@ export default function MotorcycleModal({
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsappSales,
-    `Halo ${settings.dealerName}, saya tertarik dengan unit:\n• Model: Yamaha ${motorcycle.name}\n• Varian: ${activeVariant.name}\n• Warna: ${activeColor?.name || '-'}\n• Harga OTR: ${formatRupiah(activeVariant.price)}\n\nMohon info ketersediaan stok dan promo terbaru di Temanggung. Terima kasih.`
+    `Halo ${settings.dealerName}, saya tertarik dengan unit:\n• Model: Yamaha ${motorcycle.name}\n• Varian: ${activeVariant.name}\n• Warna: ${activeColor?.name || '-'}\n• Harga OTR: ${formatRupiah(activeVariant.price)}\n\nMohon info ketersediaan stok dan promo terbaru di Yamaha Sudirman Motor Temanggung. Terima kasih.`
   );
 
   return (
@@ -153,7 +153,7 @@ export default function MotorcycleModal({
                   padding: '16px 18px',
                 }}
               >
-                <span className="price-caption">Harga OTR Temanggung — {activeVariant.name}</span>
+                <span className="price-caption">{motorcycle.priceLabel || "Harga Mulai Dari"} — {activeVariant.name}</span>
                 <div className="price-value" style={{ fontSize: 26, marginTop: 2 }}>
                   {formatRupiah(activeVariant.price)}
                 </div>

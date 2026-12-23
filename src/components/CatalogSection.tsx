@@ -64,8 +64,7 @@ export default function CatalogSection({
             <h2 className="section-title">Pilih Unit Yamaha Terbaik untuk Anda</h2>
           </div>
           <p className="section-subtitle">
-            Seluruh harga merupakan estimasi OTR Temanggung &amp; Jawa Tengah.
-            Pilih warna, bandingkan spesifikasi, atau simulasikan angsuran langsung.
+            Menampilkan seluruh lini resmi yamaha-motor.co.id yang tersedia di Yamaha Sudirman Motor Temanggung. Pilih kategori, bandingkan unit, atau simulasikan kredit.
           </p>
         </div>
 
@@ -233,7 +232,7 @@ export default function CatalogSection({
 
                     <div className="moto-price-row">
                       <div>
-                        <span className="price-caption">Harga OTR Temanggung</span>
+                        <span className="price-caption">{moto.priceLabel || "Harga Mulai Dari"}</span>
                         <span className="price-value">{formatRupiah(moto.otrPrice)}</span>
                       </div>
                       <div className="price-installment">

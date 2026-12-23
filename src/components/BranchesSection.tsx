@@ -12,11 +12,10 @@ export default function BranchesSection({ branches }: BranchesSectionProps) {
         <div className="section-head">
           <div>
             <span className="eyebrow">Jaringan Resmi 3S</span>
-            <h2 className="section-title">Kunjungi Cabang Yamaha Terdekat</h2>
+            <h2 className="section-title">Jaringan Yamaha Sudirman Motor</h2>
           </div>
           <p className="section-subtitle">
-            Melayani penjualan unit baru, servis berkala resmi, serta suku cadang asli
-            Yamaha di titik strategis Kabupaten Temanggung.
+            Dealer resmi 3S Yamaha Sudirman Motor hadir di 3 lokasi strategis Kabupaten Temanggung: Pusat (Kertosari), Ngadirejo, dan Kandangan.
           </p>
         </div>
 

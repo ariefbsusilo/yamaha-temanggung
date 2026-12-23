@@ -42,7 +42,7 @@ export default function Footer({ settings }: FooterProps) {
                 <a href="#servis">Servis &amp; SKY</a>
               </li>
               <li>
-                <a href="#cabang">Jaringan 5 Cabang</a>
+                <a href="#cabang">Jaringan Sudirman Motor</a>
               </li>
             </ul>
           </div>
@@ -67,8 +67,7 @@ export default function Footer({ settings }: FooterProps) {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {settings.dealerName}. Harga OTR dapat berubah
-            sewaktu-waktu mengikuti ketentuan wilayah Jawa Tengah.
+            © {new Date().getFullYear()} {settings.dealerName}. Harga merupakan acuan resmi yamaha-motor.co.id & estimasi Temanggung; dapat berubah sewaktu-waktu. Gambar produk resmi bersumber dari yamaha-motor.co.id.
           </span>
           <a href="#/admin" className="footer-admin-link">
             <Lock size={13} />

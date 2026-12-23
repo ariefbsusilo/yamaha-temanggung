@@ -181,7 +181,7 @@ export default function App() {
       <div className="loading-screen">
         <div className="spinner" />
         <span style={{ fontSize: 13.5, color: '#9aa4b4' }}>
-          Memuat katalog Yamaha Temanggung...
+          Memuat katalog Yamaha Sudirman Motor...
         </span>
       </div>
     );

@@ -415,7 +415,7 @@ export default function CreditCalculator({
                   id="credit-promo"
                   type="text"
                   className="input mono"
-                  placeholder="TMG-MAXI3X"
+                  placeholder="YSM-MAXI3X"
                   value={promoCode}
                   onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                 />

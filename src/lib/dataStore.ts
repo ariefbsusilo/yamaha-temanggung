@@ -1,6 +1,6 @@
 import type { DealerData, GitHubRepoConfig, SavedInquiry } from '../types';
 
-const DRAFT_KEY = 'yamaha_tmg_draft_data_v1';
+const DRAFT_KEY = 'yamaha_sudirman_draft_data_v2';
 const FAVORITES_KEY = 'yamaha_tmg_favorites_v1';
 const INQUIRIES_KEY = 'yamaha_tmg_inquiries_v1';
 const GH_TOKEN_KEY = 'yamaha_tmg_gh_pat_v1';
@@ -35,7 +35,7 @@ export function generateRefCode(prefix: 'KRD' | 'SRV' | 'TRD'): string {
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `YTMG-${prefix}-${y}${m}${d}-${rand}`;
+  return `YSM-${prefix}-${y}${m}${d}-${rand}`;
 }
 
 export function normalizeWaPhone(phone: string): string {

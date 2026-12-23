@@ -127,7 +127,7 @@ export default function Navbar({
           Servis Resmi &amp; SKY
         </a>
         <a href="#cabang" onClick={() => setMenuOpen(false)}>
-          5 Cabang Temanggung
+          3 Lokasi Sudirman Motor
         </a>
         <a href="#/admin" onClick={() => setMenuOpen(false)}>
           Halaman Admin Dealer

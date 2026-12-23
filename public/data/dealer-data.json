@@ -1,22 +1,22 @@
 {
   "settings": {
-    "dealerName": "Yamaha Temanggung",
-    "dealerSubtitle": "Dealer Resmi 3S — Sales, Service, Spare Part",
-    "heroTitle": "Performa Tanpa Batas di Jalanan Temanggung.",
-    "heroDescription": "Jelajahi jajaran lengkap Yamaha 2026 dari MAXI, Classy, hingga Sport dengan harga OTR Temanggung transparan, simulasi kredit real-time, serta layanan bengkel resmi dan SKY di 5 cabang.",
-    "heroImage": "./images/hero_showroom.jpg",
+    "dealerName": "Yamaha Sudirman Motor",
+    "dealerSubtitle": "Dealer Resmi Yamaha 3S Temanggung — Sales, Service, Spare Part",
+    "heroTitle": "Standar Flagship Yamaha di Jantung Temanggung.",
+    "heroDescription": "Dealer resmi Yamaha Sudirman Motor Temanggung (Jl. Jend. Sudirman No. 65). Menghadirkan seluruh 29 model resmi Yamaha Indonesia, simulasi kredit transparan, serta layanan bengkel resmi 3S dan SKY.",
+    "heroImage": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png",
     "workshopImage": "./images/workshop_temanggung.jpg",
     "whatsappSales": "628112935550",
     "whatsappService": "628112935551",
     "phoneDisplay": "(0293) 493555",
-    "email": "halo@yamahatemanggung.id",
+    "email": "halo@yamahasudirmanmotor.id",
     "operatingHours": "Senin – Sabtu, 08.00 – 17.00 WIB",
     "headquartersAddress": "Jl. Jenderal Sudirman No. 65, Mardisari, Kertosari, Kec. Temanggung, Jawa Tengah 56217",
     "stats": [
-      { "value": "5", "label": "Cabang Resmi 3S" },
-      { "value": "11+", "label": "Model Yamaha 2026" },
-      { "value": "1 Hari", "label": "Proses Kredit Cepat" },
-      { "value": "4.8/5", "label": "Rating Pelanggan" }
+      { "value": "29", "label": "Model Resmi Yamaha" },
+      { "value": "3 Lokasi", "label": "Jaringan Sudirman Motor" },
+      { "value": "4.7/5", "label": "Rating 413+ Pelanggan" },
+      { "value": "1 Hari", "label": "Proses Kredit Cepat" }
     ],
     "leasingPartners": [
       { "id": "baf", "name": "BAF (Bussan Auto Finance)", "flatRateMonthly": 0.0175 },
@@ -33,16 +33,85 @@
   },
   "motorcycles": [
     {
+      "id": "tmax",
+      "slug": "tmax-tech-max",
+      "name": "TMAX",
+      "category": "MAXi",
+      "tagline": "Skuter sport touring 562 cc dua silinder paling prestisius dari Yamaha.",
+      "otrPrice": 455000000,
+      "minDp": 90000000,
+      "featured": true,
+      "badge": "Flagship",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012112000740123E5134.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/tmax-tech-max/",
+      "engineCc": "562 cc",
+      "power": "35,0 kW / 7.000 rpm",
+      "torque": "55,0 Nm / 5.250 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "15,0 Liter",
+      "weight": "221 kg",
+      "highlights": [
+        "Mesin 2 silinder 562 cc EURO5+ berpendingin cairan",
+        "Cruise Control, layar TFT 7 inci dengan navigasi penuh",
+        "Windscreen elektrik serta jok & handgrip berpemanas",
+        "Rangka aluminium die-cast dengan suspensi USD"
+      ],
+      "variants": [
+        { "name": "TMAX Tech MAX", "price": 455000000 }
+      ],
+      "colors": [
+        { "name": "Dark Magma", "hex": "#2B2627" },
+        { "name": "Ceramic Grey", "hex": "#7D8085" }
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "xmax-250",
+      "slug": "xmax-connected",
+      "name": "XMAX 250",
+      "category": "MAXi",
+      "tagline": "Maxi-scooter 250 cc untuk perjalanan bisnis dan touring lintas kota yang elegan.",
+      "otrPrice": 69215000,
+      "minDp": 10000000,
+      "featured": true,
+      "badge": "Premium Touring",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025092412293259576G76761.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/xmax-connected/",
+      "engineCc": "249,8 cc",
+      "power": "16,8 kW / 7.000 rpm",
+      "torque": "24,3 Nm / 5.500 rpm",
+      "transmission": "Otomatis",
+      "fuelCapacity": "13,0 Liter",
+      "weight": "181 kg",
+      "highlights": [
+        "Mesin Blue Core 250 cc berpendingin cairan bertenaga besar",
+        "TFT Navigation System Garmin StreetCross & Y-Connect",
+        "Bagasi ekstra luas muat 2 helm full-face",
+        "Traction Control System (TCS) & Smart Key System"
+      ],
+      "variants": [
+        { "name": "XMAX 250 Connected", "price": 69215000 },
+        { "name": "XMAX 250 Tech MAX", "price": 75360000 }
+      ],
+      "colors": [
+        { "name": "Metallic Red", "hex": "#8E1A22" },
+        { "name": "Dark Petrol", "hex": "#253138" },
+        { "name": "Prestige Grey", "hex": "#6E737B" }
+      ],
+      "sortOrder": 2
+    },
+    {
       "id": "nmax-turbo",
       "slug": "nmax-turbo",
       "name": "NMAX \"TURBO\"",
-      "category": "MAXI",
-      "tagline": "Skutik touring flagship dengan transmisi elektrik YECVT dan mode berkendara T-Mode & S-Mode.",
-      "otrPrice": 34450000,
+      "category": "MAXi",
+      "tagline": "Evolusi terbaru NMAX dengan mesin Blue Core 155 cc VVA berteknologi YECVT.",
+      "otrPrice": 34065000,
       "minDp": 3500000,
       "featured": true,
-      "badge": "Flagship 2026",
-      "image": "./images/nmax_turbo.jpg",
+      "badge": "Best Seller",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/nmax-turbo/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
       "torque": "14,2 Nm / 6.500 rpm",
@@ -50,36 +119,37 @@
       "fuelCapacity": "7,1 Liter",
       "weight": "135 kg",
       "highlights": [
-        "Y-Shift 3-level akselerasi instan untuk tanjakan Sindoro–Sumbing",
+        "Y-Shift 3 level & Riding Mode (T-Mode / S-Mode)",
         "Dual Channel ABS & Traction Control System (TCS)",
-        "Panel TFT Infotainment dengan navigasi Garmin StreetCross",
-        "Rear Sub-Tank Suspension untuk kenyamanan touring jarak jauh"
+        "TFT Navigation Display & Electric Power Socket Type-C",
+        "Rear Sub-Tank Suspension untuk kenyamanan maksimal"
       ],
       "variants": [
-        { "name": "NMAX Neo", "price": 34450000 },
-        { "name": "NMAX \"TURBO\"", "price": 38650000 },
-        { "name": "NMAX \"TURBO\" Tech MAX", "price": 44150000 },
-        { "name": "NMAX \"TURBO\" Tech MAX Ultimate", "price": 46250000 }
+        { "name": "NMAX Neo", "price": 34065000 },
+        { "name": "NMAX \"TURBO\"", "price": 38615000 },
+        { "name": "NMAX \"TURBO\" Tech MAX", "price": 44115000 },
+        { "name": "NMAX \"TURBO\" Tech MAX Ultimate", "price": 46095000 }
       ],
       "colors": [
         { "name": "Magma Black", "hex": "#1F2124" },
         { "name": "Elixir Dark Silver", "hex": "#5C636E" },
-        { "name": "Dull Blue Onyx", "hex": "#1F3B68" },
-        { "name": "Matte Red", "hex": "#9B1D24" }
+        { "name": "Red", "hex": "#9B1D24" },
+        { "name": "Dull Blue Onyx", "hex": "#1F3B68" }
       ],
-      "sortOrder": 1
+      "sortOrder": 3
     },
     {
       "id": "aerox-alpha",
       "slug": "aerox-alpha",
-      "name": "AEROX ALPHA",
-      "category": "MAXI",
-      "tagline": "Super sport scooter generasi terbaru dengan desain agresif dan akselerasi responsif YECVT.",
-      "otrPrice": 30850000,
+      "name": "Aerox Alpha",
+      "category": "MAXi",
+      "tagline": "Super sport scooter berdesain agresif dengan YECVT dan layar TFT 3 display mode.",
+      "otrPrice": 30200000,
       "minDp": 3100000,
       "featured": true,
       "badge": "Baru",
-      "image": "./images/aerox_alpha.jpg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026020516255618687C33585.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/aerox-alpha/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
       "torque": "14,2 Nm / 6.500 rpm",
@@ -89,275 +159,617 @@
       "highlights": [
         "Dual Projector LED headlamp super tajam bergaya supersport",
         "Pengereman cakram ganda depan & belakang dengan ABS",
-        "Suspensi depan berdiameter 30 mm untuk stabilitas tikungan",
-        "Layar TFT Full Digital dengan konektivitas Y-Connect"
+        "Suspensi depan 30 mm & Rear Sub-Tank Suspension",
+        "Full Digital TFT Speedometer dengan 3 mode tampilan"
       ],
       "variants": [
-        { "name": "AEROX ALPHA Standard", "price": 30850000 },
-        { "name": "AEROX ALPHA CyberCity", "price": 34850000 },
-        { "name": "AEROX ALPHA \"TURBO\"", "price": 40450000 },
-        { "name": "AEROX ALPHA \"TURBO\" Ultimate", "price": 42650000 }
+        { "name": "Standard", "price": 30200000 },
+        { "name": "CyberCity", "price": 34490000 },
+        { "name": "CyberCity ABS", "price": 35990000 },
+        { "name": "\"TURBO\"", "price": 39550000 },
+        { "name": "\"TURBO\" Ultimate", "price": 41730000 },
+        { "name": "\"TURBO\" 70th Livery", "price": 42150000 }
       ],
       "colors": [
-        { "name": "Racing Blue", "hex": "#0D47E5" },
-        { "name": "Matte Silver Cyan", "hex": "#8B95A5" },
-        { "name": "Obsidian Black", "hex": "#171A1F" },
-        { "name": "CyberCity Matte", "hex": "#2A3248" }
+        { "name": "Silver", "hex": "#8F96A0" },
+        { "name": "Black", "hex": "#18191D" },
+        { "name": "Red", "hex": "#A81927" },
+        { "name": "Matte Dark Grey", "hex": "#3B3E45" }
       ],
-      "sortOrder": 2
-    },
-    {
-      "id": "xmax-250",
-      "slug": "xmax-250",
-      "name": "XMAX 250 Connected",
-      "category": "MAXI",
-      "tagline": "Puncak kenyamanan maxi-scooter 250 cc untuk perjalanan eksekutif lintas kota.",
-      "otrPrice": 67850000,
-      "minDp": 8500000,
-      "featured": true,
-      "badge": "Premium Touring",
-      "image": "./images/xmax_250.jpg",
-      "engineCc": "249,8 cc",
-      "power": "16,8 kW / 7.000 rpm",
-      "torque": "24,3 Nm / 5.500 rpm",
-      "transmission": "V-Belt Otomatis",
-      "fuelCapacity": "13,0 Liter",
-      "weight": "181 kg",
-      "highlights": [
-        "Mesin Blue Core 250 cc berpendingin cairan bertenaga besar",
-        "Bagasi ekstra luas muat 2 helm full-face sekaligus",
-        "TFT Navigation System & konektivitas smartphone penuh",
-        "Smart Key System, Hazard Lamp & Traction Control System"
-      ],
-      "variants": [
-        { "name": "XMAX 250 Connected", "price": 67850000 },
-        { "name": "XMAX 250 Tech MAX", "price": 73200000 }
-      ],
-      "colors": [
-        { "name": "Dark Magma Titanium", "hex": "#454A52" },
-        { "name": "Prestige Grey", "hex": "#6E737B" },
-        { "name": "Maxi Signature Black", "hex": "#141619" }
-      ],
-      "sortOrder": 3
+      "sortOrder": 4
     },
     {
       "id": "lexi-lx-155",
       "slug": "lexi-lx-155",
       "name": "LEXi LX 155",
-      "category": "MAXI",
-      "tagline": "Kenyamanan dek rata maksimal dipadu tenaga Blue Core 155 cc yang lincah dan irit.",
-      "otrPrice": 26800000,
-      "minDp": 2700000,
+      "category": "MAXi",
+      "tagline": "Skutik MAXi ringan dengan dek kaki rata lapang dan mesin Blue Core 155 cc VVA.",
+      "otrPrice": 27350000,
+      "minDp": 2800000,
       "featured": false,
-      "badge": "Best Value MAXI",
-      "image": "./images/lexi_lx155.jpg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202601210138425928P94164.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/lexi-lx-155/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
       "torque": "14,2 Nm / 6.500 rpm",
-      "transmission": "V-Belt Otomatis",
+      "transmission": "Otomatis",
       "fuelCapacity": "4,2 Liter",
       "weight": "118 kg",
       "highlights": [
-        "Dek kaki rata lapang untuk kepraktisan mobilitas harian",
-        "Bobot paling ringan di kelas MAXI 155 cc (118 kg)",
-        "Stop & Start System untuk efisiensi BBM dalam kota",
-        "Ruang kaki ergonomis dan jok panjang anti pegal"
+        "Dek kaki rata lapang untuk mobilitas harian di Temanggung",
+        "Bobot ringan 118 kg paling lincah di kelas MAXi 155 cc",
+        "Stop & Start System untuk efisiensi bahan bakar",
+        "Tersedia varian Connected ABS dengan Smart Key"
       ],
       "variants": [
-        { "name": "LEXi LX 155 Standard", "price": 26800000 },
-        { "name": "LEXi LX 155 S Version", "price": 28350000 },
-        { "name": "LEXi LX 155 Connected ABS", "price": 31400000 }
+        { "name": "Standard", "price": 27350000 },
+        { "name": "S Version", "price": 28900000 },
+        { "name": "Connected ABS", "price": 32100000 }
       ],
       "colors": [
-        { "name": "Metallic Silver", "hex": "#B5BCC6" },
+        { "name": "Metallic Red", "hex": "#9E1B24" },
         { "name": "Magma Black", "hex": "#1E2024" },
-        { "name": "Matte Red", "hex": "#A1262E" }
-      ],
-      "sortOrder": 4
-    },
-    {
-      "id": "grand-filano",
-      "slug": "grand-filano",
-      "name": "Grand Filano Hybrid",
-      "category": "CLASSY",
-      "tagline": "Skutik neo-retro mewah berteknologi Blue Core Hybrid dengan aura klasik Eropa.",
-      "otrPrice": 28450000,
-      "minDp": 2900000,
-      "featured": true,
-      "badge": "Terlaris",
-      "image": "./images/grand_filano.jpg",
-      "engineCc": "124,86 cc",
-      "power": "6,1 kW / 6.500 rpm",
-      "torque": "10,4 Nm / 5.000 rpm",
-      "transmission": "V-Belt Otomatis Hybrid",
-      "fuelCapacity": "4,4 Liter",
-      "weight": "100 kg",
-      "highlights": [
-        "Electric Power Assist Start yang halus dan bertenaga di awal",
-        "Smart Front Refuel — isi bensin tanpa membuka jok",
-        "Bagasi 27 liter dengan lampu LED terintegrasi",
-        "Speedometer digital dengan sub-display TFT berwarna"
-      ],
-      "variants": [
-        { "name": "Grand Filano Hybrid Neo", "price": 28450000 },
-        { "name": "Grand Filano Hybrid Lux", "price": 29250000 }
-      ],
-      "colors": [
-        { "name": "Elixir Pearl Cream", "hex": "#ECE4D3" },
-        { "name": "White Pearl", "hex": "#F4F5F7" },
-        { "name": "Sage Green", "hex": "#7D9386" },
-        { "name": "Dark Silver", "hex": "#4B5058" }
+        { "name": "Metallic Silver", "hex": "#B5BCC6" }
       ],
       "sortOrder": 5
     },
     {
-      "id": "fazzio-hybrid",
-      "slug": "fazzio-hybrid",
-      "name": "Fazzio Hybrid",
-      "category": "CLASSY",
-      "tagline": "Skutik hybrid ringkas dan stylish untuk ekspresi berkendara anak muda Temanggung.",
-      "otrPrice": 22850000,
-      "minDp": 2300000,
+      "id": "nmax-155",
+      "slug": "all-new-nmax155-connected",
+      "name": "All New NMAX 155 Connected",
+      "category": "MAXi",
+      "tagline": "Skutik touring legendaris 155 cc dengan Y-Connect dan kenyamanan MAXi sejati.",
+      "otrPrice": 32175000,
+      "minDp": 3300000,
       "featured": false,
-      "badge": "Promo DP 10%",
-      "image": "./images/fazzio_hybrid.jpg",
-      "engineCc": "124,86 cc",
-      "power": "6,2 kW / 6.500 rpm",
-      "torque": "10,6 Nm / 4.500 rpm",
-      "transmission": "V-Belt Otomatis Hybrid",
-      "fuelCapacity": "5,1 Liter",
-      "weight": "95 kg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109405058553S83237.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-nmax155-connected/",
+      "engineCc": "155,09 cc",
+      "power": "11,3 kW / 8.000 rpm",
+      "torque": "13,9 Nm / 6.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "7,1 Liter",
+      "weight": "132 kg",
       "highlights": [
-        "Mesin Blue Core Hybrid 125 cc super irit bahan bakar",
-        "Double hook carabiner & kantong depan tertutup dengan USB port",
-        "Smart Key System tanpa anak kunci (varian Neo & Lux)",
-        "Desain modular minimalis mudah dipersonalisasi"
+        "Konektivitas Yamaha Motorcycle Connect (Y-Connect)",
+        "Mesin Blue Core 155 cc VVA berpendingin cairan",
+        "Bagasi luas & posisi kaki santai dua posisi",
+        "Dual Channel ABS & Traction Control System (varian ABS)"
       ],
       "variants": [
-        { "name": "Fazzio Hybrid", "price": 22850000 },
-        { "name": "Fazzio Hybrid Neo", "price": 24650000 },
-        { "name": "Fazzio Hybrid Lux", "price": 25350000 }
+        { "name": "Standard", "price": 32175000 },
+        { "name": "S Version", "price": 33175000 },
+        { "name": "Connected ABS", "price": 36300000 }
       ],
       "colors": [
-        { "name": "Sage Mint", "hex": "#A9C5B4" },
-        { "name": "Warm Ivory", "hex": "#EFECE6" },
-        { "name": "Dull Blue", "hex": "#5E7B94" },
-        { "name": "Prestige Black", "hex": "#22252A" }
+        { "name": "Matte Red", "hex": "#8F1822" },
+        { "name": "Matte Black", "hex": "#1B1D21" },
+        { "name": "Prestige Silver", "hex": "#A9AFB8" }
       ],
       "sortOrder": 6
     },
     {
-      "id": "gear-ultima",
-      "slug": "gear-ultima",
-      "name": "Gear Ultima 125 Hybrid",
-      "category": "MATIC",
-      "tagline": "Skutik serbaguna tangguh untuk kebutuhan harian keluarga dan usaha di segala rute.",
-      "otrPrice": 20450000,
-      "minDp": 2000000,
+      "id": "aerox-155",
+      "slug": "all-new-aerox155-connected",
+      "name": "All New Aerox 155 Connected",
+      "category": "MAXi",
+      "tagline": "Skutik sport 155 cc bertenaga tinggi dengan ban tapak lebar dan gaya balap.",
+      "otrPrice": 28880000,
+      "minDp": 2900000,
       "featured": false,
-      "badge": "Paling Irit",
-      "image": "./images/gear_ultima.jpg",
-      "engineCc": "124,86 cc",
-      "power": "6,2 kW / 6.500 rpm",
-      "torque": "10,6 Nm / 4.500 rpm",
-      "transmission": "V-Belt Otomatis Hybrid",
-      "fuelCapacity": "5,1 Liter",
-      "weight": "96 kg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023102519190474792T91675.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-aerox155-connected/",
+      "engineCc": "155,09 cc",
+      "power": "11,3 kW / 8.000 rpm",
+      "torque": "13,9 Nm / 6.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "5,5 Liter",
+      "weight": "125 kg",
       "highlights": [
-        "Pijakan kaki anak dan dek depan luas anti slip",
-        "Garansi rangka, DiASil cylinder & Forged Piston 5 tahun",
-        "Gantungan barang ganda serta kompartemen charger praktis",
-        "Ban tubeless tapak lebar stabil di jalanan menanjak"
+        "Super Wide Tubeless Tire & desain sporty aerodinamis",
+        "Bagasi besar 25 liter untuk kebutuhan harian",
+        "Electric Power Socket & Full Digital Speedometer",
+        "Fitur Y-Connect notifikasi pesan & panggilan"
       ],
       "variants": [
-        { "name": "Gear Ultima Standard", "price": 20450000 },
-        { "name": "Gear Ultima S Version", "price": 21950000 }
+        { "name": "Standard", "price": 28880000 },
+        { "name": "CyberCity", "price": 29080000 },
+        { "name": "Connected ABS", "price": 32950000 }
       ],
       "colors": [
-        { "name": "Matte Navy Blue", "hex": "#22344D" },
-        { "name": "Tough Charcoal", "hex": "#30343B" },
-        { "name": "Active Silver", "hex": "#9EA5AE" }
+        { "name": "Dull Blue Orange", "hex": "#2D4770" },
+        { "name": "Black Silver", "hex": "#1E2025" },
+        { "name": "Metallic Red", "hex": "#A61C24" }
       ],
       "sortOrder": 7
     },
     {
-      "id": "r15m-abs",
-      "slug": "r15m-abs",
-      "name": "All New R15 Connected",
-      "category": "SPORT",
-      "tagline": "Supersport 155 cc ber-DNA R-Series dengan Quick Shifter dan suspensi USD emas.",
-      "otrPrice": 41650000,
-      "minDp": 4500000,
+      "id": "grand-filano",
+      "slug": "grand-filano",
+      "name": "Grand Filano",
+      "category": "Classy",
+      "tagline": "Skutik neo-retro mewah berteknologi Blue Core Hybrid 125 cc yang timeless.",
+      "otrPrice": 28315000,
+      "minDp": 2900000,
       "featured": true,
-      "badge": "R-Series DNA",
-      "image": "./images/r15m_abs.jpg",
-      "engineCc": "155,09 cc",
-      "power": "14,2 kW / 10.000 rpm",
-      "torque": "14,7 Nm / 8.500 rpm",
-      "transmission": "Manual 6-Speed + A&S",
-      "fuelCapacity": "11,0 Liter",
-      "weight": "140 kg",
+      "badge": "Favorit Classy",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012314263490145D59534.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/grand-filano/",
+      "engineCc": "124,86 cc",
+      "power": "6,1 kW / 6.500 rpm",
+      "torque": "10,4 Nm / 5.000 rpm",
+      "transmission": "Otomatis Hybrid",
+      "fuelCapacity": "4,4 Liter",
+      "weight": "100 kg",
       "highlights": [
-        "Quick Shifter (upshift) & Assist & Slipper Clutch (varian R15M)",
-        "Rangka Deltabox kokoh dengan Aluminium Swing Arm",
-        "Dual Channel ABS & Traction Control System",
-        "M-Shaped Air Duct dengan LED Projector headlamp presisi"
+        "Smart Front Refuel — isi bensin tanpa membuka jok",
+        "Bagasi ekstra lega 27 liter dilengkapi lampu LED",
+        "Digital Speedometer dengan TFT Sub-Display berwarna",
+        "Smart Key System & lampu Full LED elegan"
       ],
       "variants": [
-        { "name": "R15 Connected", "price": 41650000 },
-        { "name": "R15M Connected-ABS", "price": 46200000 }
+        { "name": "Hybrid Neo", "price": 28315000 },
+        { "name": "Hybrid Lux", "price": 29115000 }
       ],
       "colors": [
-        { "name": "Icon Performance Silver", "hex": "#C2C7CF" },
-        { "name": "Icon Blue", "hex": "#0D47E5" },
-        { "name": "Tech Black", "hex": "#1B1E23" }
+        { "name": "Elixir Dark Silver", "hex": "#4B5058" },
+        { "name": "White Pearl", "hex": "#F1F2F4" },
+        { "name": "Royal Iron", "hex": "#62676F" },
+        { "name": "Greenish Gray", "hex": "#7D9386" }
       ],
       "sortOrder": 8
+    },
+    {
+      "id": "fazzio",
+      "slug": "fazzio",
+      "name": "Fazzio",
+      "category": "Classy",
+      "tagline": "Skutik Classy Blue Core Hybrid 125 cc stylish untuk ekspresi berkendara modern.",
+      "otrPrice": 22470000,
+      "minDp": 2300000,
+      "featured": false,
+      "badge": "Promo DP 10%",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012315293027645K32651.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/fazzio/",
+      "engineCc": "124,86 cc",
+      "power": "6,2 kW / 6.500 rpm",
+      "torque": "10,6 Nm / 4.500 rpm",
+      "transmission": "Otomatis Hybrid",
+      "fuelCapacity": "5,1 Liter",
+      "weight": "95 kg",
+      "highlights": [
+        "Teknologi Blue Core Hybrid 125 cc irit & responsif",
+        "Double Hook Carabiner & kompartemen depan tertutup",
+        "Smart Key System pada varian Neo & Lux",
+        "Desain minimalis mudah dikustomisasi"
+      ],
+      "variants": [
+        { "name": "Hybrid", "price": 22470000 },
+        { "name": "Hybrid Neo", "price": 24300000 },
+        { "name": "Hybrid Lux", "price": 25050000 }
+      ],
+      "colors": [
+        { "name": "Red", "hex": "#A81E2B" },
+        { "name": "Sage Green", "hex": "#97B09F" },
+        { "name": "Ivory White", "hex": "#EDEAE3" },
+        { "name": "Black", "hex": "#212327" }
+      ],
+      "sortOrder": 9
+    },
+    {
+      "id": "gear-ultima",
+      "slug": "gear-ultima",
+      "name": "Gear Ultima",
+      "category": "Matic",
+      "tagline": "Skutik utilitas modern berteknologi Hybrid dengan rangka kokoh dan garansi 5 tahun.",
+      "otrPrice": 20140000,
+      "minDp": 2100000,
+      "featured": false,
+      "badge": "Hybrid 125",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202604021124218894J.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/gear-ultima/",
+      "engineCc": "124,86 cc",
+      "power": "6,2 kW / 6.500 rpm",
+      "torque": "10,6 Nm / 4.500 rpm",
+      "transmission": "Otomatis Hybrid",
+      "fuelCapacity": "5,1 Liter",
+      "weight": "96 kg",
+      "highlights": [
+        "Mesin Blue Core Hybrid 125 cc bertenaga di tanjakan",
+        "Garansi rangka, DiASil cylinder & Forged Piston 5 tahun",
+        "Dek kaki luas & pijakan kaki anak nyaman",
+        "Bagasi lapang serta gantungan barang ganda"
+      ],
+      "variants": [
+        { "name": "Standard", "price": 20140000 },
+        { "name": "S Version", "price": 21640000 }
+      ],
+      "colors": [
+        { "name": "Tough Grey", "hex": "#52555A" },
+        { "name": "Matte Red", "hex": "#9A1C26" },
+        { "name": "Dull Blue", "hex": "#273A54" }
+      ],
+      "sortOrder": 10
+    },
+    {
+      "id": "gear-125",
+      "slug": "gear-125",
+      "name": "GEAR 125",
+      "category": "Matic",
+      "tagline": "Skutik serbaguna tangguh, ekonomis, dan praktis untuk mobilitas harian keluarga.",
+      "otrPrice": 19295000,
+      "minDp": 2000000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2024031507431441417B35284.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/gear-125/",
+      "engineCc": "124,96 cc",
+      "power": "7,0 kW / 8.000 rpm",
+      "torque": "9,5 Nm / 5.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "4,2 Liter",
+      "weight": "95 kg",
+      "highlights": [
+        "Electric Power Socket untuk mengisi daya smartphone",
+        "Ban tubeless tapak lebar stabil di jalanan kota",
+        "Stop & Start System (varian S) hemat bahan bakar",
+        "Lampu depan LED dengan hazard lamp"
+      ],
+      "variants": [
+        { "name": "Standard", "price": 19295000 },
+        { "name": "S Version", "price": 20020000 }
+      ],
+      "colors": [
+        { "name": "Matte Red", "hex": "#9C1D24" },
+        { "name": "Matte Silver", "hex": "#9FA5AE" },
+        { "name": "Black", "hex": "#1E1F23" }
+      ],
+      "sortOrder": 11
+    },
+    {
+      "id": "freego-125",
+      "slug": "freego-125",
+      "name": "FreeGo 125",
+      "category": "Matic",
+      "tagline": "Skutik keluarga dengan bagasi 25 liter dan isi bensin praktis di depan.",
+      "otrPrice": 22865000,
+      "minDp": 2300000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202506091443425485Y97917.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/freego-125/",
+      "engineCc": "125 cc",
+      "power": "7,0 kW / 8.000 rpm",
+      "torque": "9,5 Nm / 5.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "4,2 Liter",
+      "weight": "101 kg",
+      "highlights": [
+        "Bagasi super luas 25 liter setara maxi-scooter",
+        "Smart Front Fuel pengisian bensin di bagian depan",
+        "Jok panjang & empuk nyaman untuk berboncengan",
+        "Tersedia varian Connected dengan Y-Connect"
+      ],
+      "variants": [
+        { "name": "Standard", "price": 22865000 },
+        { "name": "Connected", "price": 24650000 }
+      ],
+      "colors": [
+        { "name": "Matte Silver", "hex": "#8D9299" },
+        { "name": "Metallic Red", "hex": "#A31E29" },
+        { "name": "Matte Black", "hex": "#222428" }
+      ],
+      "sortOrder": 12
+    },
+    {
+      "id": "x-ride-125",
+      "slug": "x-ride-125",
+      "name": "X-Ride 125",
+      "category": "Matic",
+      "tagline": "Skutik crossover bergaya adventure dengan setang lebar dan suspensi tangguh.",
+      "otrPrice": 21135000,
+      "minDp": 2200000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025070409402252373C51406.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/x-ride-125/",
+      "engineCc": "125 cc",
+      "power": "7,0 kW / 8.000 rpm",
+      "torque": "9,6 Nm / 5.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "4,2 Liter",
+      "weight": "98 kg",
+      "highlights": [
+        "Sub-Tank Rear Suspension nyaman melewati jalan bergelombang",
+        "Desain naked handlebar bergaya trail perkotaan",
+        "Ban tubeless lebar & headlamp LED DRL",
+        "Answer Back System memudahkan mencari motor"
+      ],
+      "variants": [
+        { "name": "Standard", "price": 21135000 }
+      ],
+      "colors": [
+        { "name": "Black Red", "hex": "#2B1E21" },
+        { "name": "Sand Khaki", "hex": "#A79B84" }
+      ],
+      "sortOrder": 13
+    },
+    {
+      "id": "mio-m3-125",
+      "slug": "mio-m3-125",
+      "name": "Mio M3 125",
+      "category": "Matic",
+      "tagline": "Skutik ramping, ringan, dan super hemat dengan mesin Blue Core 125 cc.",
+      "otrPrice": 18705000,
+      "minDp": 1900000,
+      "featured": false,
+      "badge": "Ekonomis",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025051913533472814Q20921.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/mio-m3-125/",
+      "engineCc": "125 cc",
+      "power": "7,0 kW / 8.000 rpm",
+      "torque": "9,6 Nm / 5.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "4,2 Liter",
+      "weight": "94 kg",
+      "highlights": [
+        "Bobot paling ringan 94 kg mudah dikendalikan siapa saja",
+        "Eco Indicator membantu berkendara lebih irit BBM",
+        "Bagasi lega & desain bodi ramping lincah",
+        "Perawatan mudah & biaya servis terjangkau"
+      ],
+      "variants": [
+        { "name": "Standard", "price": 18705000 }
+      ],
+      "colors": [
+        { "name": "Metallic Red", "hex": "#B51E2B" },
+        { "name": "Metallic Black", "hex": "#1B1C20" },
+        { "name": "Metallic White", "hex": "#EAEBEF" }
+      ],
+      "sortOrder": 14
+    },
+    {
+      "id": "fino-125",
+      "slug": "fino-125",
+      "name": "Fino 125",
+      "category": "Matic",
+      "tagline": "Skutik retro klasik yang chic dan irit dengan mesin Blue Core 125 cc.",
+      "otrPrice": 20400000,
+      "minDp": 2100000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202302210939153521B87826.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/fino-125/",
+      "engineCc": "125 cc",
+      "power": "7,0 kW / 8.000 rpm",
+      "torque": "9,6 Nm / 5.500 rpm",
+      "transmission": "V-Belt Otomatis",
+      "fuelCapacity": "4,2 Liter",
+      "weight": "98 kg",
+      "highlights": [
+        "Lampu depan Diamond Cut LED bergaya retro elegan",
+        "Ban lebar tubeless dengan kenyamanan optimal",
+        "Advance Key System dengan Answer Back",
+        "Tersedia varian Sporty, Premium, dan Grande"
+      ],
+      "variants": [
+        { "name": "Sporty", "price": 20400000 },
+        { "name": "Premium", "price": 20400000 },
+        { "name": "Grande", "price": 21610000 }
+      ],
+      "colors": [
+        { "name": "Luxury Red", "hex": "#8B1723" },
+        { "name": "Creamy White", "hex": "#EFE9DC" },
+        { "name": "Matte Blue", "hex": "#2F4562" }
+      ],
+      "sortOrder": 15
     },
     {
       "id": "xsr-155",
       "slug": "xsr-155",
       "name": "XSR 155",
-      "category": "SPORT",
-      "tagline": "Sport heritage ikonik yang memadukan estetika klasik abadi dan teknologi modern VVA.",
-      "otrPrice": 39450000,
+      "category": "Sport",
+      "tagline": "Sport heritage ikonik yang memadukan estetika klasik abadi dan mesin 155 cc VVA.",
+      "otrPrice": 39565000,
       "minDp": 4000000,
       "featured": false,
       "badge": "Sport Heritage",
-      "image": "./images/xsr_155.jpg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015110954865E18335.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/xsr-155/",
       "engineCc": "155,09 cc",
       "power": "14,2 kW / 10.000 rpm",
       "torque": "14,7 Nm / 8.500 rpm",
-      "transmission": "Manual 6-Speed + A&S",
+      "transmission": "Manual 6-Speed",
       "fuelCapacity": "10,4 Liter",
       "weight": "134 kg",
       "highlights": [
         "Lampu depan & belakang LED bundar bergaya retro autentik",
-        "Jok single-piece kulit jahit klasik ergonomis",
+        "Jok single-piece kulit klasik ergonomis",
         "Suspensi depan Inverted USD Fork dengan ban dual-purpose",
-        "Full LCD Digital Speedometer bundar informatif"
+        "Assist & Slipper Clutch untuk perpindahan gigi halus"
       ],
       "variants": [
-        { "name": "XSR 155 Standard", "price": 39450000 }
+        { "name": "Standard", "price": 39565000 }
       ],
       "colors": [
-        { "name": "Matte Silver Premium", "hex": "#B9BEC6" },
-        { "name": "Matte Black Elegance", "hex": "#1C1E22" },
-        { "name": "Light Blue Wanderlust", "hex": "#668FB3" }
+        { "name": "Metallic Brown Authentic", "hex": "#5C4033" },
+        { "name": "Matte Silver Premium", "hex": "#B5BAC2" },
+        { "name": "Matte Black Elegance", "hex": "#1B1C20" }
       ],
-      "sortOrder": 9
+      "sortOrder": 16
     },
     {
-      "id": "wr-155-r",
-      "slug": "wr-155-r",
-      "name": "WR 155 R",
-      "category": "OFF-ROAD & MOPED",
-      "tagline": "Dual-purpose tangguh siap menaklukkan jalur perbukitan Sindoro, Sumbing & Temanggung.",
-      "otrPrice": 39950000,
+      "id": "r15",
+      "slug": "all-new-r15-connected",
+      "name": "R15",
+      "category": "Sport",
+      "tagline": "Supersport 155 cc ber-DNA R-Series dengan Quick Shifter dan suspensi USD emas.",
+      "otrPrice": 41500000,
+      "minDp": 4300000,
+      "featured": true,
+      "badge": "R-Series DNA",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2024072510414155568H76580.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-R15-connected/",
+      "engineCc": "155,09 cc",
+      "power": "14,2 kW / 10.000 rpm",
+      "torque": "14,7 Nm / 8.500 rpm",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "11,0 Liter",
+      "weight": "140 kg",
+      "highlights": [
+        "Quick Shifter & Traction Control System (varian R15M)",
+        "Rangka Deltabox kokoh dengan Aluminium Swing Arm",
+        "Dual Channel ABS & Assist & Slipper Clutch",
+        "M-Shaped Air Duct dengan LED Projector headlamp"
+      ],
+      "variants": [
+        { "name": "R15 Connected", "price": 41500000 },
+        { "name": "R15M Connected-ABS", "price": 46200000 }
+      ],
+      "colors": [
+        { "name": "Icon Performance", "hex": "#C2C7CF" },
+        { "name": "Tech Black", "hex": "#1A1B1E" },
+        { "name": "Racing Blue", "hex": "#0D47E5" }
+      ],
+      "sortOrder": 17
+    },
+    {
+      "id": "r25",
+      "slug": "r25",
+      "name": "R25",
+      "category": "Sport",
+      "tagline": "Supersport 250 cc dua silinder dengan aerodinamika baru dan konektivitas Y-Connect.",
+      "otrPrice": 75550000,
+      "minDp": 10000000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015411993760O36900.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/r25/",
+      "engineCc": "249 cc",
+      "power": "26,4 kW / 12.000 rpm",
+      "torque": "22,6 Nm / 10.000 rpm",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "14,0 Liter",
+      "weight": "166 kg",
+      "highlights": [
+        "Mesin 2 silinder 250 cc DOHC bertenaga tinggi",
+        "Suspensi depan Inverted USD Fork dengan Dual Channel ABS",
+        "Assist & Slipper Clutch serta Full Digital Speedometer",
+        "Desain fairing aerodinamis M-Shaped terbaru"
+      ],
+      "variants": [
+        { "name": "R25 ABS", "price": 75550000 }
+      ],
+      "colors": [
+        { "name": "Midnight Black", "hex": "#16171A" },
+        { "name": "Racing Blue", "hex": "#1242B8" }
+      ],
+      "sortOrder": 18
+    },
+    {
+      "id": "mt-25",
+      "slug": "mt25",
+      "name": "MT-25",
+      "category": "Sport",
+      "tagline": "Hyper naked bike 250 cc dua silinder dengan karakter agresif Master of Torque.",
+      "otrPrice": 65750000,
+      "minDp": 8500000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015192887371O6508.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/mt25/",
+      "engineCc": "249 cc",
+      "power": "26,4 kW / 12.000 rpm",
+      "torque": "22,6 Nm / 10.000 rpm",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "14,0 Liter",
+      "weight": "165 kg",
+      "highlights": [
+        "Mesin 2 silinder 250 cc responsif di putaran menengah",
+        "Posisi berkendara tegak ergonomis untuk dalam & luar kota",
+        "Suspensi depan USD Fork kokoh & LED Projector",
+        "Assist & Slipper Clutch ringan di tangan"
+      ],
+      "variants": [
+        { "name": "MT-25 Standard", "price": 65750000 }
+      ],
+      "colors": [
+        { "name": "Midnight Black", "hex": "#1C1D21" },
+        { "name": "Ice Storm", "hex": "#9AA0A8" }
+      ],
+      "sortOrder": 19
+    },
+    {
+      "id": "mt-15",
+      "slug": "mt15",
+      "name": "MT-15",
+      "category": "Sport",
+      "tagline": "Naked streetfighter 155 cc lincah dengan wajah LED futuristik khas seri MT.",
+      "otrPrice": 40515000,
+      "minDp": 4200000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015144954158N49912.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/mt15/",
+      "engineCc": "155,09 cc",
+      "power": "14,2 kW / 10.000 rpm",
+      "torque": "14,7 Nm / 8.500 rpm",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "10,4 Liter",
+      "weight": "133 kg",
+      "highlights": [
+        "LED Projector headlamp dengan posisi berkendara agresif",
+        "Suspensi depan Inverted USD Fork emas",
+        "Rangka Deltabox & Aluminium Swing Arm",
+        "Big Bike Engine Switch terintegrasi"
+      ],
+      "variants": [
+        { "name": "MT-15 Standard", "price": 40515000 }
+      ],
+      "colors": [
+        { "name": "Metallic Dark Grey", "hex": "#3C3F45" },
+        { "name": "Metallic Blue", "hex": "#1841A8" }
+      ],
+      "sortOrder": 20
+    },
+    {
+      "id": "vixion-155",
+      "slug": "vixion",
+      "name": "Vixion 155",
+      "category": "Sport",
+      "tagline": "Motor sport naked legendaris Indonesia yang tangguh, irit, dan nyaman harian.",
+      "otrPrice": 31050000,
+      "minDp": 3200000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109421344125G78257.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/vixion/",
+      "engineCc": "149,8 cc",
+      "power": "12,2 kW / 8.500 rpm",
+      "torque": "14,5 Nm / 7.500 rpm",
+      "transmission": "Manual 5-Speed",
+      "fuelCapacity": "12,0 Liter",
+      "weight": "132 kg",
+      "highlights": [
+        "Rangka Deltabox stabil & kokoh untuk touring",
+        "Assist & Slipper Clutch membuat kopling jauh lebih ringan",
+        "Lampu depan & belakang LED modern",
+        "Tersedia pilihan Vixion R 155 VVA 6-percepatan"
+      ],
+      "variants": [
+        { "name": "Vixion Standard", "price": 31050000 },
+        { "name": "Vixion R 155", "price": 34800000 }
+      ],
+      "colors": [
+        { "name": "Matte Black", "hex": "#1F2024" },
+        { "name": "Matte Red", "hex": "#9E1B24" }
+      ],
+      "sortOrder": 21
+    },
+    {
+      "id": "wr155r",
+      "slug": "wr155r",
+      "name": "WR155R",
+      "category": "Off-Road",
+      "tagline": "Dual-purpose andalan jalur perbukitan Sindoro, Sumbing & Kabupaten Temanggung.",
+      "otrPrice": 40575000,
       "minDp": 4200000,
       "featured": false,
       "badge": "Favorit Lereng",
-      "image": "./images/wr155r.jpg",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012216283431324H51389.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/wr155r/",
       "engineCc": "155,09 cc",
       "power": "12,3 kW / 10.000 rpm",
       "torque": "14,3 Nm / 6.500 rpm",
@@ -365,31 +777,164 @@
       "fuelCapacity": "8,1 Liter",
       "weight": "134 kg",
       "highlights": [
-        "Mesin 155 cc VVA berpendingin cairan bertorsi kuat di tanjakan",
-        "Suspensi depan berdiameter 41 mm long-travel siap jalur tanah",
-        "Ground clearance tinggi 245 mm dengan ban dual-purpose",
+        "Mesin 155 cc VVA berpendingin cairan bertorsi kuat",
+        "Suspensi depan 41 mm long-travel & ground clearance 245 mm",
+        "Ban dual-purpose tangguh di aspal maupun tanah",
         "Rangka Semi Double Cradle ringan dan tahan benturan"
       ],
       "variants": [
-        { "name": "WR 155 R Standard", "price": 39950000 }
+        { "name": "WR155R Standard", "price": 40575000 }
       ],
       "colors": [
-        { "name": "Yamaha Blue", "hex": "#0F46D9" },
-        { "name": "Yamaha Black", "hex": "#1F2227" }
+        { "name": "Yamaha Blue", "hex": "#1246C9" },
+        { "name": "Yamaha Black", "hex": "#1E1F23" }
       ],
-      "sortOrder": 10
+      "sortOrder": 22
+    },
+    {
+      "id": "yz125x",
+      "slug": "yz125x",
+      "name": "YZ125X",
+      "category": "Off-Road",
+      "tagline": "Motor kompetisi cross-country 2-tak 125 cc super ringan untuk enduro serius.",
+      "otrPrice": 97000000,
+      "minDp": 20000000,
+      "featured": false,
+      "badge": "Off The Road",
+      "priceLabel": "Off The Road",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109380676612O51500.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/yz125x/",
+      "engineCc": "125 cc (2-Tak)",
+      "power": "Spesifikasi Kompetisi",
+      "torque": "Torsi Enduro 2-Tak",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "7,0 Liter",
+      "weight": "95 kg",
+      "highlights": [
+        "Mesin 125 cc 2-tak YPVS dengan rasio gigi khusus enduro",
+        "Rangka semi-double-cradle aluminium ultra ringan",
+        "Suspensi KYB® fully adjustable siap jalur ekstrem",
+        "Unit spesial kompetisi (harga Off The Road)"
+      ],
+      "variants": [
+        { "name": "YZ125X (Off The Road)", "price": 97000000 }
+      ],
+      "colors": [
+        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+      ],
+      "sortOrder": 23
+    },
+    {
+      "id": "yz250x",
+      "slug": "yz250x",
+      "name": "YZ250X",
+      "category": "Off-Road",
+      "tagline": "Motor enduro 2-tak 249 cc bertenaga buas dengan handling presisi di medan berat.",
+      "otrPrice": 120000000,
+      "minDp": 25000000,
+      "featured": false,
+      "badge": "Off The Road",
+      "priceLabel": "Off The Road",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109375152800F19002.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/yz250x/",
+      "engineCc": "249 cc (2-Tak)",
+      "power": "Spesifikasi Kompetisi",
+      "torque": "Torsi Besar 2-Tak",
+      "transmission": "Manual 5-Speed",
+      "fuelCapacity": "8,0 Liter",
+      "weight": "104 kg",
+      "highlights": [
+        "Transmisi wide-ratio 5-speed untuk karakter cross-country",
+        "Suspensi KYB® Speed Sensitive System",
+        "Tangki 8 liter & standar samping aluminium bawaan",
+        "Unit spesial kompetisi (harga Off The Road)"
+      ],
+      "variants": [
+        { "name": "YZ250X (Off The Road)", "price": 120000000 }
+      ],
+      "colors": [
+        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+      ],
+      "sortOrder": 24
+    },
+    {
+      "id": "yz250f",
+      "slug": "yz250f",
+      "name": "YZ250F",
+      "category": "Off-Road",
+      "tagline": "Juara motocross 4-tak 250 cc dengan Reverse Cylinder Head dan Yamaha Power Tuner.",
+      "otrPrice": 129000000,
+      "minDp": 26000000,
+      "featured": false,
+      "badge": "Off The Road",
+      "priceLabel": "Off The Road",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109373194981T79382.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/yz250f/",
+      "engineCc": "250 cc (4-Tak)",
+      "power": "Spesifikasi Motocross",
+      "torque": "High-Rev 4-Stroke",
+      "transmission": "Manual 5-Speed",
+      "fuelCapacity": "6,2 Liter",
+      "weight": "105 kg",
+      "highlights": [
+        "Konfigurasi Reverse Cylinder Head untuk sentralisasi massa",
+        "Tuning karakter mesin langsung lewat smartphone app",
+        "Electric Starter praktis dengan baterai lithium-ion",
+        "Unit spesial kompetisi (harga Off The Road)"
+      ],
+      "variants": [
+        { "name": "YZ250F (Off The Road)", "price": 129000000 }
+      ],
+      "colors": [
+        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+      ],
+      "sortOrder": 25
+    },
+    {
+      "id": "yz250fx",
+      "slug": "yz250fx",
+      "name": "YZ250FX",
+      "category": "Off-Road",
+      "tagline": "Senjata utama cross-country 4-tak 250 cc dengan transmisi 6-speed dan tangki besar.",
+      "otrPrice": 124000000,
+      "minDp": 25000000,
+      "featured": false,
+      "badge": "Off The Road",
+      "priceLabel": "Off The Road",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109371267312O21366.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/yz250fx/",
+      "engineCc": "250 cc (4-Tak)",
+      "power": "Spesifikasi Cross-Country",
+      "torque": "Wide-Ratio 6-Speed",
+      "transmission": "Manual 6-Speed",
+      "fuelCapacity": "8,2 Liter",
+      "weight": "111 kg",
+      "highlights": [
+        "Transmisi 6-percepatan khusus jalur enduro jarak jauh",
+        "Skid plate & indikator bensin terintegrasi",
+        "Suspensi KYB® tuned untuk batuan dan akar hutan",
+        "Unit spesial kompetisi (harga Off The Road)"
+      ],
+      "variants": [
+        { "name": "YZ250FX (Off The Road)", "price": 124000000 }
+      ],
+      "colors": [
+        { "name": "Team Yamaha Blue", "hex": "#0F45C8" }
+      ],
+      "sortOrder": 26
     },
     {
       "id": "mx-king-150",
       "slug": "mx-king-150",
       "name": "MX King 150",
-      "category": "OFF-ROAD & MOPED",
-      "tagline": "Rajanya bebek sport 150 cc dengan kelincahan tinggi dan karakter mesin bertenaga.",
-      "otrPrice": 27650000,
-      "minDp": 2800000,
+      "category": "Moped",
+      "tagline": "The King of Street — bebek sport 150 cc berpendingin cairan dengan kelincahan tinggi.",
+      "otrPrice": 28725000,
+      "minDp": 2900000,
       "featured": false,
-      "badge": "Legenda Jalanan",
-      "image": "./images/mx_king_150.jpg",
+      "badge": "King of Street",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025120815512769463M45846.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/mx-king-150/",
       "engineCc": "149,7 cc",
       "power": "11,3 kW / 8.500 rpm",
       "torque": "13,8 Nm / 7.000 rpm",
@@ -397,123 +942,167 @@
       "fuelCapacity": "4,2 Liter",
       "weight": "118 kg",
       "highlights": [
-        "Ban depan & belakang tubeless lebar dengan cakram ganda",
-        "Tri-LED Headlamp agresif dengan pencahayaan fokus malam hari",
-        "Full Digital Speedometer bergaya sport racing",
-        "Mesin 4-valve liquid cooled tangguh untuk harian & touring"
+        "Tri-LED headlamp tajam dilengkapi lampu hazard",
+        "Ban tubeless lebar & rem cakram ganda",
+        "Speedometer full digital modern bergaya balap",
+        "Mesin 4-valve liquid cooled Forged Piston & DiASil"
       ],
       "variants": [
-        { "name": "MX King 150 Standard", "price": 27650000 }
+        { "name": "MX King 150", "price": 28725000 }
       ],
       "colors": [
-        { "name": "Cyber Racing Blue", "hex": "#1449C7" },
-        { "name": "Red Velocity", "hex": "#C81E2B" },
-        { "name": "Silver Obsidian", "hex": "#7D8590" }
+        { "name": "Blue", "hex": "#1442B8" },
+        { "name": "Silver", "hex": "#7D8590" },
+        { "name": "Cyber City", "hex": "#2A2E44" }
       ],
-      "sortOrder": 11
+      "sortOrder": 27
+    },
+    {
+      "id": "jupiter-z1",
+      "slug": "jupiter-z1",
+      "name": "Jupiter Z1",
+      "category": "Moped",
+      "tagline": "Bebek legendaris responsif dan irit dengan sistem injeksi presisi Yamaha.",
+      "otrPrice": 22280000,
+      "minDp": 2300000,
+      "featured": false,
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025061108344332282O17129.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/jupiter-z1/",
+      "engineCc": "113,7 cc",
+      "power": "7,4 kW / 7.750 rpm",
+      "torque": "9,8 Nm / 6.750 rpm",
+      "transmission": "Manual 4-Speed",
+      "fuelCapacity": "4,1 Liter",
+      "weight": "102 kg",
+      "highlights": [
+        "Teknologi Fuel Injection & Forged Piston awet",
+        "Desain aerodinamis dengan lampu depan ganda",
+        "Tangguh di tanjakan dan sangat hemat BBM",
+        "Suku cadang melimpah di bengkel resmi Sudirman Motor"
+      ],
+      "variants": [
+        { "name": "Jupiter Z1", "price": 22280000 }
+      ],
+      "colors": [
+        { "name": "Metallic Red", "hex": "#A81C26" },
+        { "name": "Metallic Black", "hex": "#1D1E22" },
+        { "name": "Metallic Cyan", "hex": "#3B7C8C" }
+      ],
+      "sortOrder": 28
+    },
+    {
+      "id": "vega-force",
+      "slug": "vega-force",
+      "name": "Vega Force",
+      "category": "Moped",
+      "tagline": "Motor bebek harian bandel, hemat bahan bakar, dan ramah biaya perawatan.",
+      "otrPrice": 19900000,
+      "minDp": 2000000,
+      "featured": false,
+      "badge": "Super Irit",
+      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023060510573539478H29934.png",
+      "officialUrl": "https://www.yamaha-motor.co.id/product/vega-force/",
+      "engineCc": "114 cc",
+      "power": "6,41 kW / 7.000 rpm",
+      "torque": "9,53 Nm / 5.500 rpm",
+      "transmission": "Manual 4-Speed",
+      "fuelCapacity": "4,0 Liter",
+      "weight": "96 kg",
+      "highlights": [
+        "Mesin 114 cc Fuel Injection sangat irit untuk usaha & kerja",
+        "Bagasi luas 9,2 liter terbesar di kelasnya",
+        "Velg racing sporty & kunci kontak berpengaman",
+        "Perawatan cepat dan ekonomis"
+      ],
+      "variants": [
+        { "name": "Vega Force", "price": 19900000 }
+      ],
+      "colors": [
+        { "name": "Metallic Black Yellow", "hex": "#1F2024" },
+        { "name": "Metallic Red", "hex": "#9F1D26" }
+      ],
+      "sortOrder": 29
     }
   ],
   "promotions": [
     {
       "id": "promo-maxi-tenor",
-      "title": "Potongan Tenor s/d 3x Seri MAXI",
-      "subtitle": "Khusus pembelian kredit NMAX \"TURBO\", AEROX ALPHA, dan LEXi LX 155 wilayah Temanggung Raya.",
+      "title": "Potongan Tenor s/d 3x Seri MAXi",
+      "subtitle": "Khusus pembelian kredit NMAX \"TURBO\", Aerox Alpha, dan LEXi LX 155 di Yamaha Sudirman Motor.",
       "badge": "Best Deal",
       "discountLabel": "Hemat s/d Rp 3,8 Juta",
-      "promoCode": "TMG-MAXI3X",
+      "promoCode": "YSM-MAXI3X",
       "validUntil": "31 Desember 2026",
-      "terms": "Berlaku untuk pengajuan kredit tenor 29 atau 35 bulan melalui leasing BAF, Adira, atau OTO di seluruh cabang resmi Yamaha Temanggung.",
+      "terms": "Berlaku untuk pengajuan kredit tenor 29 atau 35 bulan melalui leasing resmi di seluruh cabang Yamaha Sudirman Motor (Pusat, Ngadirejo, dan Kandangan).",
       "linkedSlug": "nmax-turbo"
     },
     {
       "id": "promo-classy-dp",
       "title": "DP Ringan Classy Mulai 10%",
-      "subtitle": "Bawa pulang Grand Filano Hybrid atau Fazzio Hybrid cukup dengan DP mulai Rp 2,3 Jutaan.",
+      "subtitle": "Bawa pulang Grand Filano atau Fazzio Hybrid cukup dengan DP mulai Rp 2,3 Jutaan.",
       "badge": "Promo Kredit",
       "discountLabel": "Gratis Helm Eksklusif",
-      "promoCode": "TMG-CLASSY10",
+      "promoCode": "YSM-CLASSY10",
       "validUntil": "31 Desember 2026",
-      "terms": "Syarat mudah cukup KTP Temanggung & KK. Gratis pengiriman unit langsung ke rumah area Temanggung, Parakan, Kranggan, dan Ngadirejo.",
+      "terms": "Syarat mudah cukup KTP & KK Temanggung. Gratis pengantaran unit ke rumah area Temanggung Kota, Ngadirejo, dan Kandangan.",
       "linkedSlug": "grand-filano"
     },
     {
       "id": "promo-servis-yamalube",
       "title": "Gratis Jasa Servis & Oli Yamalube 1 Tahun",
-      "subtitle": "Untuk setiap pembelian unit baru 2026 maupun program perawatan berkala di Bengkel Resmi 3S.",
+      "subtitle": "Untuk setiap pembelian unit baru maupun perawatan berkala di Bengkel Resmi Yamaha Sudirman Motor.",
       "badge": "After-Sales",
       "discountLabel": "Voucher SKY Gratis",
-      "promoCode": "TMG-SERVIS3S",
+      "promoCode": "YSM-SERVIS3S",
       "validUntil": "31 Desember 2026",
-      "terms": "Kupon servis berkala resmi berlaku di 5 bengkel Yamaha Temanggung termasuk layanan jemput/kunjung SKY dalam radius 10 km.",
+      "terms": "Berlaku di Bengkel Resmi Yamaha Sudirman Motor Pusat, Cabang Ngadirejo, dan Cabang Kandangan termasuk layanan kunjung SKY.",
       "linkedSlug": "gear-ultima"
     },
     {
       "id": "promo-tradein",
       "title": "Program Tukar Tambah Motor Lama",
-      "subtitle": "Taksiran harga tinggi semua merek untuk upgrade ke Yamaha terbaru 2026 tanpa ribet.",
+      "subtitle": "Taksiran harga tinggi semua merek untuk upgrade ke lini resmi Yamaha 2026 di Sudirman Motor.",
       "badge": "Trade-In",
       "discountLabel": "Subsidi s/d Rp 1,5 Juta",
-      "promoCode": "TMG-TRADEIN",
+      "promoCode": "YSM-TRADEIN",
       "validUntil": "31 Desember 2026",
-      "terms": "Bawa motor lama beserta BPKB & STNK asli ke cabang flagship Sudirman Motor untuk inspeksi cepat 20 menit dan persetujuan hari yang sama.",
+      "terms": "Bawa motor lama beserta BPKB & STNK asli ke Yamaha Sudirman Motor Jl. Jend. Sudirman No. 65 untuk inspeksi cepat 20 menit.",
       "linkedSlug": "aerox-alpha"
     }
   ],
   "branches": [
     {
-      "id": "sudirman-motor",
+      "id": "sudirman-motor-pusat",
       "name": "Yamaha Sudirman Motor",
-      "role": "Flagship 3S",
+      "role": "Pusat / Flagship 3S",
       "address": "Jl. Jenderal Sudirman No. 65, Mardisari, Kertosari",
       "district": "Temanggung Kota",
       "phone": "(0293) 493555",
       "hours": "Senin – Sabtu, 08.00 – 17.00 WIB",
       "services": ["Sales", "Service Resmi", "Spare Part", "SKY", "Test Ride"],
-      "mapsQuery": "Yamaha Sudirman Motor Temanggung Jl Jenderal Sudirman No 65"
+      "mapsQuery": "Yamaha Sudirman Motor Jl Jenderal Sudirman No 65 Temanggung"
     },
     {
-      "id": "deta-temanggung",
-      "name": "Yamaha Deta Temanggung",
-      "role": "Cabang 3S",
-      "address": "Jl. Jenderal MT Haryono, Kauman, Manding",
-      "district": "Temanggung",
-      "phone": "(0293) 491882",
-      "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part", "Trade-In"],
-      "mapsQuery": "Yamaha Deta Temanggung Jl MT Haryono Manding"
-    },
-    {
-      "id": "mataram-sakti-kranggan",
-      "name": "Yamaha Mataram Sakti Kranggan",
-      "role": "Cabang 3S",
-      "address": "Jl. Raya Kranggan RT 01/03, Kranggan",
-      "district": "Kranggan",
-      "phone": "(0293) 492140",
-      "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part", "Test Ride"],
-      "mapsQuery": "Yamaha Mataram Sakti Kranggan Temanggung"
-    },
-    {
-      "id": "pandean-parakan",
-      "name": "Yamaha Pandean Baru Motor",
-      "role": "Cabang 3S",
-      "address": "Jl. Letnan Suwaji No. 71, Parakan",
-      "district": "Parakan",
-      "phone": "(0293) 596218",
-      "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part", "SKY"],
-      "mapsQuery": "Yamaha Pandean Baru Motor Parakan Temanggung"
-    },
-    {
-      "id": "sudirman-ngadirejo",
+      "id": "sudirman-motor-2",
       "name": "Yamaha Sudirman Motor 2",
-      "role": "Cabang 3S",
-      "address": "Jl. Raya Ngadirejo – Candiroto Km. 1, Ngadirejo",
+      "role": "Cabang 3S Ngadirejo",
+      "address": "Jl. Raya Ngadirejo – Candiroto Km. 1",
       "district": "Ngadirejo",
       "phone": "(0293) 591044",
       "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
-      "services": ["Sales", "Service Resmi", "Spare Part"],
+      "services": ["Sales", "Service Resmi", "Spare Part", "SKY"],
       "mapsQuery": "Yamaha Sudirman Motor 2 Ngadirejo Temanggung"
+    },
+    {
+      "id": "sudirman-motor-3",
+      "name": "Yamaha Sudirman Motor 3",
+      "role": "Cabang 3S Kandangan",
+      "address": "Desa Kandangan RT 02 RW 07",
+      "district": "Kandangan",
+      "phone": "(0293) 493555",
+      "hours": "Senin – Sabtu, 08.00 – 16.30 WIB",
+      "services": ["Sales", "Service Resmi", "Spare Part"],
+      "mapsQuery": "Yamaha Sudirman Motor 3 Kandangan Temanggung"
     }
   ],
   "reviews": [
@@ -523,17 +1112,17 @@
       "district": "Kertosari, Temanggung",
       "motorcycleModel": "NMAX \"TURBO\"",
       "rating": 5,
-      "comment": "Proses kredit cepat dan transparan tanpa biaya tersembunyi. Pagi pengajuan lewat WhatsApp, sore unit sudah diantar rapi ke rumah dengan penjelasan fitur Y-Shift yang jelas.",
+      "comment": "Proses kredit di Sudirman Motor pusat cepat dan transparan tanpa biaya tersembunyi. Pagi pengajuan lewat WhatsApp, sore unit sudah diantar rapi ke rumah.",
       "verified": true,
       "dateLabel": "November 2026"
     },
     {
       "id": "rev-2",
       "authorName": "Rina Wulandari",
-      "district": "Parakan",
-      "motorcycleModel": "Grand Filano Hybrid",
+      "district": "Temanggung Kota",
+      "motorcycleModel": "Grand Filano",
       "rating": 5,
-      "comment": "Suka sekali pelayanan cabang Parakan. Warna Pearl Cream ready stock, dapat promo helm eksklusif dan gratis servis 1 tahun. Sangat nyaman dipakai harian.",
+      "comment": "Pelayanan di Jl. Sudirman No. 65 sangat ramah dan profesional. Dapat promo helm eksklusif dan gratis servis 1 tahun dengan penjelasan fitur yang lengkap.",
       "verified": true,
       "dateLabel": "Oktober 2026"
     },
@@ -541,19 +1130,19 @@
       "id": "rev-3",
       "authorName": "Dimas Pratama",
       "district": "Ngadirejo",
-      "motorcycleModel": "WR 155 R",
+      "motorcycleModel": "WR155R",
       "rating": 5,
-      "comment": "Ambil WR 155 R buat aktivitas di perbukitan lereng Sindoro. Tenaga mesinnya mantap di tanjakan, dan layanan SKY bengkel resminya benar-benar membantu saat jadwal padat.",
+      "comment": "Ambil WR155R di Sudirman Motor 2 Ngadirejo buat rute lereng Sindoro. Tenaga mantap di tanjakan, dan layanan SKY bengkel resminya sangat membantu.",
       "verified": true,
       "dateLabel": "Oktober 2026"
     },
     {
       "id": "rev-4",
       "authorName": "Siti Aminah",
-      "district": "Kranggan",
-      "motorcycleModel": "Fazzio Hybrid",
+      "district": "Kandangan",
+      "motorcycleModel": "Fazzio",
       "rating": 5,
-      "comment": "Simulasi kredit di website cocok banget dengan hitungan asli di dealer Mataram Sakti Kranggan. Tim sales ramah, sabar jelaskan pilihan tenor dan cicilan.",
+      "comment": "Dekat rumah ada Sudirman Motor 3 Kandangan. Simulasi kredit di website cocok dengan hitungan asli di dealer, tim sales sabar jelaskan pilihan tenor.",
       "verified": true,
       "dateLabel": "September 2026"
     }
