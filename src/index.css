@@ -2166,7 +2166,7 @@ a {
    IMMERSIVE DYNAMIC HERO SHOWCASE
    ========================================================= */
 .hero-immersive {
-  min-height: min(92vh, 840px);
+  min-height: min(88vh, 720px);
   position: relative;
   overflow: hidden;
   background: #08090c;
@@ -2215,14 +2215,14 @@ a {
 
 .hero-watermark {
   position: absolute;
-  right: -2%;
-  top: 16%;
+  right: -1%;
+  top: 10%;
   font-family: var(--font-display);
-  font-size: clamp(110px, 19vw, 270px);
+  font-size: clamp(92px, 14vw, 210px);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 255, 255, 0.032);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -2236,23 +2236,23 @@ a {
   display: grid;
   grid-template-columns: 1.02fr 1.08fr;
   align-items: center;
-  gap: 44px;
-  padding: 68px 24px 48px;
+  gap: 36px;
+  padding: 40px 24px 36px;
 }
 
 .hero-immersive .hero-kicker {
   color: #eb5d6e;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-immersive .hero-title {
-  font-size: clamp(36px, 4.9vw, 60px);
+  font-size: clamp(34px, 4.4vw, 54px);
   line-height: 1.05;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-immersive .hero-description {
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 /* Switcher tabs */
@@ -2260,7 +2260,7 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 38px;
+  margin-top: 26px;
   max-width: 500px;
 }
 
@@ -2339,7 +2339,7 @@ a {
 .hero-bike-wrap {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 290px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2351,8 +2351,8 @@ a {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 560px;
-  max-height: 410px;
+  max-width: 500px;
+  max-height: 330px;
   object-fit: contain;
   filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.72));
   animation: heroBikeReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);

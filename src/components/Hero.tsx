@@ -75,8 +75,14 @@ export default function Hero({
     setActiveIdx((prev) => (prev + 1) % spotlight.length);
   }
 
+  const watermarkMap: Record<string, string> = {
+    'nmax-turbo': 'NMAX',
+    'aerox-alpha': 'AEROX',
+    'grand-filano': 'FILANO',
+    r15: 'R15',
+  };
   const watermark = activeMoto
-    ? activeMoto.name.replace(/["']/g, '').split(' ')[0].toUpperCase()
+    ? watermarkMap[activeMoto.id] || activeMoto.name.replace(/["']/g, '').split(' ')[0].toUpperCase()
     : 'YAMAHA';
 
   return (
