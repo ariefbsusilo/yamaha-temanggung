@@ -6447,6 +6447,13 @@ a {
   }
 }
 
+@media (max-width: 1080px) {
+  .hero-v2-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 @media (max-width: 640px) {
   .hero-v2-visuals {
     grid-template-columns: minmax(0, 1fr);
