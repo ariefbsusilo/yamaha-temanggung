@@ -213,13 +213,10 @@ export default function SparePartPage({
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">
-            Yamaha Genuine Parts &amp; Yamalube · {settings.yacsCode || 'YACS 09059'}
-          </span>
-          <h1 className="page-hero-title">Suku Cadang &amp; Oli Asli</h1>
+          <h1 className="page-hero-title">Suku cadang &amp; oli asli</h1>
           <p className="page-hero-sub">
-            Seluruh suku cadang original YGP dan pelumas resmi Yamalube tersedia langsung
-            di counter bengkel Sudirman Motor Temanggung.
+            Yamaha Genuine Parts (YGP) dan oli Yamalube resmi tersedia di counter bengkel{' '}
+            {settings.yacsCode || 'YACS 09059'} Sudirman Motor Temanggung.
           </p>
         </div>
       </section>
@@ -231,14 +228,14 @@ export default function SparePartPage({
             <div className="sparepart-photo-pair">
               <figure className="sparepart-photo-card">
                 <img
-                  src="./images/dealer/sparepart-yamalube.jpg"
+                  src="./images/dealer/sparepart-yamalube.webp"
                   alt="Rak spare part original YGP dan oli Yamalube Yamaha Sudirman Motor"
                 />
                 <figcaption>Gudang Spare Part &amp; Yamalube</figcaption>
               </figure>
               <figure className="sparepart-photo-card">
                 <img
-                  src="./images/dealer/counter-servis-yacs.jpg"
+                  src="./images/dealer/counter-servis-yacs.webp"
                   alt="Counter layanan bengkel dan klaim garansi YACS 09059"
                 />
                 <figcaption>Counter Resmi · {settings.yacsCode || 'YACS 09059'}</figcaption>

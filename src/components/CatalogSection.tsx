@@ -169,8 +169,15 @@ export default function CatalogSection({
                       key={activeColor?.image || moto.image}
                       src={activeColor?.image || moto.image}
                       alt={`Yamaha ${moto.name}${activeColor ? ` - ${activeColor.name}` : ''}`}
-                      className="moto-color-fade"
+                      width={480}
+                      height={320}
                       loading="lazy"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = moto.image;
+                      }}
                     />
                     <div className="moto-top-overlay">
                       {moto.badge ? (

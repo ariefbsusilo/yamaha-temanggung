@@ -1,25 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { GitCompareArrows, MessageCircle, X } from 'lucide-react';
-import AdminPage from './components/AdminPage';
-import CatalogSection from './components/CatalogSection';
-import CompareModal from './components/CompareModal';
 import Footer from './components/Footer';
 import HomePage from './components/HomePage';
-import KreditPromoPage, { type KreditTab } from './components/KreditPromoPage';
 import MobileBottomNav from './components/MobileBottomNav';
-import MotorcycleModal from './components/MotorcycleModal';
 import Navbar, { type NavRouteId } from './components/Navbar';
-import ProfilePage, { type ProfileTab } from './components/ProfilePage';
-import SavedModal from './components/SavedModal';
-import ServiceSection from './components/ServiceSection';
-import SparePartPage from './components/SparePartPage';
-import TestRideModal from './components/TestRideModal';
+import type { KreditTab } from './components/KreditPromoPage';
+import type { ProfileSectionId } from './components/ProfilePage';
 import {
   addInquiry,
   buildWhatsAppUrl,
   clearInquiries,
   clearLocalDraft,
   fetchLiveDealerData,
+  getActivePromotions,
   loadFavorites,
   loadInquiries,
   loadLocalDraft,
@@ -28,6 +21,18 @@ import {
 } from './lib/dataStore';
 import type { DealerData, Motorcycle, Promotion, SavedInquiry } from './types';
 
+// Code-split heavy secondary routes & Admin CMS for fast mobile Lighthouse scores
+const AdminPage = lazy(() => import('./components/AdminPage'));
+const CatalogSection = lazy(() => import('./components/CatalogSection'));
+const CompareModal = lazy(() => import('./components/CompareModal'));
+const KreditPromoPage = lazy(() => import('./components/KreditPromoPage'));
+const MotorcycleModal = lazy(() => import('./components/MotorcycleModal'));
+const ProfilePage = lazy(() => import('./components/ProfilePage'));
+const SavedModal = lazy(() => import('./components/SavedModal'));
+const ServiceSection = lazy(() => import('./components/ServiceSection'));
+const SparePartPage = lazy(() => import('./components/SparePartPage'));
+const TestRideModal = lazy(() => import('./components/TestRideModal'));
+
 type AppRoute =
   | { page: 'admin' }
   | { page: 'home' }
@@ -35,7 +40,7 @@ type AppRoute =
   | { page: 'sparepart' }
   | { page: 'servis' }
   | { page: 'kredit'; tab: KreditTab }
-  | { page: 'profil'; tab: ProfileTab };
+  | { page: 'profil'; section?: ProfileSectionId };
 
 function parseRoute(rawHash: string): AppRoute {
   const clean = rawHash.replace(/^#\/?/, '').split('?')[0].toLowerCase().trim();
@@ -55,25 +60,85 @@ function parseRoute(rawHash: string): AppRoute {
   if (segment === 'kredit') {
     return { page: 'kredit', tab: sub === 'promo' ? 'promo' : 'simulasi' };
   }
-  if (segment === 'galeri') return { page: 'profil', tab: 'galeri' };
-  if (segment === 'tim') return { page: 'profil', tab: 'tim' };
-  if (segment === 'warisan') return { page: 'profil', tab: 'warisan' };
-  if (segment === 'ulasan') return { page: 'profil', tab: 'ulasan' };
-  if (segment === 'cabang' || segment === 'tentang' || segment === 'profil') {
-    if (sub === 'galeri' || sub === 'tim' || sub === 'warisan' || sub === 'ulasan') {
-      return { page: 'profil', tab: sub };
+  if (segment === 'galeri') return { page: 'profil', section: 'galeri' };
+  if (segment === 'tim') return { page: 'profil', section: 'tim' };
+  if (segment === 'cabang') return { page: 'profil', section: 'cabang' };
+  if (segment === 'sertifikasi') return { page: 'profil', section: 'sertifikasi' };
+  if (segment === 'warisan') return { page: 'profil', section: 'warisan' };
+  if (segment === 'armada') return { page: 'profil', section: 'armada' };
+  if (segment === 'ulasan') return { page: 'profil', section: 'ulasan' };
+  if (segment === 'tentang' || segment === 'profil') {
+    const validSubs: ProfileSectionId[] = [
+      'tentang',
+      'galeri',
+      'tim',
+      'cabang',
+      'sertifikasi',
+      'warisan',
+      'armada',
+      'ulasan',
+    ];
+    if (sub && validSubs.includes(sub as ProfileSectionId)) {
+      return { page: 'profil', section: sub as ProfileSectionId };
     }
-    return { page: 'profil', tab: 'tentang' };
+    return { page: 'profil', section: 'tentang' };
   }
   return { page: 'home' };
 }
 
 function navigateTo(hash: string) {
   if (window.location.hash === hash) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   } else {
     window.location.hash = hash;
   }
+}
+
+function injectLocalSeoJsonLd(data: DealerData) {
+  const existing = document.getElementById('yamaha-dealer-jsonld');
+  if (existing) existing.remove();
+
+  const graph = data.branches.map((branch) => {
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      branch.mapsQuery
+    )}`;
+    return {
+      '@type': 'MotorcycleDealer',
+      '@id': `${window.location.origin}${window.location.pathname}#${branch.id}`,
+      name: branch.name,
+      description: `${branch.role} — ${data.settings.dealerName}. Layanan: ${branch.services.join(', ')}.`,
+      telephone: branch.phone,
+      email: data.settings.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: branch.address,
+        addressLocality: branch.district,
+        addressRegion: 'Jawa Tengah',
+        addressCountry: 'ID',
+      },
+      openingHours: branch.hours,
+      areaServed: 'Kabupaten Temanggung, Jawa Tengah',
+      hasMap: mapsUrl,
+    };
+  });
+
+  const script = document.createElement('script');
+  script.id = 'yamaha-dealer-jsonld';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  });
+  document.head.appendChild(script);
+}
+
+function PageFallback() {
+  return (
+    <div className="page-fallback" role="status">
+      <div className="spinner" />
+      <span>Memuat halaman...</span>
+    </div>
+  );
 }
 
 export default function App() {
@@ -93,7 +158,6 @@ export default function App() {
     undefined
   );
 
-  // Linked state for credit simulator
   const [creditMotoId, setCreditMotoId] = useState<string | undefined>(undefined);
   const [creditVariantName, setCreditVariantName] = useState<string | undefined>(
     undefined
@@ -102,8 +166,12 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseRoute(window.location.hash));
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const next = parseRoute(window.location.hash);
+      setRoute(next);
+      // Scroll to top when switching top-level pages; ProfilePage scrolls internally to section
+      if (next.page !== 'profil' || !next.section || next.section === 'tentang') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -112,16 +180,20 @@ export default function App() {
   useEffect(() => {
     const dealer = data?.settings.dealerName || 'Yamaha Sudirman Motor Temanggung';
     const titles: Record<AppRoute['page'], string> = {
-      home: `${dealer} — Dealer Resmi 3S | Katalog Yamaha 2026`,
-      motor: `Katalog Motor Yamaha 2026 | ${dealer}`,
+      home: `${dealer} — Dealer Resmi 3S Temanggung`,
+      motor: `Katalog Motor Yamaha | ${dealer}`,
       sparepart: `Spare Part & Oli Yamalube Asli | ${dealer}`,
-      servis: `Servis Resmi, Garansi YACS 09059 & SKY | ${dealer}`,
+      servis: `Servis Resmi, Garansi & SKY | ${dealer}`,
       kredit: `Simulasi Kredit & Promo | ${dealer}`,
-      profil: `Profil, Tim, Galeri & Cabang | ${dealer}`,
+      profil: `Profil, Tim, Fasilitas & Cabang | ${dealer}`,
       admin: `Panel Admin Dealer | ${dealer}`,
     };
     document.title = titles[route.page];
   }, [route.page, data?.settings.dealerName]);
+
+  useEffect(() => {
+    if (data) injectLocalSeoJsonLd(data);
+  }, [data]);
 
   async function loadInitialData() {
     setError(null);
@@ -145,6 +217,11 @@ export default function App() {
   useEffect(() => {
     void loadInitialData();
   }, []);
+
+  const activePromotions = useMemo(
+    () => (data ? getActivePromotions(data.promotions) : []),
+    [data]
+  );
 
   const compareMotorcycles = useMemo(
     () =>
@@ -219,14 +296,14 @@ export default function App() {
   if (error) {
     return (
       <div className="loading-screen" style={{ padding: 24, textAlign: 'center' }}>
-        <h1 style={{ fontSize: 24 }}>Gagal Memuat Data Dealer</h1>
-        <p style={{ color: '#9aa4b4', maxWidth: 420 }}>{error}</p>
+        <h1 style={{ fontSize: 24 }}>Gagal memuat data dealer</h1>
+        <p style={{ color: '#b9bec4', maxWidth: 420 }}>{error}</p>
         <button
           type="button"
           className="btn btn-primary"
           onClick={() => void loadInitialData()}
         >
-          Coba Lagi
+          Coba lagi
         </button>
       </div>
     );
@@ -236,7 +313,7 @@ export default function App() {
     return (
       <div className="loading-screen">
         <div className="spinner" />
-        <span style={{ fontSize: 13.5, color: '#9aa4b4' }}>
+        <span style={{ fontSize: 14, color: '#b9bec4' }}>
           Memuat Yamaha Sudirman Motor...
         </span>
       </div>
@@ -245,12 +322,14 @@ export default function App() {
 
   if (route.page === 'admin') {
     return (
-      <AdminPage
-        data={data}
-        hasLocalDraft={hasLocalDraft}
-        onSaveDraft={handleSaveDraft}
-        onResetToLive={handleResetToLive}
-      />
+      <Suspense fallback={<PageFallback />}>
+        <AdminPage
+          data={data}
+          hasLocalDraft={hasLocalDraft}
+          onSaveDraft={handleSaveDraft}
+          onResetToLive={handleResetToLive}
+        />
+      </Suspense>
     );
   }
 
@@ -264,11 +343,15 @@ export default function App() {
 
   const quickWaUrl = buildWhatsAppUrl(
     data.settings.whatsappSales,
-    `Halo ${data.settings.dealerName}, saya ingin konsultasi harga OTR dan promo motor Yamaha 2026 terbaru di Temanggung.`
+    `Halo ${data.settings.dealerName}, saya ingin konsultasi harga OTR, cicilan, atau servis motor Yamaha di Temanggung.`
   );
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Loncat ke konten utama
+      </a>
+
       {hasLocalDraft && (
         <div className="draft-banner" role="status">
           <span>
@@ -278,7 +361,7 @@ export default function App() {
           <div className="draft-banner-actions">
             <a href="#/admin">Kembali ke Admin</a>
             <button type="button" onClick={() => void handleResetToLive()}>
-              Lihat Versi Live
+              Lihat versi live
             </button>
           </div>
         </div>
@@ -293,127 +376,126 @@ export default function App() {
         onOpenTestRide={() => setTestRideMoto(null)}
       />
 
-      <main className="page-main">
-        {route.page === 'home' && (
-          <HomePage
-            settings={data.settings}
-            motorcycles={data.motorcycles}
-            promotions={data.promotions}
-            branches={data.branches}
-            team={data.team || []}
-            heritage={data.heritage || []}
-            reviews={data.reviews}
-            onSelectMotorcycle={setSelectedMoto}
-          />
-        )}
-
-        {route.page === 'motor' && (
-          <>
-            <section className="page-hero">
-              <div className="container">
-                <span className="eyebrow">Katalog Resmi 2026</span>
-                <h1 className="page-hero-title">
-                  {data.motorcycles.length} Unit Motor Yamaha
-                </h1>
-                <p className="page-hero-sub">
-                  Lini resmi yamaha-motor.co.id di Sudirman Motor Temanggung — pilih
-                  warna langsung, bandingkan unit, atau simulasikan kredit.
-                </p>
-              </div>
-            </section>
-
-            <CatalogSection
+      <main id="main-content" className="page-main">
+        <Suspense fallback={<PageFallback />}>
+          {route.page === 'home' && (
+            <HomePage
+              settings={data.settings}
               motorcycles={data.motorcycles}
-              favorites={favorites}
-              compareIds={compareIds}
+              promotions={data.promotions}
+              branches={data.branches}
+              reviews={data.reviews}
               defaultLeasing={defaultLeasing}
-              hideHeader
-              onToggleFavorite={handleToggleFavorite}
-              onToggleCompare={handleToggleCompare}
               onSelectMotorcycle={setSelectedMoto}
+              onUsePromo={handleUsePromo}
               onSimulateCredit={handleSimulateCredit}
             />
-          </>
-        )}
+          )}
 
-        {route.page === 'sparepart' && (
-          <SparePartPage
-            settings={data.settings}
-            branches={data.branches}
-            motorcycles={data.motorcycles}
-            onSaveInquiry={handleSaveInquiry}
-          />
-        )}
+          {route.page === 'motor' && (
+            <>
+              <section className="page-hero">
+                <div className="container">
+                  <h1 className="page-hero-title">
+                    Katalog {data.motorcycles.length} unit Yamaha
+                  </h1>
+                  <p className="page-hero-sub">
+                    Pilih kategori, ganti warna unit, bandingkan spesifikasi, atau lanjut
+                    ke simulasi cicilan.
+                  </p>
+                </div>
+              </section>
 
-        {route.page === 'servis' && (
-          <>
-            <section className="page-hero">
-              <div className="container">
-                <span className="eyebrow">
-                  After-Sales 3S Resmi · {data.settings.yacsCode || 'YACS 09059'}
-                </span>
-                <h1 className="page-hero-title">
-                  Servis Resmi, Garansi &amp; SKY
-                </h1>
-                <p className="page-hero-sub">
-                  Booking slot bengkel resmi tanpa antre lama, klaim garansi resmi, atau
-                  panggil teknisi Service Kunjung Yamaha (SKY) ke rumah Anda.
-                </p>
-              </div>
-            </section>
+              <CatalogSection
+                motorcycles={data.motorcycles}
+                favorites={favorites}
+                compareIds={compareIds}
+                defaultLeasing={defaultLeasing}
+                hideHeader
+                onToggleFavorite={handleToggleFavorite}
+                onToggleCompare={handleToggleCompare}
+                onSelectMotorcycle={setSelectedMoto}
+                onSimulateCredit={handleSimulateCredit}
+              />
+            </>
+          )}
 
-            <ServiceSection
+          {route.page === 'sparepart' && (
+            <SparePartPage
               settings={data.settings}
               branches={data.branches}
               motorcycles={data.motorcycles}
-              hideHeader
               onSaveInquiry={handleSaveInquiry}
             />
-          </>
-        )}
+          )}
 
-        {route.page === 'kredit' && (
-          <KreditPromoPage
-            activeTab={route.tab}
-            onChangeTab={(tab) => navigateTo(tab === 'promo' ? '#/kredit/promo' : '#/kredit')}
-            motorcycles={data.motorcycles}
-            promotions={data.promotions}
-            settings={data.settings}
-            selectedMotoId={creditMotoId}
-            selectedVariantName={creditVariantName}
-            promoCode={creditPromoCode}
-            onUsePromo={handleUsePromo}
-            onSaveInquiry={handleSaveInquiry}
-          />
-        )}
+          {route.page === 'servis' && (
+            <>
+              <section className="page-hero">
+                <div className="container">
+                  <h1 className="page-hero-title">
+                    Servis resmi, garansi &amp; SKY
+                  </h1>
+                  <p className="page-hero-sub">
+                    Booking jadwal bengkel {data.settings.yacsCode || 'YACS 09059'}, klaim
+                    garansi resmi, atau panggil layanan kunjung SKY di Temanggung.
+                  </p>
+                </div>
+              </section>
 
-        {route.page === 'profil' && (
-          <ProfilePage
-            activeTab={route.tab}
-            onChangeTab={(tab) => navigateTo(tab === 'tentang' ? '#/profil' : `#/profil/${tab}`)}
-            settings={data.settings}
-            branches={data.branches}
-            gallery={data.gallery || []}
-            team={data.team || []}
-            heritage={data.heritage || []}
-            reviews={data.reviews}
-          />
-        )}
+              <ServiceSection
+                settings={data.settings}
+                branches={data.branches}
+                motorcycles={data.motorcycles}
+                hideHeader
+                onSaveInquiry={handleSaveInquiry}
+              />
+            </>
+          )}
+
+          {route.page === 'kredit' && (
+            <KreditPromoPage
+              activeTab={route.tab}
+              onChangeTab={(tab) => navigateTo(tab === 'promo' ? '#/kredit/promo' : '#/kredit')}
+              motorcycles={data.motorcycles}
+              promotions={activePromotions}
+              settings={data.settings}
+              selectedMotoId={creditMotoId}
+              selectedVariantName={creditVariantName}
+              promoCode={creditPromoCode}
+              onUsePromo={handleUsePromo}
+              onSaveInquiry={handleSaveInquiry}
+            />
+          )}
+
+          {route.page === 'profil' && (
+            <ProfilePage
+              scrollTarget={route.section}
+              settings={data.settings}
+              branches={data.branches}
+              gallery={data.gallery || []}
+              team={data.team || []}
+              heritage={data.heritage || []}
+              reviews={data.reviews}
+            />
+          )}
+        </Suspense>
       </main>
 
       <Footer settings={data.settings} />
 
       <MobileBottomNav activeRoute={activeNavRoute} />
 
+      {/* On home mobile, Hero already has primary WhatsApp CTA; hide redundant bulky label */}
       <a
         href={quickWaUrl}
         target="_blank"
         rel="noreferrer"
-        className="wa-fab"
-        aria-label="Konsultasi WhatsApp Sales Yamaha Temanggung"
+        className={`wa-fab ${route.page === 'home' ? 'wa-fab-compact-mobile' : ''}`}
+        aria-label="Chat WhatsApp sales Yamaha Sudirman Motor"
       >
-        <MessageCircle size={19} />
-        <span>Chat Sales</span>
+        <MessageCircle size={19} aria-hidden="true" />
+        <span>WhatsApp</span>
       </a>
 
       {compareIds.length > 0 && (
@@ -437,53 +519,55 @@ export default function App() {
             className="btn btn-primary btn-sm"
             onClick={() => setCompareOpen(true)}
           >
-            <GitCompareArrows size={14} />
+            <GitCompareArrows size={14} aria-hidden="true" />
             Bandingkan ({compareIds.length})
           </button>
         </div>
       )}
 
-      {selectedMoto && (
-        <MotorcycleModal
-          motorcycle={selectedMoto}
-          settings={data.settings}
-          defaultLeasing={defaultLeasing}
-          onClose={() => setSelectedMoto(null)}
-          onSimulateCredit={handleSimulateCredit}
-          onBookTestRide={(m) => setTestRideMoto(m)}
-        />
-      )}
+      <Suspense fallback={null}>
+        {selectedMoto && (
+          <MotorcycleModal
+            motorcycle={selectedMoto}
+            settings={data.settings}
+            defaultLeasing={defaultLeasing}
+            onClose={() => setSelectedMoto(null)}
+            onSimulateCredit={handleSimulateCredit}
+            onBookTestRide={(m) => setTestRideMoto(m)}
+          />
+        )}
 
-      {compareOpen && compareMotorcycles.length > 0 && (
-        <CompareModal
-          motorcycles={compareMotorcycles}
-          onClose={() => setCompareOpen(false)}
-          onRemove={handleToggleCompare}
-          onSimulateCredit={handleSimulateCredit}
-        />
-      )}
+        {compareOpen && compareMotorcycles.length > 0 && (
+          <CompareModal
+            motorcycles={compareMotorcycles}
+            onClose={() => setCompareOpen(false)}
+            onRemove={handleToggleCompare}
+            onSimulateCredit={handleSimulateCredit}
+          />
+        )}
 
-      {testRideMoto !== undefined && (
-        <TestRideModal
-          motorcycles={data.motorcycles}
-          branches={data.branches}
-          settings={data.settings}
-          defaultMotorcycle={testRideMoto}
-          onClose={() => setTestRideMoto(undefined)}
-          onSaveInquiry={handleSaveInquiry}
-        />
-      )}
+        {testRideMoto !== undefined && (
+          <TestRideModal
+            motorcycles={data.motorcycles}
+            branches={data.branches}
+            settings={data.settings}
+            defaultMotorcycle={testRideMoto}
+            onClose={() => setTestRideMoto(undefined)}
+            onSaveInquiry={handleSaveInquiry}
+          />
+        )}
 
-      {savedOpen && (
-        <SavedModal
-          favoriteMotorcycles={favoriteMotorcycles}
-          inquiries={inquiries}
-          onClose={() => setSavedOpen(false)}
-          onRemoveFavorite={handleToggleFavorite}
-          onSelectMotorcycle={setSelectedMoto}
-          onClearInquiries={handleClearInquiries}
-        />
-      )}
+        {savedOpen && (
+          <SavedModal
+            favoriteMotorcycles={favoriteMotorcycles}
+            inquiries={inquiries}
+            onClose={() => setSavedOpen(false)}
+            onRemoveFavorite={handleToggleFavorite}
+            onSelectMotorcycle={setSelectedMoto}
+            onClearInquiries={handleClearInquiries}
+          />
+        )}
+      </Suspense>
     </>
   );
 }

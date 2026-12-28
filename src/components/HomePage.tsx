@@ -1,21 +1,22 @@
-import { useState } from 'react';
-import {
-  ArrowRight,
-  MapPin,
-  MessageCircle,
-  ShieldCheck,
-  Star,
-} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { MessageCircle, Star } from 'lucide-react';
+import BranchRouteMap from './BranchRouteMap';
 import Hero from './Hero';
-import { buildWhatsAppUrl, formatRupiah } from '../lib/dataStore';
-import type {
-  Branch,
-  DealerSettings,
-  HeritageItem,
-  Motorcycle,
-  Promotion,
-  Review,
-  TeamMember,
+import {
+  buildWhatsAppUrl,
+  calculateMonthlyInstallment,
+  formatRupiah,
+  getActivePromotions,
+} from '../lib/dataStore';
+import {
+  CATEGORY_OPTIONS,
+  type Branch,
+  type DealerSettings,
+  type LeasingPartner,
+  type Motorcycle,
+  type MotorcycleCategory,
+  type Promotion,
+  type Review,
 } from '../types';
 
 interface HomePageProps {
@@ -23,397 +24,428 @@ interface HomePageProps {
   motorcycles: Motorcycle[];
   promotions: Promotion[];
   branches: Branch[];
-  team: TeamMember[];
-  heritage: HeritageItem[];
   reviews: Review[];
+  defaultLeasing: LeasingPartner;
   onSelectMotorcycle: (moto: Motorcycle) => void;
+  onUsePromo: (promo: Promotion) => void;
+  onSimulateCredit: (moto: Motorcycle) => void;
 }
 
-const FEATURED_IDS = ['nmax-turbo', 'aerox-alpha', 'grand-filano', 'r15'];
+type BudgetRangeId = 'all' | 'under-800' | '800-1200' | '1200-1800' | 'over-1800';
+
+const BUDGET_RANGES: {
+  id: BudgetRangeId;
+  label: string;
+  min: number;
+  max: number;
+}[] = [
+  { id: 'all', label: 'Semua cicilan', min: 0, max: Infinity },
+  { id: 'under-800', label: '< Rp 800 rb', min: 0, max: 800_000 },
+  { id: '800-1200', label: 'Rp 800 rb – 1,2 jt', min: 800_000, max: 1_200_000 },
+  { id: '1200-1800', label: 'Rp 1,2 – 1,8 jt', min: 1_200_000, max: 1_800_000 },
+  { id: 'over-1800', label: '> Rp 1,8 jt', min: 1_800_000, max: Infinity },
+];
 
 export default function HomePage({
   settings,
   motorcycles,
   promotions,
   branches,
-  team,
-  heritage,
   reviews,
+  defaultLeasing,
   onSelectMotorcycle,
+  onUsePromo,
+  onSimulateCredit,
 }: HomePageProps) {
-  const [selectedColors, setSelectedColors] = useState<Record<string, number>>({});
+  const [selectedCat, setSelectedCat] = useState<'ALL' | MotorcycleCategory>('ALL');
+  const [budgetId, setBudgetId] = useState<BudgetRangeId>('all');
 
-  const featured = FEATURED_IDS.map((id) =>
-    motorcycles.find((m) => m.id === id)
-  ).filter((m): m is Motorcycle => Boolean(m));
-  const displayFeatured = featured.length > 0 ? featured : motorcycles.slice(0, 4);
+  const activePromotions = useMemo(
+    () => getActivePromotions(promotions),
+    [promotions]
+  );
 
-  const topPromo = promotions[0];
-  const leadHeritage = heritage[0];
-  const leadReview = reviews[0];
+  const motosWithEst = useMemo(
+    () =>
+      motorcycles.map((moto) => ({
+        moto,
+        estMonthly: calculateMonthlyInstallment(
+          moto.otrPrice,
+          moto.minDp,
+          35,
+          defaultLeasing.flatRateMonthly
+        ),
+      })),
+    [motorcycles, defaultLeasing.flatRateMonthly]
+  );
+
+  const filteredMotos = useMemo(() => {
+    const range = BUDGET_RANGES.find((r) => r.id === budgetId) || BUDGET_RANGES[0];
+    return motosWithEst.filter(({ moto, estMonthly }) => {
+      const catOk = selectedCat === 'ALL' || moto.category === selectedCat;
+      const budgetOk =
+        range.id === 'all' || (estMonthly >= range.min && estMonthly < range.max);
+      return catOk && budgetOk;
+    });
+  }, [motosWithEst, selectedCat, budgetId]);
+
+  const serviceWaUrl = buildWhatsAppUrl(
+    settings.whatsappService,
+    `Halo Bengkel Resmi ${settings.dealerName} (${settings.yacsCode || 'YACS 09059'}), saya ingin tanya jadwal servis, layanan SKY, atau stok spare part Yamaha.`
+  );
+
+  // Strictly verifiable stats only — derived from live JSON or admin-entered verifiedStats
+  const verifiedFacts = useMemo(() => {
+    if (settings.verifiedStats && settings.verifiedStats.length > 0) {
+      return settings.verifiedStats;
+    }
+    const items: { value: string; label: string; source?: string }[] = [
+      { value: `${motorcycles.length}`, label: 'Model Yamaha di katalog' },
+      { value: `${branches.length}`, label: 'Cabang resmi di Temanggung' },
+    ];
+    if (settings.yacsCode) {
+      items.push({ value: settings.yacsCode, label: 'Bengkel layanan garansi resmi' });
+    }
+    return items;
+  }, [settings.verifiedStats, settings.yacsCode, motorcycles.length, branches.length]);
+
+  const displayMotos = filteredMotos.slice(0, 6);
 
   return (
     <>
+      {/* 1. Hero — concrete Temanggung message + real portrait & unstretched unit */}
       <Hero
         settings={settings}
         motorcycles={motorcycles}
         onSelectMotorcycle={onSelectMotorcycle}
       />
 
-      {/* 1. SPILL KATALOG MOTOR — 4 Flagship Units (Swipeable on Phone) */}
-      <section className="section section-compact">
+      {/* 2. Pencari Motor — kategori & budget cicilan/bulan */}
+      <section id="pencari-motor" className="section landing-band">
         <div className="container">
-          <div className="section-head section-head-compact">
+          <div className="landing-head">
             <div>
-              <span className="eyebrow">Lini Utama 2026</span>
-              <h2 className="section-title">Unit Unggulan Yamaha</h2>
+              <h2 className="section-title">Cari motor sesuai kebutuhan &amp; cicilan</h2>
+              <p className="landing-sub">
+                Estimasi cicilan dihitung untuk tenor 35 bulan dengan DP minimum melalui{' '}
+                {defaultLeasing.name}.
+              </p>
             </div>
-            <a href="#/motor" className="text-arrow-link">
-              Lihat {motorcycles.length} unit
-              <ArrowRight size={15} />
+            <a href="#/motor" className="plain-link">
+              Lihat katalog lengkap ({motorcycles.length})
             </a>
           </div>
 
-          <div className="home-featured-grid mobile-snap-row">
-            {displayFeatured.map((moto) => {
-              const colorIdx = selectedColors[moto.id] || 0;
-              const activeColor = moto.colors[colorIdx] || moto.colors[0];
+          <div className="finder-controls">
+            <div className="finder-group">
+              <span className="finder-label">Kategori</span>
+              <div className="finder-chips" role="tablist" aria-label="Pilih kategori motor">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCat === 'ALL'}
+                  className={`finder-chip ${selectedCat === 'ALL' ? 'active' : ''}`}
+                  onClick={() => setSelectedCat('ALL')}
+                >
+                  Semua
+                </button>
+                {CATEGORY_OPTIONS.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedCat === cat}
+                    className={`finder-chip ${selectedCat === cat ? 'active' : ''}`}
+                    onClick={() => setSelectedCat(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-              return (
-                <article key={moto.id} className="home-moto-card">
+            <div className="finder-group">
+              <span className="finder-label">Budget cicilan / bulan</span>
+              <div className="finder-chips" role="tablist" aria-label="Pilih kisaran cicilan">
+                {BUDGET_RANGES.map((range) => (
+                  <button
+                    key={range.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={budgetId === range.id}
+                    className={`finder-chip budget ${budgetId === range.id ? 'active' : ''}`}
+                    onClick={() => setBudgetId(range.id)}
+                  >
+                    {range.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {displayMotos.length === 0 ? (
+            <div className="finder-empty">
+              <p>Belum ada model pada kombinasi kategori dan cicilan ini.</p>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  setSelectedCat('ALL');
+                  setBudgetId('all');
+                }}
+              >
+                Reset filter
+              </button>
+            </div>
+          ) : (
+            <div className="finder-results mobile-snap-row">
+              {displayMotos.map(({ moto, estMonthly }) => (
+                <article key={moto.id} className="finder-row-card">
                   <button
                     type="button"
-                    className="home-moto-media"
+                    className="finder-img-wrap"
                     onClick={() => onSelectMotorcycle(moto)}
-                    aria-label={`Lihat detail ${moto.name}`}
+                    aria-label={`Detail ${moto.name}`}
                   >
                     <img
-                      key={activeColor?.image || moto.image}
-                      src={activeColor?.image || moto.image}
-                      alt={`Yamaha ${moto.name}${activeColor ? ` - ${activeColor.name}` : ''}`}
-                      className="moto-color-fade"
+                      src={moto.image}
+                      alt={`Yamaha ${moto.name}`}
+                      width={360}
+                      height={240}
                       loading="lazy"
                     />
                   </button>
-
-                  <div className="home-moto-body">
-                    <div className="home-moto-meta">
-                      <span>{moto.category}</span>
-                      <span>{moto.engineCc}</span>
+                  <div className="finder-body">
+                    <div className="finder-title-line">
+                      <h3>
+                        <button
+                          type="button"
+                          className="finder-name-btn"
+                          onClick={() => onSelectMotorcycle(moto)}
+                        >
+                          {moto.name}
+                        </button>
+                      </h3>
+                      <span className="finder-cat-text">{moto.category}</span>
                     </div>
-
-                    <button
-                      type="button"
-                      className="home-moto-title"
-                      onClick={() => onSelectMotorcycle(moto)}
-                    >
-                      {moto.name}
-                    </button>
-
-                    {moto.colors.length > 0 && (
-                      <div className="swatches" style={{ marginTop: 10 }}>
-                        {moto.colors.slice(0, 5).map((col, idx) => (
-                          <button
-                            key={col.name}
-                            type="button"
-                            className={`swatch ${idx === colorIdx ? 'active' : ''}`}
-                            style={{ backgroundColor: col.hex }}
-                            title={col.name}
-                            aria-label={col.name}
-                            onClick={() =>
-                              setSelectedColors((prev) => ({
-                                ...prev,
-                                [moto.id]: idx,
-                              }))
-                            }
-                          />
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="home-moto-foot">
-                      <span className="home-moto-price tabular">
-                        {formatRupiah(moto.otrPrice)}
-                      </span>
+                    <div className="finder-prices tabular">
+                      <strong>{formatRupiah(estMonthly)}/bln</strong>
+                      <span>OTR {formatRupiah(moto.otrPrice)}</span>
+                    </div>
+                    <div className="finder-actions">
                       <button
                         type="button"
-                        className="home-moto-detail-link"
+                        className="btn btn-outline btn-sm"
                         onClick={() => onSelectMotorcycle(moto)}
                       >
-                        Detail
-                        <ArrowRight size={13} />
+                        Spesifikasi
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-link-sm"
+                        onClick={() => onSimulateCredit(moto)}
+                      >
+                        Hitung cicilan
                       </button>
                     </div>
                   </div>
                 </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SPILL SPARE PART, SERVIS & PROMO — 3 Visual Editorial Highlights */}
-      <section className="section section-white section-compact">
-        <div className="container">
-          <div className="section-head section-head-compact">
-            <div>
-              <span className="eyebrow">Purna Jual &amp; Pembiayaan</span>
-              <h2 className="section-title">Layanan Resmi di Satu Tempat</h2>
+              ))}
             </div>
-            <p className="section-subtitle">
-              Cuplikan cepat suku cadang asli, bengkel garansi resmi, dan penawaran kredit
-              aktif Temanggung.
+          )}
+
+          {filteredMotos.length > displayMotos.length && (
+            <p className="finder-more-note">
+              Menampilkan {displayMotos.length} dari {filteredMotos.length} unit yang cocok.{' '}
+              <a href="#/motor" className="plain-link">
+                Buka semua di halaman Motor
+              </a>
             </p>
-          </div>
-
-          <div className="spill-trio-grid">
-            <a href="#/sparepart" className="spill-photo-card">
-              <div className="spill-photo-media">
-                <img
-                  src="./images/dealer/sparepart-yamalube.jpg"
-                  alt="Rak spare part original YGP dan oli Yamalube Yamaha Sudirman Motor"
-                  loading="lazy"
-                />
-              </div>
-              <div className="spill-photo-body">
-                <span className="spill-kicker">Yamaha Genuine Parts</span>
-                <h3>Spare Part &amp; Oli Yamalube</h3>
-                <p>Stok fast moving, CVT, rem, ban &amp; aki asli. Cek stok cepat via WhatsApp.</p>
-                <span className="explore-cta">
-                  Buka halaman Spare Part
-                  <ArrowRight size={14} />
-                </span>
-              </div>
-            </a>
-
-            <a href="#/servis" className="spill-photo-card">
-              <div className="spill-photo-media">
-                <img
-                  src={settings.workshopImage || './images/dealer/bengkel-pit.jpg'}
-                  alt="Area bengkel resmi Yamaha Sudirman Motor Temanggung"
-                  loading="lazy"
-                />
-              </div>
-              <div className="spill-photo-body">
-                <span className="spill-kicker">
-                  After-Sales · {settings.yacsCode || 'YACS 09059'}
-                </span>
-                <h3>Servis Resmi, Garansi &amp; SKY</h3>
-                <p>Klaim garansi resmi, servis berkala tanpa antre, atau teknisi datang ke rumah.</p>
-                <span className="explore-cta">
-                  Booking Servis
-                  <ArrowRight size={14} />
-                </span>
-              </div>
-            </a>
-
-            <a href="#/kredit/promo" className="spill-promo-card">
-              <div>
-                <span className="spill-kicker spill-kicker-light">
-                  {topPromo ? topPromo.badge : 'Kredit & Promo'}
-                </span>
-                <div className="spill-promo-figure tabular">
-                  {topPromo ? topPromo.discountLabel : 'DP Ringan'}
-                </div>
-                <h3>{topPromo ? topPromo.title : 'Simulasi Kredit Transparan'}</h3>
-                <p>
-                  {topPromo
-                    ? topPromo.subtitle
-                    : 'Hitung DP & angsuran per bulan sesuai tenor dan leasing pilihan Anda.'}
-                </p>
-              </div>
-              <div className="spill-promo-foot">
-                {topPromo && <span className="promo-code">{topPromo.promoCode}</span>}
-                <span className="explore-cta explore-cta-light">
-                  {promotions.length} Promo &amp; Simulasi
-                  <ArrowRight size={14} />
-                </span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SPILL PROFIL DEALER, CABANG & TIM RESMI (Swipeable Team on Phone) */}
-      <section className="section section-compact">
-        <div className="container">
-          <div className="spill-profile-top">
-            <a href="#/profil" className="spill-building-media">
-              <img
-                src={settings.buildingImage || './images/dealer/gedung-sudirman.jpg'}
-                alt={`Gedung resmi ${settings.dealerName} Temanggung`}
-                loading="lazy"
-              />
-              {settings.yacsCode && (
-                <span className="spill-building-badge mono">
-                  <ShieldCheck size={14} />
-                  {settings.yacsCode}
-                </span>
-              )}
-            </a>
-
-            <div className="spill-profile-copy">
-              <span className="eyebrow">Profil Dealer Resmi 3S</span>
-              <h2 className="section-title">
-                {settings.dealerStoryTitle || 'Nyaman Membeli, Tenang Merawat di Satu Atap.'}
-              </h2>
-              <p className="spill-profile-lead">
-                {settings.dealerName} melayani penjualan, servis bergaransi, dan suku cadang
-                asli di {branches.length} lokasi resmi Kabupaten Temanggung.
-              </p>
-
-              <div className="spill-branch-pills">
-                {branches.map((b) => (
-                  <a key={b.id} href="#/profil" className="spill-branch-pill">
-                    <MapPin size={13} />
-                    <span>{b.district.split(',')[0]}</span>
-                  </a>
-                ))}
-              </div>
-
-              <div className="spill-profile-actions">
-                <a href="#/profil" className="btn btn-dark btn-sm">
-                  Profil &amp; {branches.length} Cabang
-                  <ArrowRight size={14} />
-                </a>
-                <a href="#/profil/galeri" className="text-arrow-link">
-                  Lihat Galeri Asli
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {team.length > 0 && (
-            <div className="spill-team-wrap">
-              <div className="spill-subrow-head">
-                <div>
-                  <span className="eyebrow" style={{ marginBottom: 4 }}>
-                    Tim Resmi Kami
-                  </span>
-                  <h3 className="spill-subrow-title">
-                    Siap Membantu Pembelian &amp; Servis
-                  </h3>
-                </div>
-                <a href="#/profil/tim" className="text-arrow-link">
-                  Kenali tim
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-
-              <div className="spill-team-row mobile-snap-row">
-                {team.map((member) => {
-                  const isService = member.role.toLowerCase().includes('service');
-                  const targetPhone =
-                    member.whatsapp ||
-                    (isService ? settings.whatsappService : settings.whatsappSales);
-                  const waUrl = buildWhatsAppUrl(
-                    targetPhone,
-                    `Halo ${member.name || member.role} ${settings.dealerName}, saya ingin konsultasi mengenai layanan ${member.role}.`
-                  );
-
-                  return (
-                    <article key={member.id} className="spill-team-card">
-                      <a href="#/profil/tim" className="spill-team-photo">
-                        <img
-                          src={member.image}
-                          alt={`${member.name || member.role} — ${settings.dealerName}`}
-                          loading="lazy"
-                        />
-                      </a>
-                      <div className="spill-team-meta">
-                        <div>
-                          <span className="spill-team-role">
-                            {member.name ? member.role : 'Tim Resmi'}
-                          </span>
-                          <strong className="spill-team-name">
-                            {member.name || member.role}
-                          </strong>
-                        </div>
-                        <a
-                          href={waUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="spill-team-wa"
-                          aria-label={`Chat ${member.name || member.role} via WhatsApp`}
-                          title="Chat WhatsApp"
-                        >
-                          <MessageCircle size={15} />
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
           )}
         </div>
       </section>
 
-      {/* 4. SPILL WARISAN YAMAHA & ULASAN PELANGGAN (Dark Editorial Band) */}
-      {(leadHeritage || leadReview) && (
-        <section className="section section-dark section-compact">
-          <div className="container spill-closing-grid">
-            {leadHeritage && (
-              <a href="#/profil/warisan" className="spill-heritage-card">
-                <img
-                  src={leadHeritage.image}
-                  alt={leadHeritage.alt}
-                  loading="lazy"
-                />
-                <div className="spill-heritage-body">
-                  <span className="spill-kicker spill-kicker-light">
-                    Two Yamahas, One Passion · 1887–2026
-                  </span>
-                  <h3>{leadHeritage.title}</h3>
-                  <p>
-                    Warisan presisi instrumen musik &amp; lintasan balap sejak 1887 hingga
-                    teknologi modern hari ini.
-                  </p>
-                  <span className="explore-cta explore-cta-light">
-                    Baca cerita warisan
-                    <ArrowRight size={14} />
-                  </span>
-                </div>
+      {/* 3. Promo aktif — otomatis tersembunyi jika seluruh promo sudah kedaluwarsa */}
+      {activePromotions.length > 0 && (
+        <section id="promo-aktif" className="section section-white landing-band">
+          <div className="container">
+            <div className="landing-head">
+              <div>
+                <h2 className="section-title">Promo aktif saat ini</h2>
+                <p className="landing-sub">
+                  Program yang sudah melewati tanggal berlaku otomatis tidak ditampilkan.
+                </p>
+              </div>
+              <a href="#/kredit/promo" className="plain-link">
+                Semua promo ({activePromotions.length})
               </a>
-            )}
+            </div>
 
-            {leadReview && (
-              <div className="spill-review-card">
-                <div>
-                  <div className="review-stars" style={{ marginBottom: 14 }}>
-                    {Array.from({ length: 5 }).map((_, idx) => (
+            <div className="promo-ledger">
+              {activePromotions.map((promo) => (
+                <article key={promo.id} className="promo-ledger-row">
+                  <div className="promo-ledger-main">
+                    <h3>{promo.title}</h3>
+                    <p>{promo.subtitle}</p>
+                    <span className="promo-ledger-meta tabular">
+                      {promo.discountLabel} · Kode {promo.promoCode} · s/d {promo.validUntil}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => onUsePromo(promo)}
+                  >
+                    Pakai di simulasi
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Servis & spare part — foto bengkel asli */}
+      <section id="servis-sparepart" className="section landing-band">
+        <div className="container service-split-v2">
+          <div className="service-split-photos">
+            <figure className="service-main-photo">
+              <img
+                src={settings.workshopImage}
+                alt={`Bengkel resmi ${settings.dealerName} Temanggung dengan mekanik berseragam`}
+                width={640}
+                height={480}
+                loading="lazy"
+              />
+            </figure>
+            <figure className="service-side-photo">
+              <img
+                src="./images/dealer/sparepart-yamalube.webp"
+                alt="Rak suku cadang asli Yamaha Genuine Parts dan oli Yamalube"
+                width={320}
+                height={400}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div className="service-split-copy">
+            <h2 className="section-title">
+              Servis resmi, klaim garansi, dan spare part asli
+            </h2>
+            <p className="landing-sub" style={{ maxWidth: '52ch' }}>
+              {settings.yacsCode ? (
+                <>
+                  Bengkel kami terdaftar sebagai <strong>{settings.yacsCode}</strong>{' '}
+                  (Yamaha Authorized Claim Shop). Ditangani mekanik resmi untuk servis
+                  berkala, layanan kunjung SKY ke rumah, serta stok oli Yamalube dan
+                  Yamaha Genuine Parts.
+                </>
+              ) : (
+                'Ditangani mekanik resmi untuk servis berkala, layanan kunjung SKY ke rumah, serta stok oli Yamalube dan Yamaha Genuine Parts.'
+              )}
+            </p>
+
+            <ul className="service-plain-list">
+              <li>Servis berkala / KSG dengan booking jadwal agar tidak menunggu lama</li>
+              <li>Klaim garansi resmi dan pengecekan injeksi di bengkel pusat</li>
+              <li>Layanan kunjung SKY untuk area Kabupaten Temanggung</li>
+              <li>Stok fast moving, CVT, kampas rem, ban, aki, dan oli Yamalube asli</li>
+            </ul>
+
+            <div className="service-split-actions">
+              <a href="#/servis" className="btn btn-team">
+                Booking servis
+              </a>
+              <a href="#/sparepart" className="btn btn-outline">
+                Cek spare part
+              </a>
+              <a
+                href={serviceWaUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="plain-link"
+              >
+                <MessageCircle size={15} aria-hidden="true" />
+                Chat bengkel
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Peta cabang — elemen khas interaktif Sindoro–Sumbing */}
+      <section id="peta-cabang" className="section section-white landing-band">
+        <div className="container">
+          <BranchRouteMap branches={branches} settings={settings} />
+        </div>
+      </section>
+
+      {/* 6. Ulasan & angka yang bisa diverifikasi */}
+      <section id="ulasan-fakta" className="section section-dark landing-band">
+        <div className="container">
+          <div className="verified-strip">
+            <div className="verified-lead">
+              <h2 className="section-title">Fakta dealer &amp; cerita pelanggan</h2>
+              <p className="verified-note">
+                Hanya angka yang bersumber langsung dari data katalog, jaringan cabang, dan
+                status resmi bengkel.
+              </p>
+              {settings.googleReviewsUrl && (
+                <a
+                  href={settings.googleReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="plain-link-light"
+                >
+                  Lihat ulasan di Google Maps
+                </a>
+              )}
+            </div>
+
+            <dl className="verified-metrics">
+              {verifiedFacts.map((item, idx) => (
+                <div key={`${item.label}-${idx}`}>
+                  <dt className="tabular">{item.value}</dt>
+                  <dd>{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {reviews.length > 0 && (
+            <div className="reviews-editorial-row">
+              {reviews.slice(0, 3).map((rev) => (
+                <article key={rev.id} className="review-editorial-item">
+                  <div className="review-stars-v2" aria-label={`Nilai ${rev.rating} dari 5`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
                       <Star
-                        key={idx}
-                        size={15}
-                        fill={idx < leadReview.rating ? 'currentColor' : 'none'}
+                        key={i}
+                        size={14}
+                        fill={i < rev.rating ? 'currentColor' : 'none'}
                         strokeWidth={1.8}
                       />
                     ))}
                   </div>
-                  <blockquote className="spill-quote">
-                    “{leadReview.comment}”
-                  </blockquote>
-                </div>
-                <div className="spill-review-foot">
-                  <div>
-                    <strong className="spill-review-author">
-                      {leadReview.authorName}
-                    </strong>
-                    <span className="spill-review-sub">
-                      {leadReview.district} · {leadReview.motorcycleModel}
+                  <blockquote>“{rev.comment}”</blockquote>
+                  <footer>
+                    <strong>{rev.authorName}</strong>
+                    <span>
+                      {rev.district} · {rev.motorcycleModel}
                     </span>
-                  </div>
-                  <a href="#/profil/ulasan" className="explore-cta explore-cta-light">
-                    {reviews.length} ulasan
-                    <ArrowRight size={14} />
-                  </a>
-                </div>
-              </div>
-            )}
+                  </footer>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div className="closing-profile-link">
+            <a href="#/profil" className="btn btn-outline-light">
+              Baca profil lengkap dealer &amp; kenali tim kami
+            </a>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }

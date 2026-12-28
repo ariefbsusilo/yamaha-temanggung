@@ -15,6 +15,24 @@ export type GalleryCategory =
 export interface DealerStat {
   value: string;
   label: string;
+  source?: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  code?: string;
+  title: string;
+  issuer?: string;
+  year?: string;
+  image?: string;
+}
+
+export interface FleetContactInfo {
+  title?: string;
+  description?: string;
+  contactName?: string;
+  whatsapp?: string;
+  email?: string;
 }
 
 export interface LeasingPartner {
@@ -37,11 +55,20 @@ export interface DealerSettings {
   heroTitle: string;
   heroDescription: string;
   heroImage: string;
+  heroPortraitImage?: string;
   workshopImage: string;
   buildingImage?: string;
   yacsCode?: string;
   dealerStoryTitle?: string;
   dealerStoryBody?: string;
+  foundedYear?: string;
+  dealerHistory?: string;
+  vision?: string;
+  mission?: string;
+  googleReviewsUrl?: string;
+  verifiedStats?: DealerStat[];
+  certifications?: CertificationItem[];
+  fleetContact?: FleetContactInfo;
   whatsappSales: string;
   whatsappService: string;
   phoneDisplay: string;
@@ -98,6 +125,7 @@ export interface Promotion {
   discountLabel: string;
   promoCode: string;
   validUntil: string;
+  validUntilIso?: string;
   terms: string;
   linkedSlug: string;
 }
@@ -109,9 +137,11 @@ export interface Branch {
   address: string;
   district: string;
   phone: string;
+  whatsapp?: string;
   hours: string;
   services: string[];
   mapsQuery: string;
+  mapNode?: { x: number; y: number };
 }
 
 export interface Review {
@@ -192,18 +222,18 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = [
 ];
 
 export const OFFICIAL_IMAGE_PRESETS = [
-  { label: 'TMAX', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012112000740123E5134.png' },
-  { label: 'XMAX 250', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025092412293259576G76761.png' },
-  { label: 'NMAX Turbo', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png' },
-  { label: 'Aerox Alpha', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026020516255618687C33585.png' },
-  { label: 'LEXi LX 155', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/202601210138425928P94164.png' },
-  { label: 'Grand Filano', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012314263490145D59534.png' },
-  { label: 'Fazzio', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012315293027645K32651.png' },
-  { label: 'Gear Ultima', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/202604021124218894J.png' },
-  { label: 'XSR 155', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015110954865E18335.png' },
-  { label: 'R15', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2024072510414155568H76580.png' },
-  { label: 'WR155R', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012216283431324H51389.png' },
-  { label: 'MX King 150', path: 'https://www.yamaha-motor.co.id/uploads/products/featured_image/2025120815512769463M45846.png' },
+  { label: 'TMAX', path: './images/motors/tmax.webp' },
+  { label: 'XMAX 250', path: './images/motors/xmax-250.webp' },
+  { label: 'NMAX Turbo', path: './images/motors/nmax-turbo.webp' },
+  { label: 'Aerox Alpha', path: './images/motors/aerox-alpha.webp' },
+  { label: 'LEXi LX 155', path: './images/motors/lexi-lx-155.webp' },
+  { label: 'Grand Filano', path: './images/motors/grand-filano.webp' },
+  { label: 'Fazzio', path: './images/motors/fazzio.webp' },
+  { label: 'Gear Ultima', path: './images/motors/gear-ultima.webp' },
+  { label: 'XSR 155', path: './images/motors/xsr-155.webp' },
+  { label: 'R15', path: './images/motors/r15.webp' },
+  { label: 'WR155R', path: './images/motors/wr155r.webp' },
+  { label: 'MX King 150', path: './images/motors/mx-king-150.webp' },
 ];
 
 export const TEMANGGUNG_DISTRICTS = [

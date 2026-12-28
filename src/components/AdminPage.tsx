@@ -1191,7 +1191,278 @@ export default function AdminPage({
                       }
                     />
                   </div>
+                  <div className="field field-full">
+                    <label className="field-label">Foto Potret Hero (Opsional)</label>
+                    <input
+                      className="input"
+                      placeholder="./images/dealer/showroom-display.webp"
+                      value={draft.settings.heroPortraitImage || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.heroPortraitImage = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
                 </div>
+              </div>
+
+              <div className="admin-card">
+                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
+                  Company Profile Opsional (#/profil)
+                </h2>
+                <p style={{ fontSize: 13, color: 'var(--ink-secondary)', marginBottom: 16 }}>
+                  Bagian di bawah otomatis disembunyikan di halaman Profil selama masih kosong.
+                  Isi hanya data resmi yang dapat diverifikasi.
+                </p>
+                <div className="field-grid">
+                  <div className="field">
+                    <label className="field-label">Tahun Berdiri Dealer (Opsional)</label>
+                    <input
+                      className="input"
+                      placeholder="Kosongkan jika belum dipublikasikan"
+                      value={draft.settings.foundedYear || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.foundedYear = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Link Google Reviews Resmi (Opsional)</label>
+                    <input
+                      className="input"
+                      placeholder="https://maps.app.goo.gl/..."
+                      value={draft.settings.googleReviewsUrl || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.googleReviewsUrl = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field field-full">
+                    <label className="field-label">Sejarah Singkat Dealer (Opsional)</label>
+                    <textarea
+                      className="textarea"
+                      placeholder="Kosongkan selama belum ada teks resmi."
+                      value={draft.settings.dealerHistory || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.dealerHistory = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Visi (Opsional)</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.settings.vision || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.vision = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Misi (Opsional)</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.settings.mission || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.mission = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border-light)' }}>
+                  <h3 style={{ fontSize: 15.5, marginBottom: 12 }}>
+                    Pembelian Armada / Instansi (Opsional)
+                  </h3>
+                  <div className="field-grid">
+                    <div className="field">
+                      <label className="field-label">Nama PIC Armada / Instansi</label>
+                      <input
+                        className="input"
+                        value={draft.settings.fleetContact?.contactName || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.settings.fleetContact = {
+                              ...(n.settings.fleetContact || {}),
+                              contactName: e.target.value,
+                            };
+                            return n;
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="field">
+                      <label className="field-label">WhatsApp Armada (awali 62)</label>
+                      <input
+                        className="input"
+                        value={draft.settings.fleetContact?.whatsapp || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.settings.fleetContact = {
+                              ...(n.settings.fleetContact || {}),
+                              whatsapp: e.target.value,
+                            };
+                            return n;
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="field">
+                      <label className="field-label">Email Armada / Instansi</label>
+                      <input
+                        className="input"
+                        value={draft.settings.fleetContact?.email || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.settings.fleetContact = {
+                              ...(n.settings.fleetContact || {}),
+                              email: e.target.value,
+                            };
+                            return n;
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="field field-full">
+                      <label className="field-label">Keterangan Layanan Armada</label>
+                      <textarea
+                        className="textarea"
+                        value={draft.settings.fleetContact?.description || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.settings.fleetContact = {
+                              ...(n.settings.fleetContact || {}),
+                              description: e.target.value,
+                            };
+                            return n;
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="admin-card">
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: 12,
+                  }}
+                >
+                  <h2 style={{ fontSize: 18 }}>Sertifikasi Resmi Tambahan</h2>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() =>
+                      updateDraft((n) => {
+                        n.settings.certifications = [
+                          ...(n.settings.certifications || []),
+                          {
+                            id: `cert-${Date.now()}`,
+                            code: '',
+                            title: '',
+                            issuer: '',
+                            year: '',
+                          },
+                        ];
+                        return n;
+                      })
+                    }
+                  >
+                    + Tambah Sertifikasi
+                  </button>
+                </div>
+                {(draft.settings.certifications || []).length === 0 ? (
+                  <p style={{ fontSize: 13, color: 'var(--ink-secondary)' }}>
+                    Belum ada sertifikasi tambahan. Saat kosong, halaman Profil hanya menampilkan YACS 09059 yang sudah terverifikasi.
+                  </p>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {(draft.settings.certifications || []).map((cert, idx) => (
+                      <div key={cert.id} className="field-grid" style={{ paddingBottom: 12, borderBottom: '1px solid var(--border-light)' }}>
+                        <div className="field">
+                          <label className="field-label">Judul Sertifikasi</label>
+                          <input
+                            className="input"
+                            value={cert.title}
+                            onChange={(e) =>
+                              updateDraft((n) => {
+                                if (n.settings.certifications?.[idx]) {
+                                  n.settings.certifications[idx].title = e.target.value;
+                                }
+                                return n;
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="field">
+                          <label className="field-label">Kode / Nomor (Opsional)</label>
+                          <input
+                            className="input"
+                            value={cert.code || ''}
+                            onChange={(e) =>
+                              updateDraft((n) => {
+                                if (n.settings.certifications?.[idx]) {
+                                  n.settings.certifications[idx].code = e.target.value;
+                                }
+                                return n;
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="field">
+                          <label className="field-label">Penerbit (Opsional)</label>
+                          <input
+                            className="input"
+                            value={cert.issuer || ''}
+                            onChange={(e) =>
+                              updateDraft((n) => {
+                                if (n.settings.certifications?.[idx]) {
+                                  n.settings.certifications[idx].issuer = e.target.value;
+                                }
+                                return n;
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="field" style={{ justifyContent: 'flex-end' }}>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            onClick={() =>
+                              updateDraft((n) => {
+                                n.settings.certifications = (n.settings.certifications || []).filter((_, i) => i !== idx);
+                                return n;
+                              })
+                            }
+                          >
+                            Hapus
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="admin-card">
@@ -1918,7 +2189,7 @@ export default function AdminPage({
                   />
                 </div>
                 <div className="field">
-                  <label className="field-label">Berlaku Hingga</label>
+                  <label className="field-label">Berlaku Hingga (Teks Tampil)</label>
                   <input
                     className="input"
                     value={editingPromo.validUntil}
@@ -1926,6 +2197,20 @@ export default function AdminPage({
                       setEditingPromo({
                         ...editingPromo,
                         validUntil: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label className="field-label">Tanggal Kedaluwarsa Otomatis</label>
+                  <input
+                    type="date"
+                    className="input"
+                    value={editingPromo.validUntilIso || ''}
+                    onChange={(e) =>
+                      setEditingPromo({
+                        ...editingPromo,
+                        validUntilIso: e.target.value,
                       })
                     }
                   />
@@ -2024,6 +2309,17 @@ export default function AdminPage({
                     value={editingBranch.phone}
                     onChange={(e) =>
                       setEditingBranch({ ...editingBranch, phone: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label className="field-label">WhatsApp Cabang (Opsional, awali 62)</label>
+                  <input
+                    className="input"
+                    placeholder="Kosongkan untuk pakai WA Sales pusat"
+                    value={editingBranch.whatsapp || ''}
+                    onChange={(e) =>
+                      setEditingBranch({ ...editingBranch, whatsapp: e.target.value })
                     }
                   />
                 </div>

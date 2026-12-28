@@ -61,7 +61,9 @@ export default function Navbar({
           <BrandEmblem />
           <span className="brand-text">
             <span className="brand-name">{settings.dealerName}</span>
-            <span className="brand-sub">Official 3S Dealer</span>
+            <span className="brand-sub brand-sub-clean">
+              Dealer resmi 3S{settings.yacsCode ? ` · ${settings.yacsCode}` : ''}
+            </span>
           </span>
         </a>
 
@@ -84,10 +86,10 @@ export default function Navbar({
             id="nav-saved-btn"
             className="nav-icon-btn nav-icon-compact"
             onClick={onOpenFavorites}
-            aria-label="Favorit dan Riwayat"
-            title="Favorit & Riwayat"
+            aria-label="Favorit dan riwayat"
+            title="Favorit & riwayat"
           >
-            <Heart size={16} />
+            <Heart size={16} aria-hidden="true" />
             {totalSaved > 0 && <span className="nav-badge">{totalSaved}</span>}
           </button>
 
@@ -98,7 +100,7 @@ export default function Navbar({
             aria-label="Halaman Admin Dealer"
             title="Admin Dealer"
           >
-            <Settings size={16} />
+            <Settings size={16} aria-hidden="true" />
           </a>
 
           <button
@@ -114,6 +116,7 @@ export default function Navbar({
             type="button"
             className="nav-icon-btn mobile-menu-toggle"
             aria-label="Buka menu"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}

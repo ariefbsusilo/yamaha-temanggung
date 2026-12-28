@@ -1,18 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Expand,
-  ExternalLink,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  X,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Mail, MessageCircle, Star, X } from 'lucide-react';
+import BranchRouteMap from './BranchRouteMap';
 import HeritageSection from './HeritageSection';
-import ReviewsSection from './ReviewsSection';
 import { buildWhatsAppUrl } from '../lib/dataStore';
 import {
   GALLERY_CATEGORIES,
@@ -25,11 +14,18 @@ import {
   type TeamMember,
 } from '../types';
 
-export type ProfileTab = 'tentang' | 'galeri' | 'tim' | 'warisan' | 'ulasan';
+export type ProfileSectionId =
+  | 'tentang'
+  | 'galeri'
+  | 'tim'
+  | 'cabang'
+  | 'sertifikasi'
+  | 'warisan'
+  | 'armada'
+  | 'ulasan';
 
 interface ProfilePageProps {
-  activeTab: ProfileTab;
-  onChangeTab: (tab: ProfileTab) => void;
+  scrollTarget?: ProfileSectionId;
   settings: DealerSettings;
   branches: Branch[];
   gallery: GalleryItem[];
@@ -39,8 +35,7 @@ interface ProfilePageProps {
 }
 
 export default function ProfilePage({
-  activeTab,
-  onChangeTab,
+  scrollTarget,
   settings,
   branches,
   gallery,
@@ -51,6 +46,21 @@ export default function ProfilePage({
   const [galleryCat, setGalleryCat] = useState<'ALL' | GalleryCategory>('ALL');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
+  const hasHistory = Boolean(
+    settings.foundedYear?.trim() ||
+      settings.dealerHistory?.trim() ||
+      settings.vision?.trim() ||
+      settings.mission?.trim()
+  );
+
+  const fleet = settings.fleetContact;
+  const hasFleet = Boolean(
+    fleet && (fleet.contactName?.trim() || fleet.whatsapp?.trim() || fleet.email?.trim())
+  );
+
+  const extraCerts = (settings.certifications || []).filter((c) => c.title?.trim());
+  const hasCertifications = Boolean(settings.yacsCode?.trim() || extraCerts.length > 0);
+
   const filteredGallery = useMemo(
     () =>
       galleryCat === 'ALL'
@@ -58,6 +68,18 @@ export default function ProfilePage({
         : gallery.filter((item) => item.category === galleryCat),
     [gallery, galleryCat]
   );
+
+  // Smoothly scroll to section when legacy hash routes (#/cabang, #/galeri, #/tim, etc.) open #/profil
+  useEffect(() => {
+    if (!scrollTarget || scrollTarget === 'tentang') return;
+    const el = document.getElementById(`profil-${scrollTarget}`);
+    if (!el) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => {
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [scrollTarget]);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -83,200 +105,137 @@ export default function ProfilePage({
   const activePhoto =
     lightboxIdx !== null ? filteredGallery[lightboxIdx] || null : null;
 
+  const jumpLinks: { id: ProfileSectionId; label: string; show: boolean }[] = [
+    { id: 'tentang', label: 'Siapa kami', show: true },
+    { id: 'galeri', label: 'Fasilitas', show: gallery.length > 0 },
+    { id: 'tim', label: 'Tim', show: team.length > 0 },
+    { id: 'cabang', label: 'Cabang', show: branches.length > 0 },
+    { id: 'sertifikasi', label: 'Sertifikasi', show: hasCertifications },
+    { id: 'warisan', label: 'Warisan Yamaha', show: heritage.length > 0 },
+    { id: 'armada', label: 'Armada & Instansi', show: hasFleet },
+    { id: 'ulasan', label: 'Ulasan', show: reviews.length > 0 },
+  ];
+
+  function scrollToSection(id: ProfileSectionId) {
+    const el = document.getElementById(`profil-${id}`);
+    if (!el) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">
-            Profil Resmi 3S · {settings.yacsCode || 'YACS 09059'}
-          </span>
           <h1 className="page-hero-title">{settings.dealerName}</h1>
           <p className="page-hero-sub">
-            Jaringan dealer resmi di Kabupaten Temanggung — fasilitas lengkap, tim
-            berseragam resmi, dan warisan presisi Yamaha.
+            Dealer resmi 3S Yamaha di Kabupaten Temanggung — penjualan unit, bengkel
+            garansi {settings.yacsCode || ''}, layanan SKY, dan suku cadang asli.
           </p>
+        </div>
+      </section>
 
-          <div
-            className="page-hero-tabs"
-            role="tablist"
-            aria-label="Bagian profil dealer"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'tentang'}
-              className={`hero-pill-tab ${activeTab === 'tentang' ? 'active' : ''}`}
-              onClick={() => onChangeTab('tentang')}
-            >
-              Tentang &amp; Cabang ({branches.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'galeri'}
-              className={`hero-pill-tab ${activeTab === 'galeri' ? 'active' : ''}`}
-              onClick={() => onChangeTab('galeri')}
-            >
-              Galeri ({gallery.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'tim'}
-              className={`hero-pill-tab ${activeTab === 'tim' ? 'active' : ''}`}
-              onClick={() => onChangeTab('tim')}
-            >
-              Tim ({team.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'warisan'}
-              className={`hero-pill-tab ${activeTab === 'warisan' ? 'active' : ''}`}
-              onClick={() => onChangeTab('warisan')}
-            >
-              Warisan
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'ulasan'}
-              className={`hero-pill-tab ${activeTab === 'ulasan' ? 'active' : ''}`}
-              onClick={() => onChangeTab('ulasan')}
-            >
-              Ulasan ({reviews.length})
-            </button>
+      {/* Sticky chapter jump navigation for the single scrolling story */}
+      <nav className="profile-jump-bar" aria-label="Navigasi bagian profil">
+        <div className="container profile-jump-inner">
+          {jumpLinks
+            .filter((item) => item.show)
+            .map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`profile-jump-btn ${scrollTarget === item.id ? 'active' : ''}`}
+                onClick={() => scrollToSection(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+        </div>
+      </nav>
+
+      {/* 1. Siapa Kami — tanpa sejarah/tahun/visi-misi fiktif */}
+      <section id="profil-tentang" className="section section-white profile-chapter">
+        <div className="container">
+          <div className="profile-story-grid">
+            <div className="profile-story-copy">
+              <h2 className="section-title">
+                {settings.dealerStoryTitle || 'Nyaman membeli, tenang merawat di satu atap.'}
+              </h2>
+              <p className="profile-story-text">
+                {settings.dealerStoryBody ||
+                  `${settings.dealerName} melayani penjualan motor baru, bengkel resmi bergaransi, dan suku cadang asli di wilayah Kabupaten Temanggung.`}
+              </p>
+
+              {hasHistory && (
+                <div className="profile-optional-facts">
+                  {settings.foundedYear?.trim() && (
+                    <div className="profile-fact-row">
+                      <span>Berdiri</span>
+                      <strong className="tabular">{settings.foundedYear}</strong>
+                    </div>
+                  )}
+                  {settings.dealerHistory?.trim() && (
+                    <p className="profile-story-text">{settings.dealerHistory}</p>
+                  )}
+                  {(settings.vision?.trim() || settings.mission?.trim()) && (
+                    <div className="profile-vision-grid">
+                      {settings.vision?.trim() && (
+                        <div>
+                          <h3>Visi</h3>
+                          <p>{settings.vision}</p>
+                        </div>
+                      )}
+                      {settings.mission?.trim() && (
+                        <div>
+                          <h3>Misi</h3>
+                          <p>{settings.mission}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <dl className="profile-inline-facts">
+                <div>
+                  <dt>Jaringan</dt>
+                  <dd className="tabular">{branches.length} cabang Temanggung</dd>
+                </div>
+                {settings.yacsCode && (
+                  <div>
+                    <dt>Status bengkel</dt>
+                    <dd className="tabular">{settings.yacsCode}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+
+            <figure className="profile-building-figure">
+              <img
+                src={settings.buildingImage || './images/dealer/gedung-sudirman.webp'}
+                alt={`Tampak depan gedung ${settings.dealerName} Temanggung`}
+                width={800}
+                height={450}
+              />
+              <figcaption>
+                {settings.headquartersAddress}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {activeTab === 'tentang' && (
-        <section className="section section-white section-compact">
+      {/* 2. Fasilitas — galeri editorial asimetris */}
+      {gallery.length > 0 && (
+        <section id="profil-galeri" className="section profile-chapter">
           <div className="container">
-            <div className="dealer-profile-grid">
-              <div className="dealer-building-frame">
-                <img
-                  src={settings.buildingImage || './images/dealer/gedung-sudirman.jpg'}
-                  alt={`Tampak depan gedung ${settings.dealerName} Temanggung`}
-                />
-                {settings.yacsCode && (
-                  <div className="dealer-building-caption">
-                    <ShieldCheck size={16} />
-                    <span>
-                      Bengkel Layanan Garansi Resmi ·{' '}
-                      <strong className="mono">{settings.yacsCode}</strong>
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="dealer-profile-copy">
-                <span className="eyebrow">Profil Dealer Resmi 3S</span>
-                <h2 className="section-title">
-                  {settings.dealerStoryTitle ||
-                    'Nyaman Membeli, Tenang Merawat di Satu Atap.'}
-                </h2>
-                <p className="dealer-story-body">
-                  {settings.dealerStoryBody ||
-                    `${settings.dealerName} menghadirkan layanan lengkap 3S — penjualan unit resmi, bengkel bergaransi, dan suku cadang asli Yamaha Genuine Parts.`}
-                </p>
-
-                <div className="dealer-pillars">
-                  <div className="dealer-pillar">
-                    <strong>Sales Lengkap</strong>
-                    <span>Stok siap kirim, tunai &amp; kredit transparan.</span>
-                  </div>
-                  <div className="dealer-pillar">
-                    <strong>{settings.yacsCode || 'Bengkel Resmi'}</strong>
-                    <span>Bengkel klaim garansi resmi &amp; layanan SKY.</span>
-                  </div>
-                  <div className="dealer-pillar">
-                    <strong>Spare Part Asli</strong>
-                    <span>Oli Yamalube &amp; suku cadang YGP lengkap.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="dealer-subblock">
-              <div className="dealer-subhead">
-                <div>
-                  <span className="eyebrow">Lokasi Resmi</span>
-                  <h3 className="dealer-subtitle">
-                    {branches.length} Jaringan Sudirman Motor Temanggung
-                  </h3>
-                </div>
-              </div>
-
-              <div className="branches-grid">
-                {branches.map((branch) => {
-                  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    branch.mapsQuery
-                  )}`;
-                  const telHref = `tel:${branch.phone.replace(/[^\d+]/g, '')}`;
-
-                  return (
-                    <article key={branch.id} className="branch-card">
-                      <div>
-                        <span className="branch-role">{branch.role}</span>
-                        <h4 className="branch-name" style={{ marginTop: 4 }}>
-                          {branch.name}
-                        </h4>
-                      </div>
-                      <div className="branch-info-line">
-                        <MapPin size={15} />
-                        <span>
-                          {branch.address}, {branch.district}
-                        </span>
-                      </div>
-                      <div className="branch-info-line">
-                        <Clock size={15} />
-                        <span>{branch.hours}</span>
-                      </div>
-                      <div className="branch-info-line">
-                        <Phone size={15} />
-                        <span className="tabular">{branch.phone}</span>
-                      </div>
-                      <div className="branch-services">
-                        {branch.services.map((srv) => (
-                          <span key={srv} className="service-tag">
-                            {srv}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="branch-actions">
-                        <a
-                          href={mapsUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn btn-dark btn-sm"
-                          style={{ flex: 1 }}
-                        >
-                          Petunjuk Arah
-                          <ExternalLink size={13} />
-                        </a>
-                        <a href={telHref} className="btn btn-outline btn-sm">
-                          Telepon
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {activeTab === 'galeri' && (
-        <section className="section section-white section-compact">
-          <div className="container">
-            <div className="dealer-subhead">
+            <div className="landing-head">
               <div>
-                <span className="eyebrow">Dokumentasi Asli</span>
-                <h2 className="dealer-subtitle">
-                  Showroom, Ruang Tunggu &amp; Bengkel
-                </h2>
+                <h2 className="section-title">Fasilitas showroom &amp; bengkel</h2>
+                <p className="landing-sub">
+                  Dokumentasi asli ruang pamer, ruang tunggu konsumen, area servis, dan
+                  gudang suku cadang kami.
+                </p>
               </div>
               <div
                 className="gallery-tabs"
@@ -317,81 +276,89 @@ export default function ProfilePage({
               </div>
             </div>
 
-            <div className="gallery-grid">
-              {filteredGallery.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="gallery-card"
-                  onClick={() => setLightboxIdx(idx)}
-                  aria-label={`Perbesar foto ${item.title}`}
-                >
-                  <div className="gallery-img-wrap">
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                    <span className="gallery-zoom-icon" aria-hidden="true">
-                      <Expand size={15} />
-                    </span>
-                  </div>
-                  <div className="gallery-meta">
-                    <span className="gallery-cat">{item.category}</span>
-                    <strong>{item.title}</strong>
-                  </div>
-                </button>
-              ))}
+            <div className="editorial-gallery">
+              {filteredGallery.map((item, idx) => {
+                const isLead = galleryCat === 'ALL' && (idx === 0 || idx === 5);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`editorial-photo-tile ${isLead ? 'is-lead' : ''}`}
+                    onClick={() => setLightboxIdx(idx)}
+                    aria-label={`Perbesar foto ${item.title}`}
+                  >
+                    <div className="editorial-photo-wrap">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width={600}
+                        height={750}
+                        loading="lazy"
+                      />
+                      <span className="editorial-zoom" aria-hidden="true">
+                        <Expand size={14} />
+                      </span>
+                    </div>
+                    <div className="editorial-photo-meta">
+                      <strong>{item.title}</strong>
+                      <span>{item.category}</span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      {activeTab === 'tim' && (
-        <section className="section section-white section-compact">
+      {/* 3. Tim Resmi */}
+      {team.length > 0 && (
+        <section id="profil-tim" className="section section-white profile-chapter">
           <div className="container">
-            <div className="dealer-subhead">
+            <div className="landing-head">
               <div>
-                <span className="eyebrow">Tim Resmi</span>
-                <h2 className="dealer-subtitle">
-                  Melayani dengan Ramah, Cepat &amp; Transparan
-                </h2>
+                <h2 className="section-title">Tim resmi yang melayani Anda</h2>
+                <p className="landing-sub">
+                  Konsultasi unit, simulasi cicilan, booking servis, dan klaim garansi
+                  ditangani langsung oleh staf berseragam resmi kami.
+                </p>
               </div>
-              <p className="section-subtitle">
-                Hubungi langsung bagian penjualan, digital marketing, atau servis sesuai
-                kebutuhan Anda.
-              </p>
             </div>
 
-            <div className="team-grid">
+            <div className="team-editorial-grid mobile-snap-row">
               {team.map((member) => {
-                const isServiceRole = member.role.toLowerCase().includes('service');
+                const isService = member.role.toLowerCase().includes('service');
                 const targetPhone =
                   member.whatsapp ||
-                  (isServiceRole ? settings.whatsappService : settings.whatsappSales);
+                  (isService ? settings.whatsappService : settings.whatsappSales);
                 const waUrl = buildWhatsAppUrl(
                   targetPhone,
                   `Halo ${member.name || member.role} ${settings.dealerName}, saya ingin konsultasi mengenai layanan ${member.role}.`
                 );
 
                 return (
-                  <article key={member.id} className="team-card">
+                  <article key={member.id} className="team-editorial-card">
                     <div className="team-photo-wrap">
                       <img
                         src={member.image}
                         alt={`${member.name || member.role} — ${settings.dealerName}`}
+                        width={450}
+                        height={600}
+                        loading="lazy"
                       />
                     </div>
-                    <div className="team-body">
-                      <span className="team-role">
-                        {member.name ? member.role : 'Tim Resmi'}
-                      </span>
-                      <h3 className="team-name">{member.name || member.role}</h3>
-                      <p className="team-bio">{member.bio}</p>
+                    <div className="team-editorial-body">
+                      {member.name && <span className="team-role-sub">{member.role}</span>}
+                      <h3>{member.name || member.role}</h3>
+                      <p>{member.bio}</p>
                       <a
                         href={waUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="team-wa-link"
+                        className="team-wa-action"
                       >
-                        <MessageCircle size={14} />
-                        <span>Hubungi {member.role.split(' ')[0]}</span>
+                        <MessageCircle size={15} aria-hidden="true" />
+                        Chat {member.role.split(' ')[0]}
                       </a>
                     </div>
                   </article>
@@ -402,9 +369,168 @@ export default function ProfilePage({
         </section>
       )}
 
-      {activeTab === 'warisan' && <HeritageSection heritage={heritage} />}
+      {/* 4. Cabang — Peta Sindoro–Sumbing interaktif */}
+      {branches.length > 0 && (
+        <section id="profil-cabang" className="section profile-chapter">
+          <div className="container">
+            <BranchRouteMap
+              branches={branches}
+              settings={settings}
+              title="Jaringan 3 cabang Temanggung"
+              description="Seluruh cabang melayani penjualan unit, servis berkala, dan suku cadang resmi Yamaha."
+            />
+          </div>
+        </section>
+      )}
 
-      {activeTab === 'ulasan' && <ReviewsSection reviews={reviews} />}
+      {/* 5. Sertifikasi Resmi */}
+      {hasCertifications && (
+        <section id="profil-sertifikasi" className="section section-white profile-chapter">
+          <div className="container">
+            <div className="cert-grid">
+              {settings.yacsCode && (
+                <div className="cert-primary">
+                  <figure className="cert-photo">
+                    <img
+                      src="./images/dealer/counter-servis-yacs.webp"
+                      alt={`Papan tanda resmi bengkel layanan garansi ${settings.yacsCode}`}
+                      width={600}
+                      height={750}
+                      loading="lazy"
+                    />
+                  </figure>
+                  <div className="cert-copy">
+                    <h2 className="section-title">Sertifikasi &amp; layanan resmi</h2>
+                    <h3 className="cert-code tabular">{settings.yacsCode}</h3>
+                    <p>
+                      Bengkel pusat Yamaha Sudirman Motor Temanggung berstatus resmi Yamaha
+                      Authorized Claim Shop (Bengkel Layanan Garansi) untuk penanganan
+                      servis berkala dan klaim garansi resmi sesuai standar pabrikan.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {extraCerts.length > 0 && (
+                <div className="cert-list">
+                  {extraCerts.map((cert) => (
+                    <article key={cert.id} className="cert-row">
+                      <div>
+                        <h3>{cert.title}</h3>
+                        {(cert.issuer || cert.year) && (
+                          <p>
+                            {[cert.issuer, cert.year].filter(Boolean).join(' · ')}
+                          </p>
+                        )}
+                      </div>
+                      {cert.code && <span className="tabular">{cert.code}</span>}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 6. Warisan Yamaha (global heritage — explicitly contextualized) */}
+      {heritage.length > 0 && (
+        <div id="profil-warisan" className="profile-chapter">
+          <HeritageSection heritage={heritage} />
+        </div>
+      )}
+
+      {/* 7. Kontak pembelian armada / instansi — hanya tampil jika diisi di Admin */}
+      {hasFleet && fleet && (
+        <section id="profil-armada" className="section section-white profile-chapter">
+          <div className="container fleet-box">
+            <div>
+              <h2 className="section-title">
+                {fleet.title || 'Pembelian armada & instansi'}
+              </h2>
+              <p className="landing-sub" style={{ maxWidth: '58ch', marginTop: 10 }}>
+                {fleet.description ||
+                  'Konsultasikan pengadaan unit operasional untuk instansi, perusahaan, atau koperasi di Kabupaten Temanggung.'}
+              </p>
+              {fleet.contactName && (
+                <p className="fleet-pic">Penanggung jawab: {fleet.contactName}</p>
+              )}
+            </div>
+            <div className="fleet-actions">
+              {fleet.whatsapp && (
+                <a
+                  href={buildWhatsAppUrl(
+                    fleet.whatsapp,
+                    `Halo ${fleet.contactName || settings.dealerName}, saya ingin konsultasi pengadaan armada/instansi motor Yamaha.`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  WhatsApp Armada
+                </a>
+              )}
+              {fleet.email && (
+                <a href={`mailto:${fleet.email}`} className="btn btn-outline">
+                  <Mail size={16} aria-hidden="true" />
+                  {fleet.email}
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 8. Ulasan Pelanggan */}
+      {reviews.length > 0 && (
+        <section id="profil-ulasan" className="section profile-chapter">
+          <div className="container">
+            <div className="landing-head">
+              <div>
+                <h2 className="section-title">Ulasan pelanggan Temanggung</h2>
+                <p className="landing-sub">
+                  Pengalaman pembelian dan servis di jaringan Sudirman Motor.
+                </p>
+              </div>
+              {settings.googleReviewsUrl && (
+                <a
+                  href={settings.googleReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="plain-link"
+                >
+                  Lihat di Google Maps
+                </a>
+              )}
+            </div>
+
+            <div className="reviews-plain-grid">
+              {reviews.map((rev) => (
+                <article key={rev.id} className="review-plain-item">
+                  <div className="review-stars-dark" aria-label={`Nilai ${rev.rating} dari 5`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={14}
+                        fill={i < rev.rating ? 'currentColor' : 'none'}
+                        strokeWidth={1.8}
+                      />
+                    ))}
+                  </div>
+                  <p>“{rev.comment}”</p>
+                  <div className="review-plain-meta">
+                    <strong>{rev.authorName}</strong>
+                    <span>
+                      {rev.district} · {rev.motorcycleModel} · {rev.dateLabel}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Lightbox Modal for Gallery */}
       {activePhoto && lightboxIdx !== null && (
@@ -453,7 +579,7 @@ export default function ProfilePage({
             </div>
 
             <div className="lightbox-info">
-              <span className="eyebrow" style={{ marginBottom: 4 }}>
+              <span className="lightbox-cat">
                 {activePhoto.category} · {lightboxIdx + 1}/{filteredGallery.length}
               </span>
               <h4>{activePhoto.title}</h4>

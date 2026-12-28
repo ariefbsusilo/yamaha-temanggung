@@ -1,9 +1,24 @@
-import type { DealerData, GitHubRepoConfig, SavedInquiry } from '../types';
+import type { DealerData, GitHubRepoConfig, Promotion, SavedInquiry } from '../types';
 
-const DRAFT_KEY = 'yamaha_sudirman_draft_data_v3';
+const DRAFT_KEY = 'yamaha_sudirman_draft_data_v4';
 const FAVORITES_KEY = 'yamaha_tmg_favorites_v1';
 const INQUIRIES_KEY = 'yamaha_tmg_inquiries_v1';
 const GH_TOKEN_KEY = 'yamaha_tmg_gh_pat_v1';
+
+const ID_MONTHS: Record<string, number> = {
+  januari: 0,
+  februari: 1,
+  maret: 2,
+  april: 3,
+  mei: 4,
+  juni: 5,
+  juli: 6,
+  agustus: 7,
+  september: 8,
+  oktober: 9,
+  november: 10,
+  desember: 11,
+};
 
 export function formatRupiah(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
@@ -13,6 +28,43 @@ export function formatRupiah(amount: number): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(safe);
+}
+
+export function formatShortRupiah(amount: number): string {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  if (safe >= 1_000_000) {
+    const jt = safe / 1_000_000;
+    return `Rp ${jt.toLocaleString('id-ID', { maximumFractionDigits: jt % 1 === 0 ? 0 : 1 })} jt`;
+  }
+  return `Rp ${Math.round(safe / 1000).toLocaleString('id-ID')} rb`;
+}
+
+export function parsePromoExpiry(promo: Promotion): Date | null {
+  if (promo.validUntilIso && /^\d{4}-\d{2}-\d{2}$/.test(promo.validUntilIso.trim())) {
+    const [y, m, d] = promo.validUntilIso.trim().split('-').map(Number);
+    return new Date(y, m - 1, d, 23, 59, 59, 999);
+  }
+  const text = (promo.validUntil || '').trim().toLowerCase();
+  const match = text.match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+  if (match) {
+    const day = Number(match[1]);
+    const month = ID_MONTHS[match[2]];
+    const year = Number(match[3]);
+    if (month !== undefined && day >= 1 && day <= 31) {
+      return new Date(year, month, day, 23, 59, 59, 999);
+    }
+  }
+  return null;
+}
+
+export function isPromoActive(promo: Promotion, now: Date = new Date()): boolean {
+  const expiry = parsePromoExpiry(promo);
+  if (!expiry) return true;
+  return expiry.getTime() >= now.getTime();
+}
+
+export function getActivePromotions(promotions: Promotion[], now: Date = new Date()): Promotion[] {
+  return promotions.filter((p) => isPromoActive(p, now));
 }
 
 export function calculateMonthlyInstallment(

@@ -38,11 +38,10 @@ export default function KreditPromoPage({
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Pembiayaan &amp; Penawaran Resmi</span>
-          <h1 className="page-hero-title">Kredit &amp; Promo Temanggung</h1>
+          <h1 className="page-hero-title">Simulasi kredit &amp; promo</h1>
           <p className="page-hero-sub">
-            Hitung estimasi DP dan cicilan bulanan secara transparan, atau gunakan kode
-            promo aktif bulan ini.
+            Hitung estimasi DP dan cicilan per bulan, lalu lanjutkan konsultasi resmi ke
+            WhatsApp sales.
           </p>
 
           <div
@@ -57,7 +56,7 @@ export default function KreditPromoPage({
               className={`hero-pill-tab ${activeTab === 'simulasi' ? 'active' : ''}`}
               onClick={() => onChangeTab('simulasi')}
             >
-              Simulasi Kredit
+              Simulasi cicilan
             </button>
             <button
               type="button"
@@ -66,7 +65,7 @@ export default function KreditPromoPage({
               className={`hero-pill-tab ${activeTab === 'promo' ? 'active' : ''}`}
               onClick={() => onChangeTab('promo')}
             >
-              Promo Bulan Ini ({promotions.length})
+              Promo aktif{promotions.length > 0 ? ` (${promotions.length})` : ''}
             </button>
           </div>
         </div>

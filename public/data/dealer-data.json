@@ -2,10 +2,10 @@
   "settings": {
     "dealerName": "Yamaha Sudirman Motor",
     "dealerSubtitle": "Dealer Resmi 3S & YACS 09059 Temanggung — Sales, Service, Spare Part",
-    "heroTitle": "Standar Flagship Yamaha di Jantung Temanggung.",
-    "heroDescription": "Dealer resmi Yamaha Sudirman Motor Temanggung (Jl. Jend. Sudirman No. 65). Menghadirkan seluruh 29 model resmi Yamaha Indonesia, simulasi kredit transparan, serta layanan bengkel resmi 3S dan SKY.",
-    "heroImage": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png",
-    "workshopImage": "./images/dealer/bengkel-pit.jpg",
+    "heroTitle": "Beli, servis, dan spare part Yamaha di Temanggung.",
+    "heroDescription": "Dealer resmi 3S dan bengkel garansi YACS 09059. Cek harga, hitung cicilan, booking servis atau SKY, lalu langsung chat WhatsApp.",
+    "heroImage": "./images/motors/nmax-turbo.webp",
+    "workshopImage": "./images/dealer/bengkel-pit.webp",
     "whatsappSales": "628112935550",
     "whatsappService": "628112935551",
     "phoneDisplay": "(0293) 493555",
@@ -54,10 +54,11 @@
       "dataPath": "docs/data/dealer-data.json",
       "sourcePath": "public/data/dealer-data.json"
     },
-    "buildingImage": "./images/dealer/gedung-sudirman.jpg",
+    "buildingImage": "./images/dealer/gedung-sudirman.webp",
     "yacsCode": "YACS 09059",
     "dealerStoryTitle": "Nyaman Membeli, Tenang Merawat di Satu Atap.",
-    "dealerStoryBody": "Yamaha Sudirman Motor di Jl. Jenderal Sudirman No. 65 Temanggung merupakan dealer resmi 3S (Sales, Service, Spare Part) sekaligus Bengkel Layanan Garansi Resmi YACS 09059. Kami menghadirkan pilihan unit lengkap siap kirim, ruang tunggu konsumen yang bersih dan nyaman, mekanik berseragam resmi, serta suku cadang asli Yamaha Genuine Parts & oli Yamalube."
+    "dealerStoryBody": "Yamaha Sudirman Motor di Jl. Jenderal Sudirman No. 65 Temanggung merupakan dealer resmi 3S (Sales, Service, Spare Part) sekaligus Bengkel Layanan Garansi Resmi YACS 09059. Kami menghadirkan pilihan unit lengkap siap kirim, ruang tunggu konsumen yang bersih dan nyaman, mekanik berseragam resmi, serta suku cadang asli Yamaha Genuine Parts & oli Yamalube.",
+    "heroPortraitImage": "./images/dealer/showroom-display.webp"
   },
   "motorcycles": [
     {
@@ -70,7 +71,7 @@
       "minDp": 90000000,
       "featured": true,
       "badge": "Flagship",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012112000740123E5134.png",
+      "image": "./images/motors/tmax.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/tmax-tech-max/",
       "engineCc": "562 cc",
       "power": "35,0 kW / 7.000 rpm",
@@ -116,7 +117,7 @@
       "minDp": 10000000,
       "featured": true,
       "badge": "Premium Touring",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025092412293259576G76761.png",
+      "image": "./images/motors/xmax-250.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/xmax-connected/",
       "engineCc": "249,8 cc",
       "power": "16,8 kW / 7.000 rpm",
@@ -196,7 +197,7 @@
       "minDp": 3500000,
       "featured": true,
       "badge": "Best Seller",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png",
+      "image": "./images/motors/nmax-turbo.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/nmax-turbo/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
@@ -232,115 +233,115 @@
         {
           "name": "Matte Green",
           "hex": "#263336",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715121146967G67533.png",
+          "image": "./images/motors/nmax-turbo-1-matte-green.webp",
           "variantName": "\"TURBO\" TECH MAX Ultimate"
         },
         {
           "name": "Ceramic Grey",
           "hex": "#999999",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026011411065945811R98632.png",
+          "image": "./images/motors/nmax-turbo-2-ceramic-grey.webp",
           "variantName": "\"TURBO\" TECH MAX Ultimate"
         },
         {
           "name": "Black MAX",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012114594317543J23731.png",
+          "image": "./images/motors/nmax-turbo-3-black-max.webp",
           "variantName": "\"TURBO\" TECH MAX Special Livery"
         },
         {
           "name": "Matte Green",
           "hex": "#263336",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009083814292U45109.png",
+          "image": "./images/motors/nmax-turbo-4-matte-green.webp",
           "variantName": "\"TURBO\" TECH MAX"
         },
         {
           "name": "Ceramic Grey",
           "hex": "#999999",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009075927087S40820.png",
+          "image": "./images/motors/nmax-turbo-5-ceramic-grey.webp",
           "variantName": "\"TURBO\" TECH MAX"
         },
         {
           "name": "Matte Green",
           "hex": "#263336",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009094651189H70694.png",
+          "image": "./images/motors/nmax-turbo-6-matte-green.webp",
           "variantName": "\"TURBO\""
         },
         {
           "name": "Ceramic Grey",
           "hex": "#999999",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202611200910166442K3825.png",
+          "image": "./images/motors/nmax-turbo-7-ceramic-grey.webp",
           "variantName": "\"TURBO\""
         },
         {
           "name": "Black MAX",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020414193854411G50709.png",
+          "image": "./images/motors/nmax-turbo-8-black-max.webp",
           "variantName": "Neo S MAX Special Livery"
         },
         {
           "name": "Light Grey",
           "hex": "#788a94",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715153634981D13025.png",
+          "image": "./images/motors/nmax-turbo-9-light-grey.webp",
           "variantName": "Neo S Version"
         },
         {
           "name": "Matte Blue",
           "hex": "#1f3e65",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009124624407H15997.png",
+          "image": "./images/motors/nmax-turbo-10-matte-blue.webp",
           "variantName": "Neo S Version"
         },
         {
           "name": "Dark Red",
           "hex": "#910303",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009132484600X20898.png",
+          "image": "./images/motors/nmax-turbo-11-dark-red.webp",
           "variantName": "Neo S Version"
         },
         {
           "name": "White Metalic",
           "hex": "#ffffff",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009141144941E70171.png",
+          "image": "./images/motors/nmax-turbo-12-white-metalic.webp",
           "variantName": "Neo S Version"
         },
         {
           "name": "Black Metalic",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009143935115W26005.png",
+          "image": "./images/motors/nmax-turbo-13-black-metalic.webp",
           "variantName": "Neo S Version"
         },
         {
           "name": "Black MAX",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020414194471194N62487.png",
+          "image": "./images/motors/nmax-turbo-14-black-max.webp",
           "variantName": "Neo MAX Special Livery"
         },
         {
           "name": "Light Grey",
           "hex": "#788a94",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026120715154590639C48591.png",
+          "image": "./images/motors/nmax-turbo-15-light-grey.webp",
           "variantName": "Neo Version"
         },
         {
           "name": "Matte Blue",
           "hex": "#1f3e65",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202611200914554038H64319.png",
+          "image": "./images/motors/nmax-turbo-16-matte-blue.webp",
           "variantName": "Neo Version"
         },
         {
           "name": "Dark Red",
           "hex": "#910303",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009151717229O34994.png",
+          "image": "./images/motors/nmax-turbo-17-dark-red.webp",
           "variantName": "Neo Version"
         },
         {
           "name": "White Metalic",
           "hex": "#ffffff",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009173299968I52956.png",
+          "image": "./images/motors/nmax-turbo-18-white-metalic.webp",
           "variantName": "Neo Version"
         },
         {
           "name": "Black Metalic",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026112009175188209I56317.png",
+          "image": "./images/motors/nmax-turbo-19-black-metalic.webp",
           "variantName": "Neo Version"
         }
       ],
@@ -356,7 +357,7 @@
       "minDp": 3100000,
       "featured": true,
       "badge": "Baru",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026020516255618687C33585.png",
+      "image": "./images/motors/aerox-alpha.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/aerox-alpha/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
@@ -400,55 +401,55 @@
         {
           "name": "70th Livery",
           "hex": "#ff0000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012212211612160Y45922.png",
+          "image": "./images/motors/aerox-alpha-1-70th-livery.webp",
           "variantName": "\"TURBO\" 70th Livery"
         },
         {
           "name": "Elixir Dark Silver",
           "hex": "#aeadb6",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515031335833N50491.png",
+          "image": "./images/motors/aerox-alpha-2-elixir-dark-silver.webp",
           "variantName": "\"TURBO\" Ultimate"
         },
         {
           "name": "Elixir Dark Silver",
           "hex": "#aeadb6",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515050852238N68798.png",
+          "image": "./images/motors/aerox-alpha-3-elixir-dark-silver.webp",
           "variantName": "\"TURBO\""
         },
         {
           "name": "Matte Purple Black",
           "hex": "#5541ad",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202602051705357793P60642.png",
+          "image": "./images/motors/aerox-alpha-4-matte-purple-black.webp",
           "variantName": "CyberCity ABS"
         },
         {
           "name": "White Pearl Blue",
           "hex": "#798fd2",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020516022374054T48660.png",
+          "image": "./images/motors/aerox-alpha-5-white-pearl-blue.webp",
           "variantName": "CyberCity ABS"
         },
         {
           "name": "Matte Blue Red",
           "hex": "#000088",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020516063336640M90207.png",
+          "image": "./images/motors/aerox-alpha-6-matte-blue-red.webp",
           "variantName": "Cybercity"
         },
         {
           "name": "Black",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515082054412B82352.png",
+          "image": "./images/motors/aerox-alpha-7-black.webp",
           "variantName": "Standard"
         },
         {
           "name": "Red",
           "hex": "#ff0000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515061329919C46613.png",
+          "image": "./images/motors/aerox-alpha-8-red.webp",
           "variantName": "Standard"
         },
         {
           "name": "Blue",
           "hex": "#294561",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026020515060448745C51316.png",
+          "image": "./images/motors/aerox-alpha-9-blue.webp",
           "variantName": "Standard"
         }
       ],
@@ -463,7 +464,7 @@
       "otrPrice": 27350000,
       "minDp": 2800000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202601210138425928P94164.png",
+      "image": "./images/motors/lexi-lx-155.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/lexi-lx-155/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
@@ -534,7 +535,7 @@
       "otrPrice": 32175000,
       "minDp": 3300000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109405058553S83237.png",
+      "image": "./images/motors/nmax-155.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-nmax155-connected/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
@@ -641,7 +642,7 @@
       "otrPrice": 28880000,
       "minDp": 2900000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023102519190474792T91675.png",
+      "image": "./images/motors/aerox-155.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-aerox155-connected/",
       "engineCc": "155,09 cc",
       "power": "11,3 kW / 8.000 rpm",
@@ -725,7 +726,7 @@
       "minDp": 2900000,
       "featured": true,
       "badge": "Favorit Classy",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012314263490145D59534.png",
+      "image": "./images/motors/grand-filano.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/grand-filano/",
       "engineCc": "124,86 cc",
       "power": "6,1 kW / 6.500 rpm",
@@ -753,37 +754,37 @@
         {
           "name": "Royal Iron",
           "hex": "#bfd4f0",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601231028034876K13777.png",
+          "image": "./images/motors/grand-filano-1-royal-iron.webp",
           "variantName": "Hybrid Lux"
         },
         {
           "name": "Magma Black",
           "hex": "#2c2324",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310455516358M58371.png",
+          "image": "./images/motors/grand-filano-2-magma-black.webp",
           "variantName": "Hybrid Lux"
         },
         {
           "name": "Prime Gray",
           "hex": "#afb7c3",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310263681335O86751.png",
+          "image": "./images/motors/grand-filano-3-prime-gray.webp",
           "variantName": "Hybrid Neo"
         },
         {
           "name": "Greenish Gray",
           "hex": "#afcccf",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310255191745O23444.png",
+          "image": "./images/motors/grand-filano-4-greenish-gray.webp",
           "variantName": "Hybrid Neo"
         },
         {
           "name": "Pink Mauve",
           "hex": "#cba49f",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310255677911L16899.png",
+          "image": "./images/motors/grand-filano-5-pink-mauve.webp",
           "variantName": "Hybrid Neo"
         },
         {
           "name": "Essential White",
           "hex": "#ffffff",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2026012310261915448E14156.png",
+          "image": "./images/motors/grand-filano-6-essential-white.webp",
           "variantName": "Hybrid Neo"
         }
       ],
@@ -799,7 +800,7 @@
       "minDp": 2300000,
       "featured": false,
       "badge": "Promo DP 10%",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012315293027645K32651.png",
+      "image": "./images/motors/fazzio.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/fazzio/",
       "engineCc": "124,86 cc",
       "power": "6,2 kW / 6.500 rpm",
@@ -913,7 +914,7 @@
       "minDp": 2100000,
       "featured": false,
       "badge": "Hybrid 125",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202604021124218894J.png",
+      "image": "./images/motors/gear-ultima.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/gear-ultima/",
       "engineCc": "124,86 cc",
       "power": "6,2 kW / 6.500 rpm",
@@ -986,7 +987,7 @@
       "otrPrice": 19295000,
       "minDp": 2000000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2024031507431441417B35284.png",
+      "image": "./images/motors/gear-125.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/gear-125/",
       "engineCc": "124,96 cc",
       "power": "7,0 kW / 8.000 rpm",
@@ -1053,7 +1054,7 @@
       "otrPrice": 22865000,
       "minDp": 2300000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202506091443425485Y97917.png",
+      "image": "./images/motors/freego-125.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/freego-125/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
@@ -1144,7 +1145,7 @@
       "otrPrice": 21135000,
       "minDp": 2200000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025070409402252373C51406.png",
+      "image": "./images/motors/x-ride-125.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/x-ride/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
@@ -1196,7 +1197,7 @@
       "minDp": 1900000,
       "featured": false,
       "badge": "Ekonomis",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025051913533472814Q20921.png",
+      "image": "./images/motors/mio-m3-125.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/mio-m3/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
@@ -1259,7 +1260,7 @@
       "otrPrice": 20400000,
       "minDp": 2100000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202302210939153521B87826.png",
+      "image": "./images/motors/fino-125.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/fino/",
       "engineCc": "125 cc",
       "power": "7,0 kW / 8.000 rpm",
@@ -1349,7 +1350,7 @@
       "minDp": 4000000,
       "featured": false,
       "badge": "Sport Heritage",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015110954865E18335.png",
+      "image": "./images/motors/xsr-155.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/xsr-155/",
       "engineCc": "155,09 cc",
       "power": "14,2 kW / 10.000 rpm",
@@ -1407,7 +1408,7 @@
       "minDp": 4300000,
       "featured": true,
       "badge": "R-Series DNA",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2024072510414155568H76580.png",
+      "image": "./images/motors/r15.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/all-new-R15-connected/",
       "engineCc": "155,09 cc",
       "power": "14,2 kW / 10.000 rpm",
@@ -1435,25 +1436,25 @@
         {
           "name": "70th Livery",
           "hex": "#ff0000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202601221233083712A95570.png",
+          "image": "./images/motors/r15-1-70th-livery.webp",
           "variantName": "R15M C \"ABS\" 70th Livery"
         },
         {
           "name": "Icon Performance",
           "hex": "#c9c9cd",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024072510405534685V24502.png",
+          "image": "./images/motors/r15-2-icon-performance.webp",
           "variantName": "R15M Connected/ABS"
         },
         {
           "name": "Blue",
           "hex": "#000088",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012017035257352I85474.png",
+          "image": "./images/motors/r15-3-blue.webp",
           "variantName": "R15 Connected"
         },
         {
           "name": "Black",
           "hex": "#000000",
-          "image": "https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012017035413528Z8968.png",
+          "image": "./images/motors/r15-4-black.webp",
           "variantName": "R15 Connected"
         }
       ],
@@ -1468,7 +1469,7 @@
       "otrPrice": 75550000,
       "minDp": 10000000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015411993760O36900.png",
+      "image": "./images/motors/r25.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/r25/",
       "engineCc": "249 cc",
       "power": "26,4 kW / 12.000 rpm",
@@ -1513,7 +1514,7 @@
       "otrPrice": 65750000,
       "minDp": 8500000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015192887371O6508.png",
+      "image": "./images/motors/mt-25.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/mt25/",
       "engineCc": "249 cc",
       "power": "26,4 kW / 12.000 rpm",
@@ -1558,7 +1559,7 @@
       "otrPrice": 40515000,
       "minDp": 4200000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025012015144954158N49912.png",
+      "image": "./images/motors/mt-15.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/mt15/",
       "engineCc": "155,09 cc",
       "power": "14,2 kW / 10.000 rpm",
@@ -1603,7 +1604,7 @@
       "otrPrice": 31050000,
       "minDp": 3200000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109421344125G78257.png",
+      "image": "./images/motors/vixion-155.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/vixion/",
       "engineCc": "149,8 cc",
       "power": "12,2 kW / 8.500 rpm",
@@ -1671,7 +1672,7 @@
       "minDp": 4200000,
       "featured": false,
       "badge": "Favorit Lereng",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2026012216283431324H51389.png",
+      "image": "./images/motors/wr155r.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/wr155r/",
       "engineCc": "155,09 cc",
       "power": "12,3 kW / 10.000 rpm",
@@ -1724,7 +1725,7 @@
       "featured": false,
       "badge": "Off The Road",
       "priceLabel": "Off The Road",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109380676612O51500.png",
+      "image": "./images/motors/yz125x.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/yz125x/",
       "engineCc": "125 cc (2-Tak)",
       "power": "Spesifikasi Kompetisi",
@@ -1765,7 +1766,7 @@
       "featured": false,
       "badge": "Off The Road",
       "priceLabel": "Off The Road",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109375152800F19002.png",
+      "image": "./images/motors/yz250x.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/yz250x/",
       "engineCc": "249 cc (2-Tak)",
       "power": "Spesifikasi Kompetisi",
@@ -1806,7 +1807,7 @@
       "featured": false,
       "badge": "Off The Road",
       "priceLabel": "Off The Road",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023022109373194981T79382.png",
+      "image": "./images/motors/yz250f.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/yz250f/",
       "engineCc": "250 cc (4-Tak)",
       "power": "Spesifikasi Motocross",
@@ -1847,7 +1848,7 @@
       "featured": false,
       "badge": "Off The Road",
       "priceLabel": "Off The Road",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202612111110402268D.png",
+      "image": "./images/motors/yz250fx.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/yz250fx/",
       "engineCc": "250 cc (4-Tak)",
       "power": "Spesifikasi Cross-Country",
@@ -1887,7 +1888,7 @@
       "minDp": 2900000,
       "featured": false,
       "badge": "King of Street",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025120815512769463M45846.png",
+      "image": "./images/motors/mx-king-150.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/mx-king-150/",
       "engineCc": "149,7 cc",
       "power": "11,3 kW / 8.500 rpm",
@@ -1962,7 +1963,7 @@
       "otrPrice": 22280000,
       "minDp": 2300000,
       "featured": false,
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025061108344332282O17129.png",
+      "image": "./images/motors/jupiter-z1.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/jupiter-z1/",
       "engineCc": "113,7 cc",
       "power": "7,4 kW / 7.750 rpm",
@@ -2014,7 +2015,7 @@
       "minDp": 2000000,
       "featured": false,
       "badge": "Super Irit",
-      "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2023060510573539478H29934.png",
+      "image": "./images/motors/vega-force.webp",
       "officialUrl": "https://www.yamaha-motor.co.id/product/vega-force/",
       "engineCc": "114 cc",
       "power": "6,41 kW / 7.000 rpm",
@@ -2061,7 +2062,8 @@
       "promoCode": "YSM-MAXI3X",
       "validUntil": "31 Desember 2026",
       "terms": "Berlaku untuk pengajuan kredit tenor 29 atau 35 bulan melalui leasing resmi di seluruh cabang Yamaha Sudirman Motor (Pusat, Ngadirejo, dan Kandangan).",
-      "linkedSlug": "nmax-turbo"
+      "linkedSlug": "nmax-turbo",
+      "validUntilIso": "2026-12-31"
     },
     {
       "id": "promo-classy-dp",
@@ -2072,7 +2074,8 @@
       "promoCode": "YSM-CLASSY10",
       "validUntil": "31 Desember 2026",
       "terms": "Syarat mudah cukup KTP & KK Temanggung. Gratis pengantaran unit ke rumah area Temanggung Kota, Ngadirejo, dan Kandangan.",
-      "linkedSlug": "grand-filano"
+      "linkedSlug": "grand-filano",
+      "validUntilIso": "2026-12-31"
     },
     {
       "id": "promo-servis-yamalube",
@@ -2083,18 +2086,20 @@
       "promoCode": "YSM-SERVIS3S",
       "validUntil": "31 Desember 2026",
       "terms": "Berlaku di Bengkel Resmi Yamaha Sudirman Motor Pusat, Cabang Ngadirejo, dan Cabang Kandangan termasuk layanan kunjung SKY.",
-      "linkedSlug": "gear-ultima"
+      "linkedSlug": "gear-ultima",
+      "validUntilIso": "2026-12-31"
     },
     {
       "id": "promo-tradein",
       "title": "Program Tukar Tambah Motor Lama",
-      "subtitle": "Taksiran harga tinggi semua merek untuk upgrade ke lini resmi Yamaha 2026 di Sudirman Motor.",
+      "subtitle": "Taksiran harga tinggi semua merek untuk upgrade ke lini resmi Yamaha di Sudirman Motor.",
       "badge": "Trade-In",
       "discountLabel": "Subsidi s/d Rp 1,5 Juta",
       "promoCode": "YSM-TRADEIN",
       "validUntil": "31 Desember 2026",
       "terms": "Bawa motor lama beserta BPKB & STNK asli ke Yamaha Sudirman Motor Jl. Jend. Sudirman No. 65 untuk inspeksi cepat 20 menit.",
-      "linkedSlug": "aerox-alpha"
+      "linkedSlug": "aerox-alpha",
+      "validUntilIso": "2026-12-31"
     }
   ],
   "branches": [
@@ -2196,70 +2201,70 @@
       "title": "Sudut Display Flagship Sudirman Motor",
       "caption": "Area display utama dengan lini MAXi, matic, dan sport Yamaha terbaru siap dilihat langsung.",
       "category": "Showroom",
-      "image": "./images/dealer/showroom-display.jpg"
+      "image": "./images/dealer/showroom-display.webp"
     },
     {
       "id": "gal-showroom-stok",
       "title": "Stok Unit Lengkap Siap Kirim",
       "caption": "Ratusan pilihan unit dan warna tersedia di lantai showroom untuk mempercepat proses serah terima.",
       "category": "Showroom",
-      "image": "./images/dealer/showroom-stok.jpg"
+      "image": "./images/dealer/showroom-stok.webp"
     },
     {
       "id": "gal-showroom-suasana",
       "title": "Suasana Showroom & Area Konsultasi",
       "caption": "Lingkungan showroom rapi, terang, dan terintegrasi langsung dengan ruang tunggu ber-AC.",
       "category": "Showroom",
-      "image": "./images/dealer/showroom-suasana.jpg"
+      "image": "./images/dealer/showroom-suasana.webp"
     },
     {
       "id": "gal-ruang-tunggu-utama",
       "title": "Ruang Tunggu Konsumen",
       "caption": "Ruang tunggu ikonik bernuansa merah dengan tempat duduk nyaman dan fasilitas air minum gratis selama servis.",
       "category": "Ruang Tunggu",
-      "image": "./images/dealer/ruang-tunggu-utama.jpg"
+      "image": "./images/dealer/ruang-tunggu-utama.webp"
     },
     {
       "id": "gal-ruang-tunggu-nyaman",
       "title": "Lounge Tunggu Menghadap Bengkel",
       "caption": "Meja kaca luas menghadap jendela bengkel agar pelanggan dapat memantau pengerjaan motor secara transparan.",
       "category": "Ruang Tunggu",
-      "image": "./images/dealer/ruang-tunggu-nyaman.jpg"
+      "image": "./images/dealer/ruang-tunggu-nyaman.webp"
     },
     {
       "id": "gal-bengkel-pit",
       "title": "Pit Servis Resmi & Teknisi Profesional",
       "caption": "Deretan bike lift modern dengan mekanik terlatih Yamaha dan sistem kerja terstandar.",
       "category": "Bengkel & Spare Part",
-      "image": "./images/dealer/bengkel-pit.jpg"
+      "image": "./images/dealer/bengkel-pit.webp"
     },
     {
       "id": "gal-bengkel-wide",
       "title": "Area Bengkel Resmi 3S",
       "caption": "Area kerja luas dan teratur untuk servis berkala, perbaikan injeksi, hingga pengecekan garansi resmi.",
       "category": "Bengkel & Spare Part",
-      "image": "./images/dealer/bengkel-wide.jpg"
+      "image": "./images/dealer/bengkel-wide.webp"
     },
     {
       "id": "gal-sparepart",
       "title": "Gudang Spare Part & Oli Yamalube Asli",
       "caption": "Stok lengkap oli Yamalube, ban resmi, dan suku cadang Yamaha Genuine Parts (YGP) bergaransi keaslian.",
       "category": "Bengkel & Spare Part",
-      "image": "./images/dealer/sparepart-yamalube.jpg"
+      "image": "./images/dealer/sparepart-yamalube.webp"
     },
     {
       "id": "gal-counter-servis",
       "title": "Counter Bengkel & Garansi (YACS 09059)",
       "caption": "Resepsionis servis resmi sekaligus pusat layanan klaim garansi Yamaha Authorized Claim Shop 09059.",
       "category": "Layanan Counter",
-      "image": "./images/dealer/counter-servis-yacs.jpg"
+      "image": "./images/dealer/counter-servis-yacs.webp"
     },
     {
       "id": "gal-counter-sales",
       "title": "Counter Sales & Konsultasi Kredit",
       "caption": "Meja layanan pembelian tunai maupun kredit bersama mitra leasing resmi dengan proses transparan.",
       "category": "Layanan Counter",
-      "image": "./images/dealer/counter-sales.jpg"
+      "image": "./images/dealer/counter-sales.webp"
     }
   ],
   "team": [
@@ -2268,35 +2273,35 @@
       "name": "",
       "role": "Manager",
       "bio": "Memastikan standar layanan 3S, ketersediaan stok unit, serta kualitas pengalaman pelanggan terbaik di setiap transaksi.",
-      "image": "./images/dealer/tim-manager.jpg"
+      "image": "./images/dealer/tim-manager.webp"
     },
     {
       "id": "team-sales-counter",
       "name": "",
       "role": "Sales Counter",
       "bio": "Mendampingi pilihan tipe, warna, simulasi cicilan kredit ringan, hingga proses serah terima motor ke rumah Anda.",
-      "image": "./images/dealer/tim-sales-counter.jpg"
+      "image": "./images/dealer/tim-sales-counter.webp"
     },
     {
       "id": "team-digital-marketing",
       "name": "",
       "role": "Digital Marketing",
       "bio": "Layanan konsultasi cepat via WhatsApp untuk info harga OTR Temanggung, stok warna terbaru, dan promo bulanan.",
-      "image": "./images/dealer/tim-digital-marketing.jpg"
+      "image": "./images/dealer/tim-digital-marketing.webp"
     },
     {
       "id": "team-service-advisor",
       "name": "",
       "role": "Service Advisor",
       "bio": "Membantu diagnosa teknis akurat, estimasi biaya servis transparan, serta penanganan klaim garansi resmi YACS 09059.",
-      "image": "./images/dealer/tim-service-advisor.jpg"
+      "image": "./images/dealer/tim-service-advisor.webp"
     },
     {
       "id": "team-service-counter",
       "name": "",
       "role": "Service Counter",
       "bio": "Melayani pendaftaran servis berkala, booking jadwal tanpa antre, dan koordinasi kunjungan layanan SKY.",
-      "image": "./images/dealer/tim-service-counter.jpg"
+      "image": "./images/dealer/tim-service-counter.webp"
     }
   ],
   "heritage": [
@@ -2306,7 +2311,7 @@
       "title": "YA-1 “Capung Merah” & VMAX",
       "subtitle": "Dari Piano Akustik ke Lintasan Juara",
       "description": "Berawal dari pembuat alat musik sejak 1887 (terlihat pada dua grand piano di latar belakang), Yamaha meluncurkan motor pertamanya YA-1 pada 1955. Dibalut warna merah marun elegan berjuluk Akatombo, motor 125 cc ini langsung menjuarai Mt. Fuji Ascent Race — DNA inovasi yang terus mengalir hingga ikon tenaga VMAX.",
-      "image": "./images/dealer/heritage-ya1-vmax.jpg",
+      "image": "./images/dealer/heritage-ya1-vmax.webp",
       "alt": "Koleksi museum Yamaha YA-1 tahun 1955 dan VMAX dengan latar dua grand piano Yamaha"
     },
     {
@@ -2315,7 +2320,7 @@
       "title": "Yamaha XS-650",
       "subtitle": "Tonggak Mesin 4-Tak Twin Legendaris",
       "description": "Dirilis pada 1970, XS-650 menjadi sepeda motor 4-tak twin-silinder 653 cc pertama Yamaha. Terkenal akan ketangguhan mesin dan kehalusan karakter berkendaranya, filosofi ketelitian ini menjadi pondasi teknologi Blue Core Hybrid dan YECVT pada jajaran Yamaha modern hari ini.",
-      "image": "./images/dealer/heritage-xs650.jpg",
+      "image": "./images/dealer/heritage-xs650.webp",
       "alt": "Koleksi museum Yamaha XS-650 tahun 1970"
     }
   ]

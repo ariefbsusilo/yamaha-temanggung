@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import type { Promotion } from '../types';
 
 interface PromotionsSectionProps {
@@ -13,32 +12,34 @@ export default function PromotionsSection({
   return (
     <section id="promo" className="section section-compact">
       <div className="container">
-        <div className="promo-grid promo-grid-light">
-          {promotions.map((promo) => (
-            <article key={promo.id} className="promo-card">
-              <div className="promo-top">
-                <span className="promo-tag">{promo.badge}</span>
-                <span className="promo-discount">{promo.discountLabel}</span>
-              </div>
-              <h3 className="promo-title">{promo.title}</h3>
-              <p className="promo-subtitle">{promo.subtitle}</p>
-              <p className="promo-terms">
-                {promo.terms} Berlaku s/d {promo.validUntil}.
-              </p>
-              <div className="promo-footer">
-                <span className="promo-code">{promo.promoCode}</span>
+        {promotions.length === 0 ? (
+          <div className="finder-empty">
+            <p>Belum ada promo aktif saat ini. Hubungi sales untuk penawaran terbaru di Temanggung.</p>
+          </div>
+        ) : (
+          <div className="promo-ledger">
+            {promotions.map((promo) => (
+              <article key={promo.id} className="promo-ledger-row promo-ledger-boxed">
+                <div className="promo-ledger-main">
+                  <span className="promo-ledger-cat">{promo.badge}</span>
+                  <h3>{promo.title}</h3>
+                  <p>{promo.subtitle}</p>
+                  <p className="promo-ledger-terms">{promo.terms}</p>
+                  <span className="promo-ledger-meta tabular">
+                    {promo.discountLabel} · Kode {promo.promoCode} · s/d {promo.validUntil}
+                  </span>
+                </div>
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
                   onClick={() => onUsePromo(promo)}
                 >
-                  Gunakan Promo
-                  <ArrowUpRight size={15} />
+                  Pakai di simulasi
                 </button>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -7,6 +7,8 @@ interface FooterProps {
 }
 
 export default function Footer({ settings }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="footer footer-minimal">
       <div className="container">
@@ -16,14 +18,12 @@ export default function Footer({ settings }: FooterProps) {
               <BrandEmblem />
               <span className="brand-text">
                 <span className="brand-name">{settings.dealerName}</span>
-                <span className="brand-sub">
-                  Official 3S{settings.yacsCode ? ` · ${settings.yacsCode}` : ''}
+                <span className="brand-sub brand-sub-clean">
+                  Dealer resmi 3S{settings.yacsCode ? ` · ${settings.yacsCode}` : ''}
                 </span>
               </span>
             </a>
-            <p className="footer-desc">
-              {settings.headquartersAddress}
-            </p>
+            <p className="footer-desc">{settings.headquartersAddress}</p>
           </div>
 
           <div>
@@ -45,13 +45,13 @@ export default function Footer({ settings }: FooterProps) {
                 <a href="#/kredit">Kredit &amp; Promo</a>
               </li>
               <li>
-                <a href="#/profil">Profil &amp; Cabang</a>
+                <a href="#/profil">Profil Dealer</a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4>Kontak &amp; Jam</h4>
+            <h4>Kontak &amp; jam buka</h4>
             <ul className="footer-links">
               <li>{settings.operatingHours}</li>
               <li className="tabular">{settings.phoneDisplay}</li>
@@ -62,11 +62,11 @@ export default function Footer({ settings }: FooterProps) {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {settings.dealerName}. Gambar unit bersumber
-            resmi dari yamaha-motor.co.id.
+            © {currentYear} {settings.dealerName}. Harga estimasi wilayah Temanggung dan
+            dapat berubah sewaktu-waktu.
           </span>
           <a href="#/admin" className="footer-admin-link">
-            <Lock size={13} />
+            <Lock size={13} aria-hidden="true" />
             Panel Admin Dealer
           </a>
         </div>
