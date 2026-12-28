@@ -18,6 +18,7 @@ import {
   Tag,
   Trash2,
   Upload,
+  Users,
   X,
 } from 'lucide-react';
 import { BrandEmblem } from './Navbar';
@@ -45,6 +46,7 @@ type AdminTab =
   | 'motorcycles'
   | 'promotions'
   | 'branches'
+  | 'team'
   | 'reviews'
   | 'settings'
   | 'publish';
@@ -308,6 +310,7 @@ export default function AdminPage({
     { id: 'motorcycles', label: `Katalog Motor (${draft.motorcycles.length})`, icon: Bike },
     { id: 'promotions', label: `Promo (${draft.promotions.length})`, icon: Tag },
     { id: 'branches', label: `Cabang 3S (${draft.branches.length})`, icon: Building2 },
+    { id: 'team', label: `Tim & Galeri (${(draft.team || []).length})`, icon: Users },
     { id: 'reviews', label: `Ulasan (${draft.reviews.length})`, icon: MessageSquareQuote },
     { id: 'settings', label: 'Pengaturan & Kredit', icon: Settings },
     { id: 'publish', label: 'Publikasi GitHub', icon: CloudUpload },
@@ -849,6 +852,167 @@ export default function AdminPage({
             </div>
           )}
 
+          {/* TEAM & GALLERY EDITOR */}
+          {tab === 'team' && (
+            <>
+              <div className="admin-card">
+                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
+                  Tim Resmi Dealer (Nama &amp; Nomor WhatsApp)
+                </h2>
+                <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 18 }}>
+                  Isi nama asli atau nomor WhatsApp masing-masing personel agar tombol{' '}
+                  <em>Hubungi</em> mengarah langsung ke kontak yang tepat. Kosongkan nomor
+                  WhatsApp untuk memakai nomor default dealer.
+                </p>
+                <div className="admin-inline-list" style={{ gap: 16 }}>
+                  {(draft.team || []).map((member, idx) => (
+                    <div key={member.id} className="inquiry-card" style={{ gap: 12 }}>
+                      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                        <img
+                          src={member.image}
+                          alt={member.role}
+                          style={{
+                            width: 66,
+                            height: 88,
+                            objectFit: 'cover',
+                            objectPosition: 'top center',
+                            borderRadius: 8,
+                            flexShrink: 0,
+                          }}
+                        />
+                        <div className="field-grid" style={{ flex: 1, minWidth: 220 }}>
+                          <div className="field">
+                            <label className="field-label">Jabatan</label>
+                            <input
+                              className="input"
+                              value={member.role}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].role = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field">
+                            <label className="field-label">Nama Lengkap (Opsional)</label>
+                            <input
+                              className="input"
+                              placeholder={`Contoh: Budi (${member.role})`}
+                              value={member.name}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].name = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field">
+                            <label className="field-label">WhatsApp Pribadi (Opsional)</label>
+                            <input
+                              className="input mono"
+                              placeholder="62812xxxxxxxx"
+                              value={member.whatsapp || ''}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].whatsapp = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field">
+                            <label className="field-label">URL / Path Foto</label>
+                            <input
+                              className="input mono"
+                              value={member.image}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].image = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field field-full">
+                            <label className="field-label">Deskripsi Singkat</label>
+                            <input
+                              className="input"
+                              value={member.bio}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].bio = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="admin-card">
+                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
+                  Galeri Fasilitas &amp; Showroom ({(draft.gallery || []).length} Foto)
+                </h2>
+                <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 16 }}>
+                  Ubah judul atau keterangan foto showroom, ruang tunggu, bengkel, dan spare part.
+                </p>
+                <div className="admin-inline-list" style={{ gap: 12 }}>
+                  {(draft.gallery || []).map((item, idx) => (
+                    <div key={item.id} className="inquiry-card" style={{ gap: 10 }}>
+                      <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          style={{
+                            width: 56,
+                            height: 70,
+                            objectFit: 'cover',
+                            borderRadius: 6,
+                            flexShrink: 0,
+                          }}
+                        />
+                        <div className="field-grid" style={{ flex: 1, minWidth: 220 }}>
+                          <div className="field">
+                            <label className="field-label">Judul ({item.category})</label>
+                            <input
+                              className="input"
+                              value={item.title}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.gallery) n.gallery[idx].title = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field">
+                            <label className="field-label">Keterangan</label>
+                            <input
+                              className="input"
+                              value={item.caption}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.gallery) n.gallery[idx].caption = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
           {/* SETTINGS */}
           {tab === 'settings' && (
             <>
@@ -956,6 +1120,46 @@ export default function AdminPage({
                       onChange={(e) =>
                         updateDraft((n) => {
                           n.settings.headquartersAddress = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Kode Bengkel Garansi (YACS)</label>
+                    <input
+                      className="input mono"
+                      placeholder="YACS 09059"
+                      value={draft.settings.yacsCode || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.yacsCode = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Judul Profil Tentang Kami</label>
+                    <input
+                      className="input"
+                      value={draft.settings.dealerStoryTitle || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.dealerStoryTitle = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field field-full">
+                    <label className="field-label">Deskripsi Profil Dealer</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.settings.dealerStoryBody || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.dealerStoryBody = e.target.value;
                           return n;
                         })
                       }

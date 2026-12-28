@@ -57,13 +57,16 @@ export default function Navbar({
             Katalog
           </a>
           <a href="#kredit" className="nav-link">
-            Simulasi Kredit
+            Kredit
           </a>
           <a href="#promo" className="nav-link">
             Promo
           </a>
+          <a href="#tentang" className="nav-link">
+            Tentang Kami
+          </a>
           <a href="#servis" className="nav-link">
-            Servis &amp; SKY
+            Servis
           </a>
           <a href="#cabang" className="nav-link">
             Cabang
@@ -123,8 +126,14 @@ export default function Navbar({
         <a href="#promo" onClick={() => setMenuOpen(false)}>
           Promo Bulanan
         </a>
+        <a href="#tentang" onClick={() => setMenuOpen(false)}>
+          Tentang Kami, Galeri &amp; Tim
+        </a>
         <a href="#servis" onClick={() => setMenuOpen(false)}>
-          Servis Resmi &amp; SKY
+          Servis Resmi &amp; SKY (YACS 09059)
+        </a>
+        <a href="#warisan" onClick={() => setMenuOpen(false)}>
+          Warisan Yamaha
         </a>
         <a href="#cabang" onClick={() => setMenuOpen(false)}>
           3 Lokasi Sudirman Motor

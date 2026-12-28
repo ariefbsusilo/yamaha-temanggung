@@ -6,6 +6,12 @@ export type MotorcycleCategory =
   | 'Off-Road'
   | 'Moped';
 
+export type GalleryCategory =
+  | 'Showroom'
+  | 'Ruang Tunggu'
+  | 'Bengkel & Spare Part'
+  | 'Layanan Counter';
+
 export interface DealerStat {
   value: string;
   label: string;
@@ -32,6 +38,10 @@ export interface DealerSettings {
   heroDescription: string;
   heroImage: string;
   workshopImage: string;
+  buildingImage?: string;
+  yacsCode?: string;
+  dealerStoryTitle?: string;
+  dealerStoryBody?: string;
   whatsappSales: string;
   whatsappService: string;
   phoneDisplay: string;
@@ -115,12 +125,43 @@ export interface Review {
   dateLabel: string;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  whatsapp?: string;
+  branchNote?: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  caption: string;
+  category: GalleryCategory;
+  image: string;
+}
+
+export interface HeritageItem {
+  id: string;
+  year: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  alt: string;
+}
+
 export interface DealerData {
   settings: DealerSettings;
   motorcycles: Motorcycle[];
   promotions: Promotion[];
   branches: Branch[];
   reviews: Review[];
+  team?: TeamMember[];
+  gallery?: GalleryItem[];
+  heritage?: HeritageItem[];
 }
 
 export interface SavedInquiry {
@@ -141,6 +182,13 @@ export const CATEGORY_OPTIONS: MotorcycleCategory[] = [
   'Sport',
   'Off-Road',
   'Moped',
+];
+
+export const GALLERY_CATEGORIES: GalleryCategory[] = [
+  'Showroom',
+  'Ruang Tunggu',
+  'Bengkel & Spare Part',
+  'Layanan Counter',
 ];
 
 export const OFFICIAL_IMAGE_PRESETS = [

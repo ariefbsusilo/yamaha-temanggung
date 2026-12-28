@@ -16,13 +16,15 @@ export default function Footer({ settings }: FooterProps) {
               <BrandEmblem />
               <span className="brand-text">
                 <span className="brand-name">{settings.dealerName}</span>
-                <span className="brand-sub">Official 3S Dealer</span>
+                <span className="brand-sub">
+                  Official 3S{settings.yacsCode ? ` · ${settings.yacsCode}` : ''}
+                </span>
               </span>
             </a>
             <p className="footer-desc">
               {settings.dealerSubtitle}. Melayani penjualan sepeda motor Yamaha terbaru,
-              perawatan bengkel resmi, layanan SKY, dan suku cadang asli di seluruh Kabupaten
-              Temanggung.
+              perawatan bengkel resmi bergaransi, layanan SKY, dan suku cadang asli di
+              seluruh Kabupaten Temanggung.
             </p>
           </div>
 
@@ -39,7 +41,13 @@ export default function Footer({ settings }: FooterProps) {
                 <a href="#promo">Promo Bulanan</a>
               </li>
               <li>
-                <a href="#servis">Servis &amp; SKY</a>
+                <a href="#tentang">Tentang, Galeri &amp; Tim</a>
+              </li>
+              <li>
+                <a href="#servis">Servis Resmi &amp; SKY</a>
+              </li>
+              <li>
+                <a href="#warisan">Warisan Yamaha</a>
               </li>
               <li>
                 <a href="#cabang">Jaringan Sudirman Motor</a>
@@ -54,6 +62,11 @@ export default function Footer({ settings }: FooterProps) {
               <li>Minggu &amp; Hari Libur: Tutup</li>
               <li className="tabular">Hotline: {settings.phoneDisplay}</li>
               <li>{settings.email}</li>
+              {settings.yacsCode && (
+                <li className="mono" style={{ color: '#e85466', fontSize: 12 }}>
+                  Bengkel Garansi: {settings.yacsCode}
+                </li>
+              )}
             </ul>
           </div>
 
@@ -67,7 +80,9 @@ export default function Footer({ settings }: FooterProps) {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {settings.dealerName}. Harga merupakan acuan resmi yamaha-motor.co.id & estimasi Temanggung; dapat berubah sewaktu-waktu. Gambar produk resmi bersumber dari yamaha-motor.co.id.
+            © {new Date().getFullYear()} {settings.dealerName}. Harga merupakan acuan resmi
+            yamaha-motor.co.id &amp; estimasi Temanggung; dapat berubah sewaktu-waktu.
+            Gambar produk resmi bersumber dari yamaha-motor.co.id.
           </span>
           <a href="#/admin" className="footer-admin-link">
             <Lock size={13} />

@@ -1,6 +1,6 @@
 import type { DealerData, GitHubRepoConfig, SavedInquiry } from '../types';
 
-const DRAFT_KEY = 'yamaha_sudirman_draft_data_v2';
+const DRAFT_KEY = 'yamaha_sudirman_draft_data_v3';
 const FAVORITES_KEY = 'yamaha_tmg_favorites_v1';
 const INQUIRIES_KEY = 'yamaha_tmg_inquiries_v1';
 const GH_TOKEN_KEY = 'yamaha_tmg_gh_pat_v1';

@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GitCompareArrows, MessageCircle, X } from 'lucide-react';
+import AboutDealerSection from './components/AboutDealerSection';
 import AdminPage from './components/AdminPage';
 import BranchesSection from './components/BranchesSection';
 import CatalogSection from './components/CatalogSection';
 import CompareModal from './components/CompareModal';
 import CreditCalculator from './components/CreditCalculator';
 import Footer from './components/Footer';
+import HeritageSection from './components/HeritageSection';
 import Hero from './components/Hero';
 import MotorcycleModal from './components/MotorcycleModal';
 import Navbar from './components/Navbar';
@@ -266,12 +268,20 @@ export default function App() {
           onUsePromo={handleUsePromo}
         />
 
+        <AboutDealerSection
+          settings={data.settings}
+          gallery={data.gallery || []}
+          team={data.team || []}
+        />
+
         <ServiceSection
           settings={data.settings}
           branches={data.branches}
           motorcycles={data.motorcycles}
           onSaveInquiry={handleSaveInquiry}
         />
+
+        <HeritageSection heritage={data.heritage || []} />
 
         <ReviewsSection reviews={data.reviews} />
 

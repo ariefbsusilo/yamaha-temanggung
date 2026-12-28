@@ -1,11 +1,11 @@
 {
   "settings": {
     "dealerName": "Yamaha Sudirman Motor",
-    "dealerSubtitle": "Dealer Resmi Yamaha 3S Temanggung — Sales, Service, Spare Part",
+    "dealerSubtitle": "Dealer Resmi 3S & YACS 09059 Temanggung — Sales, Service, Spare Part",
     "heroTitle": "Standar Flagship Yamaha di Jantung Temanggung.",
     "heroDescription": "Dealer resmi Yamaha Sudirman Motor Temanggung (Jl. Jend. Sudirman No. 65). Menghadirkan seluruh 29 model resmi Yamaha Indonesia, simulasi kredit transparan, serta layanan bengkel resmi 3S dan SKY.",
     "heroImage": "https://www.yamaha-motor.co.id/uploads/products/featured_image/2025111019384188604L75511.png",
-    "workshopImage": "./images/workshop_temanggung.jpg",
+    "workshopImage": "./images/dealer/bengkel-pit.jpg",
     "whatsappSales": "628112935550",
     "whatsappService": "628112935551",
     "phoneDisplay": "(0293) 493555",
@@ -53,7 +53,11 @@
       "branch": "main",
       "dataPath": "docs/data/dealer-data.json",
       "sourcePath": "public/data/dealer-data.json"
-    }
+    },
+    "buildingImage": "./images/dealer/gedung-sudirman.jpg",
+    "yacsCode": "YACS 09059",
+    "dealerStoryTitle": "Nyaman Membeli, Tenang Merawat di Satu Atap.",
+    "dealerStoryBody": "Yamaha Sudirman Motor di Jl. Jenderal Sudirman No. 65 Temanggung merupakan dealer resmi 3S (Sales, Service, Spare Part) sekaligus Bengkel Layanan Garansi Resmi YACS 09059. Kami menghadirkan pilihan unit lengkap siap kirim, ruang tunggu konsumen yang bersih dan nyaman, mekanik berseragam resmi, serta suku cadang asli Yamaha Genuine Parts & oli Yamalube."
   },
   "motorcycles": [
     {
@@ -2107,7 +2111,8 @@
         "Service Resmi",
         "Spare Part",
         "SKY",
-        "Test Ride"
+        "Test Ride",
+        "YACS 09059"
       ],
       "mapsQuery": "Yamaha Sudirman Motor Jl Jenderal Sudirman No 65 Temanggung"
     },
@@ -2183,6 +2188,135 @@
       "comment": "Dekat rumah ada Sudirman Motor 3 Kandangan. Simulasi kredit di website cocok dengan hitungan asli di dealer, tim sales sabar jelaskan pilihan tenor.",
       "verified": true,
       "dateLabel": "September 2026"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-showroom-display",
+      "title": "Sudut Display Flagship Sudirman Motor",
+      "caption": "Area display utama dengan lini MAXi, matic, dan sport Yamaha terbaru siap dilihat langsung.",
+      "category": "Showroom",
+      "image": "./images/dealer/showroom-display.jpg"
+    },
+    {
+      "id": "gal-showroom-stok",
+      "title": "Stok Unit Lengkap Siap Kirim",
+      "caption": "Ratusan pilihan unit dan warna tersedia di lantai showroom untuk mempercepat proses serah terima.",
+      "category": "Showroom",
+      "image": "./images/dealer/showroom-stok.jpg"
+    },
+    {
+      "id": "gal-showroom-suasana",
+      "title": "Suasana Showroom & Area Konsultasi",
+      "caption": "Lingkungan showroom rapi, terang, dan terintegrasi langsung dengan ruang tunggu ber-AC.",
+      "category": "Showroom",
+      "image": "./images/dealer/showroom-suasana.jpg"
+    },
+    {
+      "id": "gal-ruang-tunggu-utama",
+      "title": "Ruang Tunggu Konsumen",
+      "caption": "Ruang tunggu ikonik bernuansa merah dengan tempat duduk nyaman dan fasilitas air minum gratis selama servis.",
+      "category": "Ruang Tunggu",
+      "image": "./images/dealer/ruang-tunggu-utama.jpg"
+    },
+    {
+      "id": "gal-ruang-tunggu-nyaman",
+      "title": "Lounge Tunggu Menghadap Bengkel",
+      "caption": "Meja kaca luas menghadap jendela bengkel agar pelanggan dapat memantau pengerjaan motor secara transparan.",
+      "category": "Ruang Tunggu",
+      "image": "./images/dealer/ruang-tunggu-nyaman.jpg"
+    },
+    {
+      "id": "gal-bengkel-pit",
+      "title": "Pit Servis Resmi & Teknisi Profesional",
+      "caption": "Deretan bike lift modern dengan mekanik terlatih Yamaha dan sistem kerja terstandar.",
+      "category": "Bengkel & Spare Part",
+      "image": "./images/dealer/bengkel-pit.jpg"
+    },
+    {
+      "id": "gal-bengkel-wide",
+      "title": "Area Bengkel Resmi 3S",
+      "caption": "Area kerja luas dan teratur untuk servis berkala, perbaikan injeksi, hingga pengecekan garansi resmi.",
+      "category": "Bengkel & Spare Part",
+      "image": "./images/dealer/bengkel-wide.jpg"
+    },
+    {
+      "id": "gal-sparepart",
+      "title": "Gudang Spare Part & Oli Yamalube Asli",
+      "caption": "Stok lengkap oli Yamalube, ban resmi, dan suku cadang Yamaha Genuine Parts (YGP) bergaransi keaslian.",
+      "category": "Bengkel & Spare Part",
+      "image": "./images/dealer/sparepart-yamalube.jpg"
+    },
+    {
+      "id": "gal-counter-servis",
+      "title": "Counter Bengkel & Garansi (YACS 09059)",
+      "caption": "Resepsionis servis resmi sekaligus pusat layanan klaim garansi Yamaha Authorized Claim Shop 09059.",
+      "category": "Layanan Counter",
+      "image": "./images/dealer/counter-servis-yacs.jpg"
+    },
+    {
+      "id": "gal-counter-sales",
+      "title": "Counter Sales & Konsultasi Kredit",
+      "caption": "Meja layanan pembelian tunai maupun kredit bersama mitra leasing resmi dengan proses transparan.",
+      "category": "Layanan Counter",
+      "image": "./images/dealer/counter-sales.jpg"
+    }
+  ],
+  "team": [
+    {
+      "id": "team-manager",
+      "name": "",
+      "role": "Manager",
+      "bio": "Memastikan standar layanan 3S, ketersediaan stok unit, serta kualitas pengalaman pelanggan terbaik di setiap transaksi.",
+      "image": "./images/dealer/tim-manager.jpg"
+    },
+    {
+      "id": "team-sales-counter",
+      "name": "",
+      "role": "Sales Counter",
+      "bio": "Mendampingi pilihan tipe, warna, simulasi cicilan kredit ringan, hingga proses serah terima motor ke rumah Anda.",
+      "image": "./images/dealer/tim-sales-counter.jpg"
+    },
+    {
+      "id": "team-digital-marketing",
+      "name": "",
+      "role": "Digital Marketing",
+      "bio": "Layanan konsultasi cepat via WhatsApp untuk info harga OTR Temanggung, stok warna terbaru, dan promo bulanan.",
+      "image": "./images/dealer/tim-digital-marketing.jpg"
+    },
+    {
+      "id": "team-service-advisor",
+      "name": "",
+      "role": "Service Advisor",
+      "bio": "Membantu diagnosa teknis akurat, estimasi biaya servis transparan, serta penanganan klaim garansi resmi YACS 09059.",
+      "image": "./images/dealer/tim-service-advisor.jpg"
+    },
+    {
+      "id": "team-service-counter",
+      "name": "",
+      "role": "Service Counter",
+      "bio": "Melayani pendaftaran servis berkala, booking jadwal tanpa antre, dan koordinasi kunjungan layanan SKY.",
+      "image": "./images/dealer/tim-service-counter.jpg"
+    }
+  ],
+  "heritage": [
+    {
+      "id": "heritage-ya1-vmax",
+      "year": "1955",
+      "title": "YA-1 “Capung Merah” & VMAX",
+      "subtitle": "Dari Piano Akustik ke Lintasan Juara",
+      "description": "Berawal dari pembuat alat musik sejak 1887 (terlihat pada dua grand piano di latar belakang), Yamaha meluncurkan motor pertamanya YA-1 pada 1955. Dibalut warna merah marun elegan berjuluk Akatombo, motor 125 cc ini langsung menjuarai Mt. Fuji Ascent Race — DNA inovasi yang terus mengalir hingga ikon tenaga VMAX.",
+      "image": "./images/dealer/heritage-ya1-vmax.jpg",
+      "alt": "Koleksi museum Yamaha YA-1 tahun 1955 dan VMAX dengan latar dua grand piano Yamaha"
+    },
+    {
+      "id": "heritage-xs650",
+      "year": "1970",
+      "title": "Yamaha XS-650",
+      "subtitle": "Tonggak Mesin 4-Tak Twin Legendaris",
+      "description": "Dirilis pada 1970, XS-650 menjadi sepeda motor 4-tak twin-silinder 653 cc pertama Yamaha. Terkenal akan ketangguhan mesin dan kehalusan karakter berkendaranya, filosofi ketelitian ini menjadi pondasi teknologi Blue Core Hybrid dan YECVT pada jajaran Yamaha modern hari ini.",
+      "image": "./images/dealer/heritage-xs650.jpg",
+      "alt": "Koleksi museum Yamaha XS-650 tahun 1970"
     }
   ]
 }

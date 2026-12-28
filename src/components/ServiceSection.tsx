@@ -12,6 +12,7 @@ interface ServiceSectionProps {
 
 const SERVICE_TYPES = [
   'Servis Berkala / KSG',
+  'Klaim Garansi Resmi (YACS 09059)',
   'Ganti Oli Yamalube & CVT',
   'SKY — Service Kunjung Yamaha (Home Service)',
   'Cek Kelistrikan & Injeksi',
@@ -91,31 +92,33 @@ export default function ServiceSection({
       <div className="container">
         <div className="service-grid">
           <div>
-            <span className="eyebrow">After-Sales 3S Resmi</span>
+            <span className="eyebrow">
+              After-Sales 3S Resmi · {settings.yacsCode || 'YACS 09059'}
+            </span>
             <h2 className="section-title" style={{ marginBottom: 16 }}>
-              Bengkel Resmi &amp; Service Kunjung Yamaha (SKY)
+              Bengkel Resmi, Garansi &amp; Service Kunjung Yamaha (SKY)
             </h2>
             <p style={{ color: 'var(--ink-secondary)', marginBottom: 26, fontSize: 15.5 }}>
-              Ditangani teknisi bersertifikat Yamaha menggunakan peralatan diagnostik modern
-              dan suku cadang asli Yamaha Genuine Parts (YGP) dengan garansi pengerjaan.
+              Berstatus resmi <strong>Yamaha Authorized Claim Shop ({settings.yacsCode || 'YACS 09059'})</strong>,
+              ditangani teknisi berseragam resmi dengan bike lift modern, diagnosa presisi,
+              serta jaminan suku cadang asli Yamaha Genuine Parts (YGP) dan oli Yamalube.
             </p>
 
-            <div className="service-visual">
+            <div className="service-visual service-visual-real">
               <img
                 src={settings.workshopImage}
-                alt="Bengkel resmi Yamaha Temanggung dengan teknisi bersertifikat"
-                loading="lazy"
+                alt="Bengkel resmi Yamaha Sudirman Motor Temanggung — mekanik berseragam merah"
               />
             </div>
 
             <div className="service-features">
               <div className="service-feature">
-                <h4>Teknisi Bersertifikat</h4>
-                <p>Mekanik terlatih standar Yamaha Indonesia dengan Yamaha Diagnostic Tool.</p>
+                <h4>Klaim Garansi Resmi</h4>
+                <p>Status {settings.yacsCode || 'YACS 09059'} resmi untuk penanganan garansi unit Anda.</p>
               </div>
               <div className="service-feature">
                 <h4>Suku Cadang Asli YGP</h4>
-                <p>Jaminan oli Yamalube dan spare part original untuk usia mesin maksimal.</p>
+                <p>Stok lengkap oli Yamalube, ban resmi, dan spare part original langsung di bengkel.</p>
               </div>
               <div className="service-feature">
                 <h4>Layanan SKY Jemput Bola</h4>
