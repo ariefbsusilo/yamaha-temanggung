@@ -121,11 +121,11 @@ export default function Hero({
           <p className="hero-description">{settings.heroDescription}</p>
 
           <div className="hero-ctas">
-            <a href="#katalog" id="hero-catalog-cta" className="btn btn-primary btn-lg">
+            <a href="#/motor" id="hero-catalog-cta" className="btn btn-primary btn-lg">
               Jelajahi {motorcycles.length} Unit Resmi
               <ArrowRight size={17} />
             </a>
-            <a href="#kredit" id="hero-credit-cta" className="btn btn-outline-light btn-lg">
+            <a href="#/kredit" id="hero-credit-cta" className="btn btn-outline-light btn-lg">
               <Calculator size={17} />
               Simulasi Kredit
             </a>

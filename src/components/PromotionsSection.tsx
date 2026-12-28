@@ -11,20 +11,9 @@ export default function PromotionsSection({
   onUsePromo,
 }: PromotionsSectionProps) {
   return (
-    <section id="promo" className="section section-dark">
+    <section id="promo" className="section section-compact">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Penawaran Spesial Bulan Ini</span>
-            <h2 className="section-title">Promo Pembelian &amp; Purna Jual Temanggung</h2>
-          </div>
-          <p className="section-subtitle">
-            Pilih promo yang sesuai lalu klik gunakan — kode promo otomatis terisi pada
-            form simulasi kredit.
-          </p>
-        </div>
-
-        <div className="promo-grid">
+        <div className="promo-grid promo-grid-light">
           {promotions.map((promo) => (
             <article key={promo.id} className="promo-card">
               <div className="promo-top">

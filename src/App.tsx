@@ -1,20 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GitCompareArrows, MessageCircle, X } from 'lucide-react';
-import AboutDealerSection from './components/AboutDealerSection';
 import AdminPage from './components/AdminPage';
-import BranchesSection from './components/BranchesSection';
 import CatalogSection from './components/CatalogSection';
 import CompareModal from './components/CompareModal';
-import CreditCalculator from './components/CreditCalculator';
 import Footer from './components/Footer';
-import HeritageSection from './components/HeritageSection';
-import Hero from './components/Hero';
+import HomePage from './components/HomePage';
+import KreditPromoPage, { type KreditTab } from './components/KreditPromoPage';
 import MotorcycleModal from './components/MotorcycleModal';
-import Navbar from './components/Navbar';
-import PromotionsSection from './components/PromotionsSection';
-import ReviewsSection from './components/ReviewsSection';
+import Navbar, { type NavRouteId } from './components/Navbar';
+import ProfilePage, { type ProfileTab } from './components/ProfilePage';
 import SavedModal from './components/SavedModal';
 import ServiceSection from './components/ServiceSection';
+import SparePartPage from './components/SparePartPage';
 import TestRideModal from './components/TestRideModal';
 import {
   addInquiry,
@@ -30,15 +27,59 @@ import {
 } from './lib/dataStore';
 import type { DealerData, Motorcycle, Promotion, SavedInquiry } from './types';
 
-function isAdminHash(hash: string): boolean {
-  return hash.startsWith('#/admin');
+type AppRoute =
+  | { page: 'admin' }
+  | { page: 'home' }
+  | { page: 'motor' }
+  | { page: 'sparepart' }
+  | { page: 'servis' }
+  | { page: 'kredit'; tab: KreditTab }
+  | { page: 'profil'; tab: ProfileTab };
+
+function parseRoute(rawHash: string): AppRoute {
+  const clean = rawHash.replace(/^#\/?/, '').split('?')[0].toLowerCase().trim();
+  const [segment, sub] = clean.split('/');
+
+  if (segment === 'admin') return { page: 'admin' };
+  if (segment === 'motor' || segment === 'katalog' || segment === 'produk') {
+    return { page: 'motor' };
+  }
+  if (segment === 'sparepart' || segment === 'spare-part' || segment === 'part') {
+    return { page: 'sparepart' };
+  }
+  if (segment === 'servis' || segment === 'bengkel') {
+    return { page: 'servis' };
+  }
+  if (segment === 'promo') return { page: 'kredit', tab: 'promo' };
+  if (segment === 'kredit') {
+    return { page: 'kredit', tab: sub === 'promo' ? 'promo' : 'simulasi' };
+  }
+  if (segment === 'galeri') return { page: 'profil', tab: 'galeri' };
+  if (segment === 'tim') return { page: 'profil', tab: 'tim' };
+  if (segment === 'warisan') return { page: 'profil', tab: 'warisan' };
+  if (segment === 'ulasan') return { page: 'profil', tab: 'ulasan' };
+  if (segment === 'cabang' || segment === 'tentang' || segment === 'profil') {
+    if (sub === 'galeri' || sub === 'tim' || sub === 'warisan' || sub === 'ulasan') {
+      return { page: 'profil', tab: sub };
+    }
+    return { page: 'profil', tab: 'tentang' };
+  }
+  return { page: 'home' };
+}
+
+function navigateTo(hash: string) {
+  if (window.location.hash === hash) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    window.location.hash = hash;
+  }
 }
 
 export default function App() {
   const [data, setData] = useState<DealerData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [hasLocalDraft, setHasLocalDraft] = useState(false);
-  const [adminView, setAdminView] = useState(() => isAdminHash(window.location.hash));
+  const [route, setRoute] = useState<AppRoute>(() => parseRoute(window.location.hash));
 
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [inquiries, setInquiries] = useState<SavedInquiry[]>(() => loadInquiries());
@@ -60,10 +101,8 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setAdminView(isAdminHash(window.location.hash));
-      if (isAdminHash(window.location.hash)) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
+      setRoute(parseRoute(window.location.hash));
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -134,9 +173,9 @@ export default function App() {
   function handleSimulateCredit(moto: Motorcycle, variantName?: string) {
     setCreditMotoId(moto.id);
     setCreditVariantName(variantName || moto.variants[0]?.name || moto.name);
-    setTimeout(() => {
-      document.getElementById('kredit')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
+    setSelectedMoto(null);
+    setCompareOpen(false);
+    navigateTo('#/kredit');
   }
 
   function handleUsePromo(promo: Promotion) {
@@ -146,7 +185,7 @@ export default function App() {
       setCreditMotoId(linked.id);
       setCreditVariantName(linked.variants[0]?.name || linked.name);
     }
-    document.getElementById('kredit')?.scrollIntoView({ behavior: 'smooth' });
+    navigateTo('#/kredit');
   }
 
   function handleSaveDraft(nextData: DealerData) {
@@ -183,13 +222,13 @@ export default function App() {
       <div className="loading-screen">
         <div className="spinner" />
         <span style={{ fontSize: 13.5, color: '#9aa4b4' }}>
-          Memuat katalog Yamaha Sudirman Motor...
+          Memuat Yamaha Sudirman Motor...
         </span>
       </div>
     );
   }
 
-  if (adminView) {
+  if (route.page === 'admin') {
     return (
       <AdminPage
         data={data}
@@ -199,6 +238,8 @@ export default function App() {
       />
     );
   }
+
+  const activeNavRoute: NavRouteId = route.page;
 
   const defaultLeasing = data.settings.leasingPartners[0] || {
     id: 'baf',
@@ -230,62 +271,114 @@ export default function App() {
 
       <Navbar
         settings={data.settings}
+        activeRoute={activeNavRoute}
         favoritesCount={favorites.length}
         inquiriesCount={inquiries.length}
         onOpenFavorites={() => setSavedOpen(true)}
         onOpenTestRide={() => setTestRideMoto(null)}
       />
 
-      <main>
-        <Hero
-          settings={data.settings}
-          motorcycles={data.motorcycles}
-          onSelectMotorcycle={setSelectedMoto}
-        />
+      <main className="page-main">
+        {route.page === 'home' && (
+          <HomePage
+            settings={data.settings}
+            motorcycles={data.motorcycles}
+            onSelectMotorcycle={setSelectedMoto}
+          />
+        )}
 
-        <CatalogSection
-          motorcycles={data.motorcycles}
-          favorites={favorites}
-          compareIds={compareIds}
-          defaultLeasing={defaultLeasing}
-          onToggleFavorite={handleToggleFavorite}
-          onToggleCompare={handleToggleCompare}
-          onSelectMotorcycle={setSelectedMoto}
-          onSimulateCredit={handleSimulateCredit}
-        />
+        {route.page === 'motor' && (
+          <>
+            <section className="page-hero">
+              <div className="container">
+                <span className="eyebrow">Katalog Resmi 2026</span>
+                <h1 className="page-hero-title">
+                  {data.motorcycles.length} Unit Motor Yamaha
+                </h1>
+                <p className="page-hero-sub">
+                  Lini resmi yamaha-motor.co.id di Sudirman Motor Temanggung — pilih
+                  warna langsung, bandingkan unit, atau simulasikan kredit.
+                </p>
+              </div>
+            </section>
 
-        <CreditCalculator
-          motorcycles={data.motorcycles}
-          settings={data.settings}
-          selectedMotoId={creditMotoId}
-          selectedVariantName={creditVariantName}
-          promoCode={creditPromoCode}
-          onSaveInquiry={handleSaveInquiry}
-        />
+            <CatalogSection
+              motorcycles={data.motorcycles}
+              favorites={favorites}
+              compareIds={compareIds}
+              defaultLeasing={defaultLeasing}
+              hideHeader
+              onToggleFavorite={handleToggleFavorite}
+              onToggleCompare={handleToggleCompare}
+              onSelectMotorcycle={setSelectedMoto}
+              onSimulateCredit={handleSimulateCredit}
+            />
+          </>
+        )}
 
-        <PromotionsSection
-          promotions={data.promotions}
-          onUsePromo={handleUsePromo}
-        />
+        {route.page === 'sparepart' && (
+          <SparePartPage
+            settings={data.settings}
+            branches={data.branches}
+            motorcycles={data.motorcycles}
+            onSaveInquiry={handleSaveInquiry}
+          />
+        )}
 
-        <AboutDealerSection
-          settings={data.settings}
-          gallery={data.gallery || []}
-          team={data.team || []}
-        />
+        {route.page === 'servis' && (
+          <>
+            <section className="page-hero">
+              <div className="container">
+                <span className="eyebrow">
+                  After-Sales 3S Resmi · {data.settings.yacsCode || 'YACS 09059'}
+                </span>
+                <h1 className="page-hero-title">
+                  Servis Resmi, Garansi &amp; SKY
+                </h1>
+                <p className="page-hero-sub">
+                  Booking slot bengkel resmi tanpa antre lama, klaim garansi resmi, atau
+                  panggil teknisi Service Kunjung Yamaha (SKY) ke rumah Anda.
+                </p>
+              </div>
+            </section>
 
-        <ServiceSection
-          settings={data.settings}
-          branches={data.branches}
-          motorcycles={data.motorcycles}
-          onSaveInquiry={handleSaveInquiry}
-        />
+            <ServiceSection
+              settings={data.settings}
+              branches={data.branches}
+              motorcycles={data.motorcycles}
+              hideHeader
+              onSaveInquiry={handleSaveInquiry}
+            />
+          </>
+        )}
 
-        <HeritageSection heritage={data.heritage || []} />
+        {route.page === 'kredit' && (
+          <KreditPromoPage
+            activeTab={route.tab}
+            onChangeTab={(tab) => navigateTo(tab === 'promo' ? '#/kredit/promo' : '#/kredit')}
+            motorcycles={data.motorcycles}
+            promotions={data.promotions}
+            settings={data.settings}
+            selectedMotoId={creditMotoId}
+            selectedVariantName={creditVariantName}
+            promoCode={creditPromoCode}
+            onUsePromo={handleUsePromo}
+            onSaveInquiry={handleSaveInquiry}
+          />
+        )}
 
-        <ReviewsSection reviews={data.reviews} />
-
-        <BranchesSection branches={data.branches} />
+        {route.page === 'profil' && (
+          <ProfilePage
+            activeTab={route.tab}
+            onChangeTab={(tab) => navigateTo(tab === 'tentang' ? '#/profil' : `#/profil/${tab}`)}
+            settings={data.settings}
+            branches={data.branches}
+            gallery={data.gallery || []}
+            team={data.team || []}
+            heritage={data.heritage || []}
+            reviews={data.reviews}
+          />
+        )}
       </main>
 
       <Footer settings={data.settings} />

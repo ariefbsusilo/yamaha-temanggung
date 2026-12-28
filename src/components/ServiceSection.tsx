@@ -7,6 +7,7 @@ interface ServiceSectionProps {
   settings: DealerSettings;
   branches: Branch[];
   motorcycles: Motorcycle[];
+  hideHeader?: boolean;
   onSaveInquiry: (inquiry: SavedInquiry) => void;
 }
 
@@ -25,6 +26,7 @@ export default function ServiceSection({
   settings,
   branches,
   motorcycles,
+  hideHeader,
   onSaveInquiry,
 }: ServiceSectionProps) {
   const [fullName, setFullName] = useState('');
@@ -88,21 +90,25 @@ export default function ServiceSection({
   }
 
   return (
-    <section id="servis" className="section">
+    <section id="servis" className={`section ${hideHeader ? 'section-compact' : ''}`}>
       <div className="container">
         <div className="service-grid">
           <div>
-            <span className="eyebrow">
-              After-Sales 3S Resmi · {settings.yacsCode || 'YACS 09059'}
-            </span>
-            <h2 className="section-title" style={{ marginBottom: 16 }}>
-              Bengkel Resmi, Garansi &amp; Service Kunjung Yamaha (SKY)
-            </h2>
-            <p style={{ color: 'var(--ink-secondary)', marginBottom: 26, fontSize: 15.5 }}>
-              Berstatus resmi <strong>Yamaha Authorized Claim Shop ({settings.yacsCode || 'YACS 09059'})</strong>,
-              ditangani teknisi berseragam resmi dengan bike lift modern, diagnosa presisi,
-              serta jaminan suku cadang asli Yamaha Genuine Parts (YGP) dan oli Yamalube.
-            </p>
+            {!hideHeader && (
+              <>
+                <span className="eyebrow">
+                  After-Sales 3S Resmi · {settings.yacsCode || 'YACS 09059'}
+                </span>
+                <h2 className="section-title" style={{ marginBottom: 16 }}>
+                  Bengkel Resmi, Garansi &amp; Service Kunjung Yamaha (SKY)
+                </h2>
+                <p style={{ color: 'var(--ink-secondary)', marginBottom: 26, fontSize: 15.5 }}>
+                  Berstatus resmi <strong>Yamaha Authorized Claim Shop ({settings.yacsCode || 'YACS 09059'})</strong>,
+                  ditangani teknisi berseragam resmi dengan bike lift modern, diagnosa presisi,
+                  serta jaminan suku cadang asli Yamaha Genuine Parts (YGP) dan oli Yamalube.
+                </p>
+              </>
+            )}
 
             <div className="service-visual service-visual-real">
               <img

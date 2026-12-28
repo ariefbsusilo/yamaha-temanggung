@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Heart, Menu, Settings, X } from 'lucide-react';
 import type { DealerSettings } from '../types';
 
+export type NavRouteId = 'home' | 'motor' | 'sparepart' | 'servis' | 'kredit' | 'profil';
+
 interface NavbarProps {
   settings: DealerSettings;
+  activeRoute: NavRouteId;
   favoritesCount: number;
   inquiriesCount: number;
   onOpenFavorites: () => void;
@@ -31,8 +34,18 @@ export function BrandEmblem() {
   );
 }
 
+const NAV_ITEMS: { id: NavRouteId; label: string; href: string }[] = [
+  { id: 'home', label: 'Beranda', href: '#/' },
+  { id: 'motor', label: 'Motor', href: '#/motor' },
+  { id: 'sparepart', label: 'Spare Part', href: '#/sparepart' },
+  { id: 'servis', label: 'Servis', href: '#/servis' },
+  { id: 'kredit', label: 'Kredit', href: '#/kredit' },
+  { id: 'profil', label: 'Profil', href: '#/profil' },
+];
+
 export default function Navbar({
   settings,
+  activeRoute,
   favoritesCount,
   inquiriesCount,
   onOpenFavorites,
@@ -44,7 +57,7 @@ export default function Navbar({
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#beranda" className="brand-link" aria-label={settings.dealerName}>
+        <a href="#/" className="brand-link" aria-label={settings.dealerName}>
           <BrandEmblem />
           <span className="brand-text">
             <span className="brand-name">{settings.dealerName}</span>
@@ -53,47 +66,39 @@ export default function Navbar({
         </a>
 
         <nav className="nav-links" aria-label="Navigasi utama">
-          <a href="#katalog" className="nav-link">
-            Katalog
-          </a>
-          <a href="#kredit" className="nav-link">
-            Kredit
-          </a>
-          <a href="#promo" className="nav-link">
-            Promo
-          </a>
-          <a href="#tentang" className="nav-link">
-            Tentang Kami
-          </a>
-          <a href="#servis" className="nav-link">
-            Servis
-          </a>
-          <a href="#cabang" className="nav-link">
-            Cabang
-          </a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={`nav-link ${activeRoute === item.id ? 'active' : ''}`}
+              aria-current={activeRoute === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="nav-actions">
           <button
             type="button"
             id="nav-saved-btn"
-            className="nav-icon-btn"
+            className="nav-icon-btn nav-icon-compact"
             onClick={onOpenFavorites}
             aria-label="Favorit dan Riwayat"
+            title="Favorit & Riwayat"
           >
-            <Heart size={15} />
-            <span className="btn-desktop-only">Tersimpan</span>
+            <Heart size={16} />
             {totalSaved > 0 && <span className="nav-badge">{totalSaved}</span>}
           </button>
 
           <a
             href="#/admin"
             id="nav-admin-link"
-            className="nav-icon-btn btn-desktop-only"
-            title="Halaman Admin Dealer"
+            className="nav-icon-btn nav-icon-compact btn-desktop-only"
+            aria-label="Halaman Admin Dealer"
+            title="Admin Dealer"
           >
-            <Settings size={15} />
-            <span>Admin</span>
+            <Settings size={16} />
           </a>
 
           <button
@@ -117,29 +122,18 @@ export default function Navbar({
       </div>
 
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        <a href="#katalog" onClick={() => setMenuOpen(false)}>
-          Katalog Motor 2026
-        </a>
-        <a href="#kredit" onClick={() => setMenuOpen(false)}>
-          Simulasi Kredit
-        </a>
-        <a href="#promo" onClick={() => setMenuOpen(false)}>
-          Promo Bulanan
-        </a>
-        <a href="#tentang" onClick={() => setMenuOpen(false)}>
-          Tentang Kami, Galeri &amp; Tim
-        </a>
-        <a href="#servis" onClick={() => setMenuOpen(false)}>
-          Servis Resmi &amp; SKY (YACS 09059)
-        </a>
-        <a href="#warisan" onClick={() => setMenuOpen(false)}>
-          Warisan Yamaha
-        </a>
-        <a href="#cabang" onClick={() => setMenuOpen(false)}>
-          3 Lokasi Sudirman Motor
-        </a>
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={item.href}
+            className={activeRoute === item.id ? 'active' : ''}
+            onClick={() => setMenuOpen(false)}
+          >
+            {item.label}
+          </a>
+        ))}
         <a href="#/admin" onClick={() => setMenuOpen(false)}>
-          Halaman Admin Dealer
+          Admin Dealer
         </a>
         <button
           type="button"

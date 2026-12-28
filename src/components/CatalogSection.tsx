@@ -13,6 +13,7 @@ interface CatalogSectionProps {
   favorites: string[];
   compareIds: string[];
   defaultLeasing: LeasingPartner;
+  hideHeader?: boolean;
   onToggleFavorite: (id: string) => void;
   onToggleCompare: (id: string) => void;
   onSelectMotorcycle: (moto: Motorcycle) => void;
@@ -26,6 +27,7 @@ export default function CatalogSection({
   favorites,
   compareIds,
   defaultLeasing,
+  hideHeader,
   onToggleFavorite,
   onToggleCompare,
   onSelectMotorcycle,
@@ -56,17 +58,19 @@ export default function CatalogSection({
   }, [motorcycles, activeCategory, query, sortMode]);
 
   return (
-    <section id="katalog" className="section">
+    <section id="katalog" className={`section ${hideHeader ? 'section-compact' : ''}`}>
       <div className="container">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Katalog Resmi 2026</span>
-            <h2 className="section-title">Pilih Unit Yamaha Terbaik untuk Anda</h2>
+        {!hideHeader && (
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Katalog Resmi 2026</span>
+              <h2 className="section-title">Pilih Unit Yamaha Terbaik untuk Anda</h2>
+            </div>
+            <p className="section-subtitle">
+              Menampilkan seluruh lini resmi yamaha-motor.co.id yang tersedia di Yamaha Sudirman Motor Temanggung. Pilih kategori, bandingkan unit, atau simulasikan kredit.
+            </p>
           </div>
-          <p className="section-subtitle">
-            Menampilkan seluruh lini resmi yamaha-motor.co.id yang tersedia di Yamaha Sudirman Motor Temanggung. Pilih kategori, bandingkan unit, atau simulasikan kredit.
-          </p>
-        </div>
+        )}
 
         <div className="catalog-toolbar">
           <div className="category-tabs" role="tablist" aria-label="Filter kategori motor">

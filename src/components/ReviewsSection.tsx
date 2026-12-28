@@ -7,16 +7,16 @@ interface ReviewsSectionProps {
 
 export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
   return (
-    <section id="ulasan" className="section section-white">
+    <section id="ulasan" className="section section-white section-compact">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head-compact">
           <div>
             <span className="eyebrow">Cerita Pelanggan</span>
             <h2 className="section-title">Dipercaya Pengendara Temanggung Raya</h2>
           </div>
           <p className="section-subtitle">
-            Testimoni pelanggan dari berbagai kecamatan yang telah membeli unit baru dan
-            melakukan perawatan rutin di jaringan dealer resmi kami.
+            Testimoni pelanggan dari berbagai kecamatan yang membeli unit dan melakukan
+            servis di jaringan Sudirman Motor.
           </p>
         </div>
 

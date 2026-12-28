@@ -8,9 +8,9 @@ export default function HeritageSection({ heritage }: HeritageSectionProps) {
   if (heritage.length === 0) return null;
 
   return (
-    <section id="warisan" className="section section-dark">
+    <section id="warisan" className="section section-dark section-compact">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head-compact">
           <div>
             <span className="eyebrow">Two Yamahas, One Passion</span>
             <h2 className="section-title">
@@ -19,7 +19,7 @@ export default function HeritageSection({ heritage }: HeritageSectionProps) {
           </div>
           <p className="section-subtitle">
             Setiap motor Yamaha lahir dari ketelitian perajin instrumen musik dan semangat
-            juara lintasan — nilai yang terus kami jaga dalam setiap layanan di Temanggung.
+            juara lintasan — nilai yang terus kami jaga di Temanggung.
           </p>
         </div>
 

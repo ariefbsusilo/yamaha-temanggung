@@ -166,7 +166,7 @@ export interface DealerData {
 
 export interface SavedInquiry {
   id: string;
-  type: 'Kredit' | 'Servis' | 'Test Ride';
+  type: 'Kredit' | 'Servis' | 'Test Ride' | 'Spare Part';
   referenceCode: string;
   summary: string;
   detail: string;

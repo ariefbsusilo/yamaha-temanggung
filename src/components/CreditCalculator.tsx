@@ -169,19 +169,8 @@ export default function CreditCalculator({
   if (!selectedMoto) return null;
 
   return (
-    <section id="kredit" className="section section-white">
+    <section id="kredit" className="section section-white section-compact">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Simulasi Kredit Transparan</span>
-            <h2 className="section-title">Hitung Angsuran Sesuai Budget Anda</h2>
-          </div>
-          <p className="section-subtitle">
-            Pilih unit, varian, DP, dan tenor secara real-time. Angka merupakan estimasi;
-            tim sales kami siap membantu hitungan promo terbaik lewat WhatsApp.
-          </p>
-        </div>
-
         <div className="credit-grid">
           <div className="panel-card">
             <div className="field-grid">
