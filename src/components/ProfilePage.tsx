@@ -379,7 +379,9 @@ export default function ProfilePage({
                       />
                     </div>
                     <div className="team-body">
-                      <span className="team-role">{member.role}</span>
+                      <span className="team-role">
+                        {member.name ? member.role : 'Tim Resmi'}
+                      </span>
                       <h3 className="team-name">{member.name || member.role}</h3>
                       <p className="team-bio">{member.bio}</p>
                       <a

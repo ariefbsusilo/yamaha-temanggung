@@ -323,7 +323,9 @@ export default function HomePage({
                       </a>
                       <div className="spill-team-meta">
                         <div>
-                          <span className="spill-team-role">{member.role}</span>
+                          <span className="spill-team-role">
+                            {member.name ? member.role : 'Tim Resmi'}
+                          </span>
                           <strong className="spill-team-name">
                             {member.name || member.role}
                           </strong>
