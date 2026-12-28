@@ -60,10 +60,12 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   color: var(--ink-primary);
   background: var(--surface-bg);
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -72,13 +74,26 @@ h3,
 h4 {
   font-family: var(--font-display);
   margin: 0;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.024em;
+  line-height: 1.14;
+  text-wrap: balance;
   color: inherit;
+}
+
+h1 {
+  letter-spacing: -0.034em;
+  line-height: 1.07;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.016em;
+  line-height: 1.24;
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 img {
@@ -4029,3 +4044,678 @@ a {
     padding: 36px 0 22px;
   }
 }
+
+/* =========================================================
+   HOME SECTION SPILLS + MOBILE BOTTOM APP BAR + POLISH
+   ========================================================= */
+.spill-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spill-photo-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--surface-bg);
+  overflow: hidden;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.2s ease;
+}
+
+.spill-photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+  background: var(--surface-white);
+}
+
+.spill-photo-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-studio);
+}
+
+.spill-photo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transition: transform 0.45s var(--ease);
+}
+
+.spill-photo-card:hover .spill-photo-media img {
+  transform: scale(1.04);
+}
+
+.spill-photo-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.spill-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.spill-kicker-light {
+  color: #eb5d6e;
+}
+
+.spill-photo-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.spill-photo-body p {
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.spill-promo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 24px 22px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(360px 220px at 95% 0%, rgba(184, 20, 39, 0.3), transparent 70%),
+    var(--obsidian);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.spill-promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.spill-promo-figure {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.spill-promo-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.spill-promo-card p {
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: rgba(245, 245, 247, 0.76);
+}
+
+.spill-promo-foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.explore-cta-light {
+  color: #ffffff;
+}
+
+/* Spill 3 — Dealer Profile + 5-member Team Row */
+.spill-profile-top {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.spill-building-media {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--obsidian);
+  box-shadow: var(--shadow-sm);
+}
+
+.spill-building-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease);
+}
+
+.spill-building-media:hover img {
+  transform: scale(1.03);
+}
+
+.spill-building-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 10, 13, 0.88);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.spill-profile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spill-profile-lead {
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.spill-branch-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.spill-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-white);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.spill-branch-pill:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.spill-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.spill-team-wrap {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-light);
+}
+
+.spill-subrow-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.spill-subrow-title {
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.spill-team-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.spill-team-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.spill-team-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.spill-team-photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-studio);
+}
+
+.spill-team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s var(--ease);
+}
+
+.spill-team-card:hover .spill-team-photo img {
+  transform: scale(1.03);
+}
+
+.spill-team-meta {
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spill-team-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand);
+  line-height: 1.3;
+}
+
+.spill-team-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.spill-team-wa {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.spill-team-wa:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* Spill 4 — Heritage + Customer Review Dark Band */
+.spill-closing-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+.spill-heritage-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--obsidian-border);
+  background: var(--obsidian-elevated);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.spill-heritage-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.spill-heritage-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+
+.spill-heritage-body {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spill-heritage-body h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.spill-heritage-body p {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--obsidian-muted);
+}
+
+.spill-review-card {
+  padding: 26px 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--obsidian-border);
+  background: var(--obsidian-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.spill-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(16.5px, 1.8vw, 19px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f5f5f7;
+  letter-spacing: -0.015em;
+}
+
+.spill-review-foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.spill-review-author {
+  display: block;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.spill-review-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--obsidian-muted);
+}
+
+/* Mobile Bottom App Bar (hidden on desktop) */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .spill-trio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spill-promo-card {
+    grid-column: 1 / -1;
+  }
+
+  .spill-profile-top,
+  .spill-closing-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .spill-team-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile App-Like Experience (<= 768px) */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: rgba(9, 10, 13, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.16s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .bottom-nav-item.active svg {
+    color: #eb5d6e;
+  }
+
+  .bottom-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand);
+  }
+
+  /* Float WhatsApp FAB cleanly above bottom nav */
+  .wa-fab {
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    height: 44px;
+    padding: 0 15px;
+    font-size: 13px;
+    box-shadow: 0 10px 26px rgba(9, 10, 13, 0.35);
+  }
+
+  /* Compare bar sits neatly above FAB + bottom nav */
+  .compare-bar {
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Clearance at bottom of footer for bottom nav + FAB */
+  .footer-minimal {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-bottom {
+    padding-bottom: 52px;
+  }
+
+  /* Swipeable horizontal snap rows on HP — huge anti-scroll upgrade! */
+  .mobile-snap-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 2px 16px 8px;
+  }
+
+  .mobile-snap-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-snap-row > .home-moto-card {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+  }
+
+  .mobile-snap-row > .spill-team-card {
+    flex: 0 0 56%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-compact {
+    padding: 36px 0;
+  }
+
+  .section-head-compact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: clamp(23px, 6.2vw, 28px);
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+  .page-hero {
+    padding: 24px 0 20px;
+  }
+
+  .page-hero-title {
+    font-size: clamp(24px, 6.6vw, 30px);
+  }
+
+  .page-hero-sub {
+    font-size: 13.8px;
+    margin-top: 6px;
+  }
+
+  .hero-pill-tab {
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 14px;
+  }
+
+  /* Compact Hero CTAs side-by-side on phone */
+  .hero-ctas {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 8px;
+  }
+
+  .hero-ctas .btn {
+    padding: 0 12px;
+    font-size: 13px;
+    height: 44px;
+  }
+
+  .hero-immersive-grid {
+    padding: 22px 16px 20px;
+    gap: 18px;
+  }
+
+  .spill-trio-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .spill-heritage-card {
+    grid-template-columns: 1fr;
+  }
+
+  .spill-heritage-card img {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .spill-heritage-body,
+  .spill-review-card,
+  .spill-promo-card {
+    padding: 20px;
+  }
+
+  .spill-subrow-head {
+    align-items: center;
+  }
+
+  .spill-team-wrap {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+
+  .spill-profile-actions {
+    gap: 14px;
+  }
+
+  .mobile-snap-row > .home-moto-card {
+    flex: 0 0 80%;
+  }
+
+  .mobile-snap-row > .spill-team-card {
+    flex: 0 0 58%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-ctas {
+    grid-template-columns: 1fr;
+  }
+
+  .wa-fab span {
+    display: none;
+  }
+
+  .wa-fab {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}
+

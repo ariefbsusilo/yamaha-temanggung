@@ -6,6 +6,7 @@ import CompareModal from './components/CompareModal';
 import Footer from './components/Footer';
 import HomePage from './components/HomePage';
 import KreditPromoPage, { type KreditTab } from './components/KreditPromoPage';
+import MobileBottomNav from './components/MobileBottomNav';
 import MotorcycleModal from './components/MotorcycleModal';
 import Navbar, { type NavRouteId } from './components/Navbar';
 import ProfilePage, { type ProfileTab } from './components/ProfilePage';
@@ -107,6 +108,20 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const dealer = data?.settings.dealerName || 'Yamaha Sudirman Motor Temanggung';
+    const titles: Record<AppRoute['page'], string> = {
+      home: `${dealer} — Dealer Resmi 3S | Katalog Yamaha 2026`,
+      motor: `Katalog Motor Yamaha 2026 | ${dealer}`,
+      sparepart: `Spare Part & Oli Yamalube Asli | ${dealer}`,
+      servis: `Servis Resmi, Garansi YACS 09059 & SKY | ${dealer}`,
+      kredit: `Simulasi Kredit & Promo | ${dealer}`,
+      profil: `Profil, Tim, Galeri & Cabang | ${dealer}`,
+      admin: `Panel Admin Dealer | ${dealer}`,
+    };
+    document.title = titles[route.page];
+  }, [route.page, data?.settings.dealerName]);
 
   async function loadInitialData() {
     setError(null);
@@ -283,6 +298,11 @@ export default function App() {
           <HomePage
             settings={data.settings}
             motorcycles={data.motorcycles}
+            promotions={data.promotions}
+            branches={data.branches}
+            team={data.team || []}
+            heritage={data.heritage || []}
+            reviews={data.reviews}
             onSelectMotorcycle={setSelectedMoto}
           />
         )}
@@ -382,6 +402,8 @@ export default function App() {
       </main>
 
       <Footer settings={data.settings} />
+
+      <MobileBottomNav activeRoute={activeNavRoute} />
 
       <a
         href={quickWaUrl}
