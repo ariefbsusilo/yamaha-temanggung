@@ -27,7 +27,7 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <h4>Halaman</h4>
+            <h3>Halaman</h3>
             <ul className="footer-links-inline">
               <li>
                 <a href="#/">Beranda</a>
@@ -51,7 +51,7 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <h4>Kontak &amp; jam buka</h4>
+            <h3>Kontak &amp; jam buka</h3>
             <ul className="footer-links">
               <li>{settings.operatingHours}</li>
               <li className="tabular">{settings.phoneDisplay}</li>

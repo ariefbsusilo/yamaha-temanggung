@@ -57,7 +57,7 @@ export default function Navbar({
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#/" className="brand-link" aria-label={settings.dealerName}>
+        <a href="#/" className="brand-link">
           <BrandEmblem />
           <span className="brand-text">
             <span className="brand-name">{settings.dealerName}</span>

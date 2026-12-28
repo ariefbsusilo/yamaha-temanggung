@@ -90,7 +90,7 @@ export default function BranchRouteMap({
           <svg
             viewBox="0 0 720 360"
             className="route-map-svg"
-            role="img"
+            role="group"
             aria-label="Peta skematik tiga cabang Yamaha Sudirman Motor di Temanggung dengan siluet Gunung Sindoro dan Sumbing"
           >
             {/* Subtle base paper grid-free clean surface */}
@@ -106,10 +106,10 @@ export default function BranchRouteMap({
               fill="#b9bec4"
               opacity="0.55"
             />
-            <line x1="185" y1="92" x2="185" y2="104" stroke="#555d69" strokeWidth="1" />
+            <line x1="185" y1="88" x2="185" y2="104" stroke="#555d69" strokeWidth="1" />
             <text
               x="185"
-              y="84"
+              y="68"
               textAnchor="middle"
               className="map-mountain-label"
             >
@@ -117,7 +117,7 @@ export default function BranchRouteMap({
             </text>
             <text
               x="185"
-              y="98"
+              y="82"
               textAnchor="middle"
               className="map-mountain-elev"
             >
@@ -233,7 +233,7 @@ export default function BranchRouteMap({
                   transform={`translate(${node.x}, ${node.y})`}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Pilih cabang ${node.branch.name}, ${node.branch.district}`}
+                  aria-label={`${node.branch.district}${node.isHq && settings.yacsCode ? ` Pusat ${settings.yacsCode}` : ''} — ${node.branch.name}`}
                   aria-pressed={isSelected}
                   className="map-node"
                   onClick={() => setSelectedId(node.branch.id)}

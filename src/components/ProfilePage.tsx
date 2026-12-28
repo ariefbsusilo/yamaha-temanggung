@@ -75,10 +75,18 @@ export default function ProfilePage({
     const el = document.getElementById(`profil-${scrollTarget}`);
     if (!el) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(() => {
-      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-    }, 60);
-    return () => window.clearTimeout(timer);
+    const scrollNow = (instant: boolean) => {
+      el.scrollIntoView({
+        behavior: instant || prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
+    const t1 = window.setTimeout(() => scrollNow(false), 60);
+    const t2 = window.setTimeout(() => scrollNow(true), 320);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, [scrollTarget]);
 
   useEffect(() => {
@@ -508,7 +516,11 @@ export default function ProfilePage({
             <div className="reviews-plain-grid">
               {reviews.map((rev) => (
                 <article key={rev.id} className="review-plain-item">
-                  <div className="review-stars-dark" aria-label={`Nilai ${rev.rating} dari 5`}>
+                  <div
+                    className="review-stars-dark"
+                    role="img"
+                    aria-label={`Nilai ${rev.rating} dari 5`}
+                  >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}

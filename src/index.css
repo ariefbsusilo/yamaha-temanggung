@@ -108,6 +108,7 @@ p {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button,
@@ -1539,13 +1540,14 @@ a {
   max-width: 340px;
 }
 
+.footer h3,
 .footer h4 {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f7f8fa;
+  margin-bottom: 14px;
 }
 
 .footer-links {
@@ -6360,5 +6362,106 @@ a {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Precision fixes from live v2 QA */
+.hero-v2-grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 36px;
+}
+
+.hero-v2-title {
+  font-variation-settings: 'wdth' 116;
+  font-size: clamp(30px, 3.65vw, 46px);
+  line-height: 1.06;
+}
+
+.hero-v2-visuals {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.hero-v2-portrait {
+  min-width: 0;
+  width: 100%;
+  min-height: 330px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-v2-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-v2-unit {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.service-main-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.service-side-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (max-width: 768px) {
+  .finder-results.mobile-snap-row,
+  .team-editorial-grid.mobile-snap-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 2px 16px 8px;
+  }
+
+  .finder-results.mobile-snap-row > .finder-row-card {
+    flex: 0 0 78%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .team-editorial-grid.mobile-snap-row > .team-editorial-card {
+    flex: 0 0 64%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-v2-visuals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .hero-v2-portrait {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+
+  .hero-v2-color-label {
+    display: inline;
+  }
+}
+
 
 

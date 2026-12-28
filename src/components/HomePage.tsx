@@ -417,7 +417,11 @@ export default function HomePage({
             <div className="reviews-editorial-row">
               {reviews.slice(0, 3).map((rev) => (
                 <article key={rev.id} className="review-editorial-item">
-                  <div className="review-stars-v2" aria-label={`Nilai ${rev.rating} dari 5`}>
+                  <div
+                    className="review-stars-v2"
+                    role="img"
+                    aria-label={`Nilai ${rev.rating} dari 5`}
+                  >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
