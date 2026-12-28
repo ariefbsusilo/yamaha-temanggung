@@ -63,7 +63,7 @@ body {
   line-height: 1.6;
   color: var(--ink-primary);
   background: var(--surface-bg);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -3920,6 +3920,7 @@ a {
 .sparepart-form-card {
   position: sticky;
   top: 92px;
+  scroll-margin-top: 96px;
 }
 
 .sparepart-trust-line {

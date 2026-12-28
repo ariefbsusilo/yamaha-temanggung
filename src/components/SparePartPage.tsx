@@ -166,7 +166,7 @@ export default function SparePartPage({
 
   function handleSelectPart(part: GenuinePartItem) {
     setRequestedPart(part.name);
-    document.getElementById('part-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('part-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function handleSubmit(e: FormEvent) {

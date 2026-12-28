@@ -176,8 +176,8 @@ export default function HomePage({
               <h2 className="section-title">Semua Layanan dalam Satu Akses</h2>
             </div>
             <p className="section-subtitle">
-              Dirancang ringkas agar Anda langsung menemukan motor, spare part, servis,
-              atau profil dealer tanpa perlu menggulir panjang.
+              Akses cepat ke seluruh lini unit resmi, suku cadang original, bengkel
+              garansi, dan jaringan cabang Temanggung.
             </p>
           </div>
 
