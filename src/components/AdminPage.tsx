@@ -56,6 +56,7 @@ import {
 import {
   fetchAdminAuditLog,
   isAuthorizedAdmin,
+  loadLiveCatalogFromFirestore,
   saveAllDealerDataToFirestore,
   signInAdminWithGoogle,
   signOutAdmin,
@@ -167,11 +168,23 @@ export default function AdminPage({
       setAuthLoading(false);
       if (isAuthorizedAdmin(user)) {
         void fetchAdminAuditLog().then(setAuditLog);
+        if (!hasLocalDraft) {
+          void loadLiveCatalogFromFirestore(data)
+            .then((res) => {
+              if (res.source === 'firestore') {
+                onPublishedLive(res.data);
+              }
+            })
+            .catch(() => {
+              // Keep loaded static fallback if Firestore is not yet seeded
+            });
+        }
       } else {
         setAuditLog([]);
       }
     });
     return () => unsub();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

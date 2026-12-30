@@ -253,25 +253,22 @@ export default function App() {
       const staticData = await fetchLiveDealerData();
       setData(staticData);
       setHasLocalDraft(false);
-      // Lazy background overlay from Firestore (1-read contentVersion check, zero LCP block)
-      const syncCloud = () => {
-        void import('./lib/firebaseClient')
-          .then(({ loadLiveCatalogFromFirestore }) =>
-            loadLiveCatalogFromFirestore(staticData)
-          )
-          .then((res) => {
-            if (res.source === 'firestore') {
-              setData(res.data);
-            }
-          })
-          .catch(() => {
-            // Keep static dealer-data.json silently on offline/transient read error
-          });
-      };
-      if (route.page === 'admin') {
-        syncCloud();
-      } else {
-        window.setTimeout(syncCloud, 450);
+      // Lightweight zero-SDK Firestore REST overlay (1 runQuery probe, zero 404/WebChannel errors)
+      if (route.page !== 'admin') {
+        window.setTimeout(() => {
+          void import('./lib/firestorePublicRest')
+            .then(({ loadPublicCatalogOverlay }) =>
+              loadPublicCatalogOverlay(staticData)
+            )
+            .then((res) => {
+              if (res.source === 'firestore') {
+                setData(res.data);
+              }
+            })
+            .catch(() => {
+              // Keep static dealer-data.json silently on offline/transient error
+            });
+        }, 120);
       }
     } catch (err) {
       setError(
@@ -376,11 +373,11 @@ export default function App() {
     clearLocalDraft();
     const staticData = await fetchLiveDealerData();
     try {
-      const { clearCatalogCache, loadLiveCatalogFromFirestore } = await import(
-        './lib/firebaseClient'
+      const { clearPublicCatalogCache, loadPublicCatalogOverlay } = await import(
+        './lib/firestorePublicRest'
       );
-      clearCatalogCache();
-      const res = await loadLiveCatalogFromFirestore(staticData);
+      clearPublicCatalogCache();
+      const res = await loadPublicCatalogOverlay(staticData);
       setData(res.data);
     } catch {
       setData(staticData);
