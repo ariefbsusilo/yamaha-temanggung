@@ -7556,10 +7556,14 @@ a {
   }
 
   .app-toast {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    bottom: auto;
     left: 12px;
     right: 12px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    max-width: none;
+    width: fit-content;
+    margin: 0 auto;
+    max-width: calc(100vw - 24px);
+    justify-content: center;
   }
 }
 

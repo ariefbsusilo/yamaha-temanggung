@@ -129,7 +129,7 @@ export default function Hero({
               height={750}
               fetchPriority="high"
             />
-            <figcaption>Showroom Jl. Jend. Sudirman No. 65</figcaption>
+            <figcaption>Showroom Jl. Jend. Sudirman No.&nbsp;65</figcaption>
           </figure>
 
           {activeMoto && (
