@@ -250,9 +250,29 @@ export default function App() {
       return;
     }
     try {
-      const live = await fetchLiveDealerData();
-      setData(live);
+      const staticData = await fetchLiveDealerData();
+      setData(staticData);
       setHasLocalDraft(false);
+      // Lazy background overlay from Firestore (1-read contentVersion check, zero LCP block)
+      const syncCloud = () => {
+        void import('./lib/firebaseClient')
+          .then(({ loadLiveCatalogFromFirestore }) =>
+            loadLiveCatalogFromFirestore(staticData)
+          )
+          .then((res) => {
+            if (res.source === 'firestore') {
+              setData(res.data);
+            }
+          })
+          .catch(() => {
+            // Keep static dealer-data.json silently on offline/transient read error
+          });
+      };
+      if (route.page === 'admin') {
+        syncCloud();
+      } else {
+        window.setTimeout(syncCloud, 450);
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Gagal memuat data dealer Yamaha Temanggung.'
@@ -346,10 +366,25 @@ export default function App() {
     setHasLocalDraft(true);
   }
 
+  function handlePublishedLive(nextData: DealerData) {
+    clearLocalDraft();
+    setData(nextData);
+    setHasLocalDraft(false);
+  }
+
   async function handleResetToLive() {
     clearLocalDraft();
-    const live = await fetchLiveDealerData();
-    setData(live);
+    const staticData = await fetchLiveDealerData();
+    try {
+      const { clearCatalogCache, loadLiveCatalogFromFirestore } = await import(
+        './lib/firebaseClient'
+      );
+      clearCatalogCache();
+      const res = await loadLiveCatalogFromFirestore(staticData);
+      setData(res.data);
+    } catch {
+      setData(staticData);
+    }
     setHasLocalDraft(false);
   }
 
@@ -387,6 +422,7 @@ export default function App() {
           data={data}
           hasLocalDraft={hasLocalDraft}
           onSaveDraft={handleSaveDraft}
+          onPublishedLive={handlePublishedLive}
           onResetToLive={handleResetToLive}
         />
       </Suspense>
@@ -488,6 +524,7 @@ export default function App() {
               settings={data.settings}
               branches={data.branches}
               motorcycles={data.motorcycles}
+              spareParts={data.spareParts}
               onSaveInquiry={handleSaveInquiry}
             />
           )}
@@ -510,6 +547,7 @@ export default function App() {
                 settings={data.settings}
                 branches={data.branches}
                 motorcycles={data.motorcycles}
+                serviceConfig={data.serviceConfig}
                 hideHeader
                 onSaveInquiry={handleSaveInquiry}
               />

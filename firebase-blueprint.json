@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public dealer settings singleton (/site_settings/main). Zero secrets or admin email/UID stored here.",
+      "type": "object",
+      "properties": {
+        "dealerName": { "type": "string", "maxLength": 140 },
+        "dealerSubtitle": { "type": "string", "maxLength": 200 },
+        "heroTitle": { "type": "string", "maxLength": 220 },
+        "heroDescription": { "type": "string", "maxLength": 1200 },
+        "heroImage": { "type": "string", "maxLength": 2048 },
+        "heroPortraitImage": { "type": "string", "maxLength": 2048 },
+        "workshopImage": { "type": "string", "maxLength": 2048 },
+        "buildingImage": { "type": "string", "maxLength": 2048 },
+        "yacsCode": { "type": "string", "maxLength": 60 },
+        "dealerStoryTitle": { "type": "string", "maxLength": 220 },
+        "dealerStoryBody": { "type": "string", "maxLength": 5000 },
+        "foundedYear": { "type": "string", "maxLength": 20 },
+        "dealerHistory": { "type": "string", "maxLength": 8000 },
+        "vision": { "type": "string", "maxLength": 2000 },
+        "mission": { "type": "string", "maxLength": 4000 },
+        "googleReviewsUrl": { "type": "string", "maxLength": 2048 },
+        "whatsappSales": { "type": "string", "maxLength": 30 },
+        "whatsappService": { "type": "string", "maxLength": 30 },
+        "phoneDisplay": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 254 },
+        "operatingHours": { "type": "string", "maxLength": 200 },
+        "headquartersAddress": { "type": "string", "maxLength": 400 },
+        "fleetContact": { "type": "object" },
+        "githubRepo": { "type": "object" },
+        "contentVersion": { "type": "number" },
+        "updatedAt": { "type": "timestamp", "description": "Firestore serverTimestamp()." }
+      },
+      "required": [
+        "dealerName", "dealerSubtitle", "heroTitle", "heroDescription", "heroImage",
+        "workshopImage", "whatsappSales", "whatsappService", "phoneDisplay", "email",
+        "operatingHours", "headquartersAddress", "contentVersion", "updatedAt"
+      ]
+    },
+    "Motorcycle": {
+      "title": "Motorcycle",
+      "description": "Public Yamaha motorcycle catalog record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "pattern": "^(MAXi|Classy|Matic|Sport|Off-Road|Moped)$" },
+        "tagline": { "type": "string", "maxLength": 600 },
+        "otrPrice": { "type": "number" },
+        "minDp": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "badge": { "type": "string", "maxLength": 60 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "image": { "type": "string", "maxLength": 2048 },
+        "officialUrl": { "type": "string", "maxLength": 2048 },
+        "engineCc": { "type": "string", "maxLength": 60 },
+        "power": { "type": "string", "maxLength": 100 },
+        "torque": { "type": "string", "maxLength": 100 },
+        "transmission": { "type": "string", "maxLength": 80 },
+        "fuelCapacity": { "type": "string", "maxLength": 60 },
+        "weight": { "type": "string", "maxLength": 60 },
+        "highlights": { "type": "array" },
+        "variants": { "type": "array" },
+        "colors": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp", "description": "Firestore serverTimestamp()." }
+      },
+      "required": ["id", "slug", "name", "category", "tagline", "otrPrice", "minDp", "featured", "image", "engineCc", "power", "torque", "transmission", "fuelCapacity", "weight", "highlights", "variants", "colors", "sortOrder", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Public dealer promotion entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "badge": { "type": "string", "maxLength": 60 },
+        "discountLabel": { "type": "string", "maxLength": 80 },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "validUntil": { "type": "string", "maxLength": 80 },
+        "validUntilIso": { "type": "string", "maxLength": 20 },
+        "terms": { "type": "string", "maxLength": 1000 },
+        "linkedSlug": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "title", "subtitle", "badge", "discountLabel", "promoCode", "validUntil", "terms", "linkedSlug", "sortOrder", "updatedAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Public dealer branch record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 320 },
+        "district": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "hours": { "type": "string", "maxLength": 160 },
+        "services": { "type": "array" },
+        "mapsQuery": { "type": "string", "maxLength": 320 },
+        "mapNode": { "type": "object" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "name", "role", "address", "district", "phone", "hours", "services", "mapsQuery", "sortOrder", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer review record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 80 },
+        "motorcycleModel": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1200 },
+        "verified": { "type": "boolean" },
+        "dateLabel": { "type": "string", "maxLength": 60 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "authorName", "district", "motorcycleModel", "rating", "comment", "verified", "dateLabel", "sortOrder", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Public dealer staff profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "image": { "type": "string", "maxLength": 2048 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "branchNote": { "type": "string", "maxLength": 120 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "name", "role", "bio", "image", "sortOrder", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Public dealer facility photo record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string" },
+        "image": { "type": "string", "maxLength": 2048 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "title", "caption", "category", "image", "sortOrder", "updatedAt"]
+    },
+    "HeritageItem": {
+      "title": "HeritageItem",
+      "description": "Public Yamaha heritage timeline item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "year": { "type": "string", "maxLength": 20 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "image": { "type": "string", "maxLength": 2048 },
+        "alt": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "year", "title", "subtitle", "description", "image", "alt", "sortOrder", "updatedAt"]
+    },
+    "SparePartItem": {
+      "title": "SparePartItem",
+      "description": "Public genuine spare part / Yamalube item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string" },
+        "name": { "type": "string", "maxLength": 160 },
+        "compatibility": { "type": "string", "maxLength": 240 },
+        "note": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "category", "name", "compatibility", "note", "sortOrder", "updatedAt"]
+    },
+    "ServiceOption": {
+      "title": "ServiceOption",
+      "description": "Single service booking type or time slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "pattern": "^(type|slot)$" },
+        "label": { "type": "string", "maxLength": 140 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "kind", "label", "sortOrder", "updatedAt"]
+    },
+    "DealerStatItem": {
+      "title": "DealerStatItem",
+      "description": "Dealer statistic or verified fact item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "pattern": "^(stats|verifiedStats)$" },
+        "value": { "type": "string", "maxLength": 60 },
+        "label": { "type": "string", "maxLength": 140 },
+        "source": { "type": "string", "maxLength": 200 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "kind", "value", "label", "sortOrder", "updatedAt"]
+    },
+    "LeasingPartnerItem": {
+      "title": "LeasingPartnerItem",
+      "description": "Leasing partner and monthly flat rate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 100 },
+        "flatRateMonthly": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "name", "flatRateMonthly", "sortOrder", "updatedAt"]
+    },
+    "CertificationDoc": {
+      "title": "CertificationDoc",
+      "description": "Official certification record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "code": { "type": "string", "maxLength": 60 },
+        "issuer": { "type": "string", "maxLength": 140 },
+        "year": { "type": "string", "maxLength": 20 },
+        "image": { "type": "string", "maxLength": 2048 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "title", "sortOrder", "updatedAt"]
+    },
+    "AdminAuditEntry": {
+      "title": "AdminAuditEntry",
+      "description": "Admin-only immutable publish changelog.",
+      "type": "object",
+      "properties": {
+        "sectionId": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "timestamp" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "maxLength": 254 }
+      },
+      "required": ["sectionId", "summary", "updatedAt", "updatedByUid", "updatedByEmail"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{docId}": { "schema": "SiteSettings", "description": "Singleton 'main' public dealership settings (zero PII)." },
+    "/motorcycles/{id}": { "schema": "Motorcycle", "description": "Public motorcycle catalog records." },
+    "/promotions/{id}": { "schema": "Promotion", "description": "Public promotions." },
+    "/branches/{id}": { "schema": "Branch", "description": "Public branches." },
+    "/reviews/{id}": { "schema": "Review", "description": "Public customer reviews." },
+    "/team/{id}": { "schema": "TeamMember", "description": "Public dealer staff profiles." },
+    "/gallery/{id}": { "schema": "GalleryItem", "description": "Public dealer gallery photos." },
+    "/heritage/{id}": { "schema": "HeritageItem", "description": "Public Yamaha heritage timeline." },
+    "/spare_parts/{id}": { "schema": "SparePartItem", "description": "Public genuine spare parts." },
+    "/service_options/{id}": { "schema": "ServiceOption", "description": "Public service booking types and slots." },
+    "/dealer_stats/{id}": { "schema": "DealerStatItem", "description": "Public dealer stats and verified facts." },
+    "/leasing_partners/{id}": { "schema": "LeasingPartnerItem", "description": "Public leasing partners and rates." },
+    "/certifications/{id}": { "schema": "CertificationDoc", "description": "Public official certifications." },
+    "/admin_audit/{entryId}": { "schema": "AdminAuditEntry", "description": "Admin-only immutable publish audit log." }
+  }
+}

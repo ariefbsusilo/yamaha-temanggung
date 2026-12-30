@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   LayoutDashboard,
+  LogOut,
   MessageSquareQuote,
   Pencil,
   Plus,
@@ -19,9 +20,17 @@ import {
   Trash2,
   Upload,
   Users,
+  Wrench,
   X,
 } from 'lucide-react';
+import type { User } from 'firebase/auth';
 import { BrandEmblem } from './Navbar';
+import {
+  AdminLoginGate,
+  HeritageEditor,
+  SparePartsServiceEditor,
+  StatsEditor,
+} from './AdminExtras';
 import {
   exportDealerDataJson,
   formatRupiah,
@@ -31,15 +40,28 @@ import {
   slugify,
 } from '../lib/dataStore';
 import {
+  DEFAULT_SERVICE_CONFIG,
+  DEFAULT_SPARE_PARTS,
   CATEGORY_OPTIONS,
+  GALLERY_CATEGORIES,
   OFFICIAL_IMAGE_PRESETS,
   type Branch,
   type DealerData,
+  type GalleryCategory,
   type Motorcycle,
   type MotorcycleCategory,
   type Promotion,
   type Review,
 } from '../types';
+import {
+  fetchAdminAuditLog,
+  isAuthorizedAdmin,
+  saveAllDealerDataToFirestore,
+  signInAdminWithGoogle,
+  signOutAdmin,
+  subscribeAuthState,
+  type AdminAuditRecord,
+} from '../lib/firebaseClient';
 
 type AdminTab =
   | 'overview'
@@ -47,6 +69,7 @@ type AdminTab =
   | 'promotions'
   | 'branches'
   | 'team'
+  | 'spareparts'
   | 'reviews'
   | 'settings'
   | 'publish';
@@ -55,6 +78,7 @@ interface AdminPageProps {
   data: DealerData;
   hasLocalDraft: boolean;
   onSaveDraft: (nextData: DealerData) => void;
+  onPublishedLive: (nextData: DealerData) => void;
   onResetToLive: () => Promise<void>;
 }
 
@@ -87,12 +111,29 @@ export default function AdminPage({
   data,
   hasLocalDraft,
   onSaveDraft,
+  onPublishedLive,
   onResetToLive,
 }: AdminPageProps) {
-  const [tab, setTab] = useState<AdminTab>('overview');
-  const [draft, setDraft] = useState<DealerData>(() =>
-    structuredClone(data)
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [signingIn, setSigningIn] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [showOpenInBrowser, setShowOpenInBrowser] = useState(
+    () => typeof window !== 'undefined' && window.self !== window.top
   );
+  const [auditLog, setAuditLog] = useState<AdminAuditRecord[]>([]);
+
+  const [tab, setTab] = useState<AdminTab>('overview');
+  const [draft, setDraft] = useState<DealerData>(() => {
+    const cloned = structuredClone(data);
+    if (!cloned.spareParts || cloned.spareParts.length === 0) {
+      cloned.spareParts = structuredClone(DEFAULT_SPARE_PARTS);
+    }
+    if (!cloned.serviceConfig) {
+      cloned.serviceConfig = structuredClone(DEFAULT_SERVICE_CONFIG);
+    }
+    return cloned;
+  });
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState<{
     kind: 'success' | 'error' | 'info';
@@ -110,13 +151,84 @@ export default function AdminPage({
   const [editingBranch, setEditingBranch] = useState<Branch | null>(null);
   const [editingReview, setEditingReview] = useState<Review | null>(null);
 
-  // GitHub publish state
+  // Cloud Firestore & optional GitHub backup publish state
+  const [cloudSummary, setCloudSummary] = useState('');
+  const [publishingCloud, setPublishingCloud] = useState(false);
   const [ghToken, setGhToken] = useState(() => loadSavedGhToken());
   const [rememberToken, setRememberToken] = useState(() => Boolean(loadSavedGhToken()));
   const [commitMsg, setCommitMsg] = useState('');
   const [publishing, setPublishing] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const unsub = subscribeAuthState((user) => {
+      setAuthUser(user);
+      setAuthLoading(false);
+      if (isAuthorizedAdmin(user)) {
+        void fetchAdminAuditLog().then(setAuditLog);
+      } else {
+        setAuditLog([]);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (!dirty) {
+      const cloned = structuredClone(data);
+      if (!cloned.spareParts || cloned.spareParts.length === 0) {
+        cloned.spareParts = structuredClone(DEFAULT_SPARE_PARTS);
+      }
+      if (!cloned.serviceConfig) {
+        cloned.serviceConfig = structuredClone(DEFAULT_SERVICE_CONFIG);
+      }
+      setDraft(cloned);
+    }
+  }, [data, dirty]);
+
+  async function handleGoogleSignIn() {
+    setAuthError(null);
+    setSigningIn(true);
+    try {
+      await signInAdminWithGoogle();
+    } catch (err) {
+      const code =
+        typeof err === 'object' && err && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/unauthorized-domain'
+      ) {
+        setShowOpenInBrowser(true);
+      }
+      if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `Domain "${window.location.hostname}" belum diotorisasi di Firebase Auth. Hubungi admin project untuk menambahkan domain ini.`
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError(
+          'Popup login diblokir browser. Izinkan popup atau klik tombol "Open in Browser to Sign In" di bawah.'
+        );
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError('Jendela login Google ditutup sebelum selesai.');
+      } else {
+        setAuthError(
+          err instanceof Error ? err.message : 'Gagal masuk dengan Google.'
+        );
+      }
+    } finally {
+      setSigningIn(false);
+    }
+  }
+
+  async function handleSignOut() {
+    setAuthError(null);
+    await signOutAdmin();
+  }
 
   const filteredMotos = useMemo(() => {
     const q = motoSearch.trim().toLowerCase();
@@ -143,11 +255,48 @@ export default function AdminPage({
     setDirty(false);
     setNotice({
       kind: 'success',
-      text: 'Perubahan tersimpan sebagai draft pratinjau di browser ini. Buka website utama untuk mengecek hasilnya, lalu publikasikan ke GitHub Pages bila sudah sesuai.',
+      text: 'Perubahan tersimpan sebagai draft pratinjau lokal di browser ini. Klik "Simpan Live ke Cloud" agar langsung tampil untuk semua pengunjung.',
     });
   }
 
+  async function handlePublishCloud() {
+    setNotice(null);
+    setPublishingCloud(true);
+    try {
+      const summary =
+        cloudSummary.trim() ||
+        `Update konten (${draft.motorcycles.length} motor, ${draft.promotions.length} promo, ${(draft.spareParts || DEFAULT_SPARE_PARTS).length} spare part)`;
+      const res = await saveAllDealerDataToFirestore(draft, summary);
+      onPublishedLive(structuredClone(draft));
+      setDirty(false);
+      setCloudSummary('');
+      const logs = await fetchAdminAuditLog();
+      setAuditLog(logs);
+      setNotice({
+        kind: 'success',
+        text: `Berhasil dipublikasikan LIVE ke Firestore (versi #${res.version}, ${res.updatedCount} operasi). Seluruh pengunjung langsung melihat perubahan tanpa rebuild!`,
+      });
+    } catch (err) {
+      setNotice({
+        kind: 'error',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'Gagal memublikasikan perubahan ke Firestore.',
+      });
+    } finally {
+      setPublishingCloud(false);
+    }
+  }
+
   async function handlePublish() {
+    if (!draft.settings.githubRepo?.owner || !draft.settings.githubRepo?.repo) {
+      setNotice({
+        kind: 'error',
+        text: 'Konfigurasi repository GitHub belum lengkap. Gunakan tombol Simpan Live ke Firestore di atas.',
+      });
+      return;
+    }
     setNotice(null);
     setPublishing(true);
     try {
@@ -310,13 +459,29 @@ export default function AdminPage({
     { id: 'motorcycles', label: `Katalog Motor (${draft.motorcycles.length})`, icon: Bike },
     { id: 'promotions', label: `Promo (${draft.promotions.length})`, icon: Tag },
     { id: 'branches', label: `Cabang 3S (${draft.branches.length})`, icon: Building2 },
-    { id: 'team', label: `Tim & Galeri (${(draft.team || []).length})`, icon: Users },
+    { id: 'team', label: `Tim, Galeri & Warisan`, icon: Users },
+    { id: 'spareparts', label: `Spare Part & Servis`, icon: Wrench },
     { id: 'reviews', label: `Ulasan (${draft.reviews.length})`, icon: MessageSquareQuote },
     { id: 'settings', label: 'Pengaturan & Kredit', icon: Settings },
-    { id: 'publish', label: 'Publikasi GitHub', icon: CloudUpload },
+    { id: 'publish', label: 'Publikasi Live', icon: CloudUpload },
   ];
 
-  const liveSiteUrl = `https://${draft.settings.githubRepo.owner}.github.io/${draft.settings.githubRepo.repo}/`;
+  const liveSiteUrl = `https://${draft.settings.githubRepo?.owner || 'ariefbsusilo'}.github.io/${draft.settings.githubRepo?.repo || 'yamaha-temanggung'}/`;
+
+  if (authLoading || !isAuthorizedAdmin(authUser)) {
+    return (
+      <AdminLoginGate
+        authLoading={authLoading}
+        authError={authError}
+        signingIn={signingIn}
+        wrongAccountEmail={authUser && !isAuthorizedAdmin(authUser) ? authUser.email || 'Akun tidak dikenal' : null}
+        showOpenInBrowser={showOpenInBrowser}
+        dealerName={draft.settings.dealerName}
+        onSignIn={() => void handleGoogleSignIn()}
+        onSignOut={() => void handleSignOut()}
+      />
+    );
+  }
 
   return (
     <div className="admin-shell">
@@ -348,6 +513,22 @@ export default function AdminPage({
         </nav>
 
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {authUser?.email && (
+            <div className="admin-auth-chip">
+              <span>Login sebagai</span>
+              <strong>{authUser.email}</strong>
+            </div>
+          )}
+          <button
+            type="button"
+            id="admin-logout-btn"
+            className="btn btn-outline-light btn-sm"
+            style={{ width: '100%' }}
+            onClick={() => void handleSignOut()}
+          >
+            <LogOut size={15} />
+            Keluar
+          </button>
           <a href="#/" className="btn btn-outline-light btn-sm" style={{ width: '100%' }}>
             <ArrowLeft size={15} />
             Lihat Website Utama
@@ -363,10 +544,10 @@ export default function AdminPage({
             </h1>
             <p style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
               {dirty
-                ? 'Ada perubahan belum disimpan ke draft pratinjau.'
+                ? 'Ada perubahan belum dipublikasikan ke cloud.'
                 : hasLocalDraft
-                ? 'Menampilkan draft pratinjau lokal (belum dipublikasikan ke GitHub Pages).'
-                : 'Sinkron dengan data live GitHub Pages.'}
+                ? 'Menampilkan draft pratinjau lokal (belum dipublikasikan live).'
+                : 'Terhubung aman dengan Google Sign-In & Firestore.'}
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -427,32 +608,39 @@ export default function AdminPage({
                   <strong className="tabular">{draft.motorcycles.length}</strong>
                 </div>
                 <div className="admin-stat-card">
-                  <small>Promo Aktif</small>
-                  <strong className="tabular">{draft.promotions.length}</strong>
+                  <small>Promo &amp; Cabang</small>
+                  <strong className="tabular">{draft.promotions.length} / {draft.branches.length}</strong>
                 </div>
                 <div className="admin-stat-card">
-                  <small>Cabang Resmi 3S</small>
-                  <strong className="tabular">{draft.branches.length}</strong>
+                  <small>Spare Part &amp; Galeri</small>
+                  <strong className="tabular">{(draft.spareParts || DEFAULT_SPARE_PARTS).length} / {(draft.gallery || []).length}</strong>
                 </div>
                 <div className="admin-stat-card">
-                  <small>Testimoni Pelanggan</small>
-                  <strong className="tabular">{draft.reviews.length}</strong>
+                  <small>Tim &amp; Ulasan</small>
+                  <strong className="tabular">{(draft.team || []).length} / {draft.reviews.length}</strong>
                 </div>
               </div>
 
               <div className="admin-card">
                 <h2 style={{ fontSize: 19, marginBottom: 8 }}>
-                  Cara Memperbarui Data Website
+                  Panel Kontrol Live (Google Login + Firestore)
                 </h2>
                 <p style={{ color: 'var(--ink-secondary)', fontSize: 14, marginBottom: 18 }}>
-                  Semua harga OTR, unit motor, varian, warna, promo, ulasan, cabang, serta nomor
-                  WhatsApp tersimpan dalam satu file data (<code>docs/data/dealer-data.json</code>) di
-                  repositori GitHub Pages Anda.
+                  Setelah mengedit motor, harga OTR, promo, cabang, tim, galeri, warisan, spare part,
+                  jadwal servis, ulasan, atau pengaturan, klik <strong>Publikasikan Live</strong> agar
+                  perubahan langsung tayang untuk pengunjung tanpa rebuild GitHub Pages maupun Netlify.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm"
+                    onClick={() => setTab('publish')}
+                  >
+                    Publikasikan Live Sekarang
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
                     onClick={() => setTab('motorcycles')}
                   >
                     Kelola Harga &amp; Motor
@@ -460,9 +648,9 @@ export default function AdminPage({
                   <button
                     type="button"
                     className="btn btn-outline btn-sm"
-                    onClick={() => setTab('settings')}
+                    onClick={() => setTab('spareparts')}
                   >
-                    Ubah Nomor WhatsApp &amp; Bunga Kredit
+                    Kelola Spare Part &amp; Servis
                   </button>
                   <button
                     type="button"
@@ -483,6 +671,20 @@ export default function AdminPage({
                   </a>
                 </div>
               </div>
+
+              {auditLog.length > 0 && (
+                <div className="admin-card">
+                  <h2 style={{ fontSize: 17, marginBottom: 12 }}>Riwayat Publikasi Cloud</h2>
+                  <div className="admin-inline-list" style={{ gap: 8 }}>
+                    {auditLog.slice(0, 5).map((entry) => (
+                      <div key={entry.id} style={{ fontSize: 13.5, color: 'var(--ink-secondary)', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', paddingBottom: 8, borderBottom: '1px solid var(--border-light)' }}>
+                        <span>{entry.summary}</span>
+                        <span className="tabular" style={{ color: 'var(--ink-muted)', fontSize: 12.5 }}>{entry.updatedAtLabel}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
 
@@ -852,18 +1054,43 @@ export default function AdminPage({
             </div>
           )}
 
-          {/* TEAM & GALLERY EDITOR */}
+          {/* TEAM, GALLERY & HERITAGE EDITOR */}
           {tab === 'team' && (
             <>
               <div className="admin-card">
-                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
-                  Tim Resmi Dealer (Nama &amp; Nomor WhatsApp)
-                </h2>
-                <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 18 }}>
-                  Isi nama asli atau nomor WhatsApp masing-masing personel agar tombol{' '}
-                  <em>Hubungi</em> mengarah langsung ke kontak yang tepat. Kosongkan nomor
-                  WhatsApp untuk memakai nomor default dealer.
-                </p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+                  <div>
+                    <h2 style={{ fontSize: 18, marginBottom: 4 }}>
+                      Tim Resmi Dealer ({(draft.team || []).length})
+                    </h2>
+                    <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)' }}>
+                      Isi nama asli dan nomor WhatsApp bisnis/resmi (bukan nomor pribadi). Kosongkan nomor WhatsApp untuk memakai nomor default dealer.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() =>
+                      updateDraft((n) => {
+                        n.team = [
+                          ...(n.team || []),
+                          {
+                            id: `tim-${Date.now()}`,
+                            name: '',
+                            role: 'Staf Dealer',
+                            bio: '',
+                            image: './images/dealer/tim-sales-counter.webp',
+                            whatsapp: '',
+                            branchNote: '',
+                          },
+                        ];
+                        return n;
+                      })
+                    }
+                  >
+                    <Plus size={14} /> Tambah Anggota
+                  </button>
+                </div>
                 <div className="admin-inline-list" style={{ gap: 16 }}>
                   {(draft.team || []).map((member, idx) => (
                     <div key={member.id} className="inquiry-card" style={{ gap: 12 }}>
@@ -909,7 +1136,7 @@ export default function AdminPage({
                             />
                           </div>
                           <div className="field">
-                            <label className="field-label">WhatsApp Pribadi (Opsional)</label>
+                            <label className="field-label">WhatsApp Kerja / Publik (Opsional)</label>
                             <input
                               className="input mono"
                               placeholder="62812xxxxxxxx"
@@ -923,6 +1150,20 @@ export default function AdminPage({
                             />
                           </div>
                           <div className="field">
+                            <label className="field-label">Cabang / Area (Opsional)</label>
+                            <input
+                              className="input"
+                              placeholder="Pusat Temanggung Kota"
+                              value={member.branchNote || ''}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.team) n.team[idx].branchNote = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
+                          <div className="field field-full">
                             <label className="field-label">URL / Path Foto</label>
                             <input
                               className="input mono"
@@ -950,22 +1191,61 @@ export default function AdminPage({
                           </div>
                         </div>
                       </div>
+                      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() =>
+                            updateDraft((n) => {
+                              n.team = (n.team || []).filter((_, i) => i !== idx);
+                              return n;
+                            })
+                          }
+                        >
+                          <Trash2 size={14} /> Hapus Anggota
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="admin-card">
-                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
-                  Galeri Fasilitas &amp; Showroom ({(draft.gallery || []).length} Foto)
-                </h2>
-                <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 16 }}>
-                  Ubah judul atau keterangan foto showroom, ruang tunggu, bengkel, dan spare part.
-                </p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+                  <div>
+                    <h2 style={{ fontSize: 18, marginBottom: 4 }}>
+                      Galeri Fasilitas &amp; Showroom ({(draft.gallery || []).length} Foto)
+                    </h2>
+                    <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)' }}>
+                      Tambah, hapus, atau ubah judul, kategori, keterangan, dan foto showroom/bengkel.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() =>
+                      updateDraft((n) => {
+                        n.gallery = [
+                          ...(n.gallery || []),
+                          {
+                            id: `gal-${Date.now()}`,
+                            title: 'Foto Fasilitas Baru',
+                            caption: '',
+                            category: 'Showroom',
+                            image: './images/dealer/showroom-display.webp',
+                          },
+                        ];
+                        return n;
+                      })
+                    }
+                  >
+                    <Plus size={14} /> Tambah Foto
+                  </button>
+                </div>
                 <div className="admin-inline-list" style={{ gap: 12 }}>
                   {(draft.gallery || []).map((item, idx) => (
                     <div key={item.id} className="inquiry-card" style={{ gap: 10 }}>
-                      <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
                         <img
                           src={item.image}
                           alt={item.title}
@@ -979,7 +1259,7 @@ export default function AdminPage({
                         />
                         <div className="field-grid" style={{ flex: 1, minWidth: 220 }}>
                           <div className="field">
-                            <label className="field-label">Judul ({item.category})</label>
+                            <label className="field-label">Judul</label>
                             <input
                               className="input"
                               value={item.title}
@@ -990,6 +1270,25 @@ export default function AdminPage({
                                 })
                               }
                             />
+                          </div>
+                          <div className="field">
+                            <label className="field-label">Kategori</label>
+                            <select
+                              className="select"
+                              value={item.category}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.gallery) n.gallery[idx].category = e.target.value as GalleryCategory;
+                                  return n;
+                                })
+                              }
+                            >
+                              {GALLERY_CATEGORIES.map((cat) => (
+                                <option key={cat} value={cat}>
+                                  {cat}
+                                </option>
+                              ))}
+                            </select>
                           </div>
                           <div className="field">
                             <label className="field-label">Keterangan</label>
@@ -1004,13 +1303,47 @@ export default function AdminPage({
                               }
                             />
                           </div>
+                          <div className="field">
+                            <label className="field-label">URL / Path Foto</label>
+                            <input
+                              className="input mono"
+                              value={item.image}
+                              onChange={(e) =>
+                                updateDraft((n) => {
+                                  if (n.gallery) n.gallery[idx].image = e.target.value;
+                                  return n;
+                                })
+                              }
+                            />
+                          </div>
                         </div>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() =>
+                            updateDraft((n) => {
+                              n.gallery = (n.gallery || []).filter((_, i) => i !== idx);
+                              return n;
+                            })
+                          }
+                        >
+                          <Trash2 size={14} /> Hapus Foto
+                        </button>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
+
+              <HeritageEditor draft={draft} updateDraft={updateDraft} />
             </>
+          )}
+
+          {/* SPARE PART & SERVIS */}
+          {tab === 'spareparts' && (
+            <SparePartsServiceEditor draft={draft} updateDraft={updateDraft} />
           )}
 
           {/* SETTINGS */}
@@ -1191,7 +1524,21 @@ export default function AdminPage({
                       }
                     />
                   </div>
-                  <div className="field field-full">
+                  <div className="field">
+                    <label className="field-label">Foto Utama Motor Hero</label>
+                    <input
+                      className="input"
+                      placeholder="./images/motors/nmax-turbo.webp"
+                      value={draft.settings.heroImage || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.heroImage = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
                     <label className="field-label">Foto Potret Hero (Opsional)</label>
                     <input
                       className="input"
@@ -1200,6 +1547,34 @@ export default function AdminPage({
                       onChange={(e) =>
                         updateDraft((n) => {
                           n.settings.heroPortraitImage = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Foto Bengkel Utama</label>
+                    <input
+                      className="input"
+                      placeholder="./images/dealer/bengkel-pit.webp"
+                      value={draft.settings.workshopImage || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.workshopImage = e.target.value;
+                          return n;
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Foto Gedung Dealer (Opsional)</label>
+                    <input
+                      className="input"
+                      placeholder="./images/dealer/gedung-sudirman.webp"
+                      value={draft.settings.buildingImage || ''}
+                      onChange={(e) =>
+                        updateDraft((n) => {
+                          n.settings.buildingImage = e.target.value;
                           return n;
                         })
                       }
@@ -1292,6 +1667,23 @@ export default function AdminPage({
                     Pembelian Armada / Instansi (Opsional)
                   </h3>
                   <div className="field-grid">
+                    <div className="field field-full">
+                      <label className="field-label">Judul Bagian Armada</label>
+                      <input
+                        className="input"
+                        placeholder="Pembelian armada & instansi"
+                        value={draft.settings.fleetContact?.title || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.settings.fleetContact = {
+                              ...(n.settings.fleetContact || {}),
+                              title: e.target.value,
+                            };
+                            return n;
+                          })
+                        }
+                      />
+                    </div>
                     <div className="field">
                       <label className="field-label">Nama PIC Armada / Instansi</label>
                       <input
@@ -1445,6 +1837,37 @@ export default function AdminPage({
                             }
                           />
                         </div>
+                        <div className="field">
+                          <label className="field-label">Tahun (Opsional)</label>
+                          <input
+                            className="input"
+                            value={cert.year || ''}
+                            onChange={(e) =>
+                              updateDraft((n) => {
+                                if (n.settings.certifications?.[idx]) {
+                                  n.settings.certifications[idx].year = e.target.value;
+                                }
+                                return n;
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="field field-full">
+                          <label className="field-label">URL / Path Foto Sertifikat (Opsional)</label>
+                          <input
+                            className="input"
+                            placeholder="./images/dealer/..."
+                            value={cert.image || ''}
+                            onChange={(e) =>
+                              updateDraft((n) => {
+                                if (n.settings.certifications?.[idx]) {
+                                  n.settings.certifications[idx].image = e.target.value;
+                                }
+                                return n;
+                              })
+                            }
+                          />
+                        </div>
                         <div className="field" style={{ justifyContent: 'flex-end' }}>
                           <button
                             type="button"
@@ -1464,6 +1887,8 @@ export default function AdminPage({
                   </div>
                 )}
               </div>
+
+              <StatsEditor draft={draft} updateDraft={updateDraft} />
 
               <div className="admin-card">
                 <div
@@ -1545,20 +1970,76 @@ export default function AdminPage({
             </>
           )}
 
-          {/* PUBLISH GITHUB PAGES */}
+          {/* PUBLISH CLOUD FIRESTORE & BACKUP */}
           {tab === 'publish' && (
             <>
-              <div className="admin-card">
+              <div className="admin-card" style={{ borderLeft: '3px solid var(--brand)' }}>
                 <h2 style={{ fontSize: 20, marginBottom: 6 }}>
-                  Publikasi Langsung ke GitHub Pages
+                  Publikasi Live ke Cloud (Firestore)
                 </h2>
-                <p style={{ fontSize: 14, color: 'var(--ink-secondary)', marginBottom: 18 }}>
-                  Masukkan <strong>GitHub Fine-Grained Personal Access Token</strong> (izin{' '}
-                  <em>Contents: Read and write</em> khusus repositori{' '}
+                <p style={{ fontSize: 14, color: 'var(--ink-secondary)', marginBottom: 16 }}>
+                  Semua perubahan (motor, harga, promo, cabang, tim, galeri, warisan, spare part,
+                  jadwal servis, ulasan, dan pengaturan) langsung aktif untuk pengunjung di GitHub
+                  Pages maupun Netlify tanpa perlu rebuild.
+                </p>
+                <div className="field" style={{ marginBottom: 16 }}>
+                  <label className="field-label">Catatan Perubahan (Opsional)</label>
+                  <input
+                    className="input"
+                    placeholder="Contoh: Update harga OTR NMAX Turbo & promo akhir tahun"
+                    value={cloudSummary}
+                    onChange={(e) => setCloudSummary(e.target.value)}
+                  />
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <button
+                    type="button"
+                    id="admin-publish-cloud-btn"
+                    className="btn btn-primary btn-lg"
+                    disabled={publishingCloud}
+                    onClick={() => void handlePublishCloud()}
+                  >
+                    <CloudUpload size={18} />
+                    {publishingCloud
+                      ? 'Menyimpan Live ke Firestore...'
+                      : 'Simpan & Publikasikan Live'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-lg"
+                    onClick={handleSavePreview}
+                  >
+                    <Save size={17} />
+                    Simpan Draft Lokal
+                  </button>
+                </div>
+
+                {auditLog.length > 0 && (
+                  <div style={{ marginTop: 22, paddingTop: 16, borderTop: '1px solid var(--border-light)' }}>
+                    <h3 style={{ fontSize: 14.5, marginBottom: 10 }}>Riwayat Publikasi Terakhir</h3>
+                    <div className="admin-inline-list" style={{ gap: 8 }}>
+                      {auditLog.slice(0, 5).map((entry) => (
+                        <div key={entry.id} style={{ fontSize: 13, color: 'var(--ink-secondary)', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                          <span>{entry.summary}</span>
+                          <span className="tabular" style={{ color: 'var(--ink-muted)', fontSize: 12 }}>{entry.updatedAtLabel}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="admin-card">
+                <h2 style={{ fontSize: 18, marginBottom: 6 }}>
+                  Opsional: Sinkronkan Cadangan ke GitHub Pages
+                </h2>
+                <p style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 18 }}>
+                  Cadangan opsional bila ingin memperbarui file statis{' '}
+                  <code>docs/data/dealer-data.json</code> di repositori{' '}
                   <code>
-                    {draft.settings.githubRepo.owner}/{draft.settings.githubRepo.repo}
+                    {draft.settings.githubRepo?.owner || 'ariefbsusilo'}/{draft.settings.githubRepo?.repo || 'yamaha-temanggung'}
                   </code>
-                  ). Token hanya disimpan lokal di browser Anda jika opsi “Ingat token” dicentang.
+                  . Memerlukan GitHub Fine-Grained Token.
                 </p>
 
                 <div className="field-grid">
@@ -1566,10 +2047,16 @@ export default function AdminPage({
                     <label className="field-label">GitHub Owner</label>
                     <input
                       className="input mono"
-                      value={draft.settings.githubRepo.owner}
+                      value={draft.settings.githubRepo?.owner || ''}
                       onChange={(e) =>
                         updateDraft((n) => {
-                          n.settings.githubRepo.owner = e.target.value;
+                          n.settings.githubRepo = {
+                            owner: e.target.value,
+                            repo: n.settings.githubRepo?.repo || 'yamaha-temanggung',
+                            branch: n.settings.githubRepo?.branch || 'main',
+                            dataPath: n.settings.githubRepo?.dataPath || 'docs/data/dealer-data.json',
+                            sourcePath: n.settings.githubRepo?.sourcePath || 'public/data/dealer-data.json',
+                          };
                           return n;
                         })
                       }
@@ -1579,10 +2066,16 @@ export default function AdminPage({
                     <label className="field-label">Nama Repository</label>
                     <input
                       className="input mono"
-                      value={draft.settings.githubRepo.repo}
+                      value={draft.settings.githubRepo?.repo || ''}
                       onChange={(e) =>
                         updateDraft((n) => {
-                          n.settings.githubRepo.repo = e.target.value;
+                          n.settings.githubRepo = {
+                            owner: n.settings.githubRepo?.owner || 'ariefbsusilo',
+                            repo: e.target.value,
+                            branch: n.settings.githubRepo?.branch || 'main',
+                            dataPath: n.settings.githubRepo?.dataPath || 'docs/data/dealer-data.json',
+                            sourcePath: n.settings.githubRepo?.sourcePath || 'public/data/dealer-data.json',
+                          };
                           return n;
                         })
                       }
@@ -1592,10 +2085,16 @@ export default function AdminPage({
                     <label className="field-label">Branch</label>
                     <input
                       className="input mono"
-                      value={draft.settings.githubRepo.branch}
+                      value={draft.settings.githubRepo?.branch || ''}
                       onChange={(e) =>
                         updateDraft((n) => {
-                          n.settings.githubRepo.branch = e.target.value;
+                          n.settings.githubRepo = {
+                            owner: n.settings.githubRepo?.owner || 'ariefbsusilo',
+                            repo: n.settings.githubRepo?.repo || 'yamaha-temanggung',
+                            branch: e.target.value,
+                            dataPath: n.settings.githubRepo?.dataPath || 'docs/data/dealer-data.json',
+                            sourcePath: n.settings.githubRepo?.sourcePath || 'public/data/dealer-data.json',
+                          };
                           return n;
                         })
                       }
@@ -1605,10 +2104,16 @@ export default function AdminPage({
                     <label className="field-label">File Data Live (Pages)</label>
                     <input
                       className="input mono"
-                      value={draft.settings.githubRepo.dataPath}
+                      value={draft.settings.githubRepo?.dataPath || ''}
                       onChange={(e) =>
                         updateDraft((n) => {
-                          n.settings.githubRepo.dataPath = e.target.value;
+                          n.settings.githubRepo = {
+                            owner: n.settings.githubRepo?.owner || 'ariefbsusilo',
+                            repo: n.settings.githubRepo?.repo || 'yamaha-temanggung',
+                            branch: n.settings.githubRepo?.branch || 'main',
+                            dataPath: e.target.value,
+                            sourcePath: n.settings.githubRepo?.sourcePath || 'public/data/dealer-data.json',
+                          };
                           return n;
                         })
                       }
@@ -1833,6 +2338,40 @@ export default function AdminPage({
                       })
                     }
                   />
+                </div>
+                <div className="field">
+                  <label className="field-label">Label Harga (Opsional)</label>
+                  <input
+                    className="input"
+                    placeholder="Contoh: Mulai"
+                    value={editingMoto.priceLabel || ''}
+                    onChange={(e) =>
+                      setEditingMoto({ ...editingMoto, priceLabel: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label className="field-label">URL Resmi yamaha-motor.co.id (Opsional)</label>
+                  <input
+                    className="input"
+                    placeholder="https://www.yamaha-motor.co.id/..."
+                    value={editingMoto.officialUrl || ''}
+                    onChange={(e) =>
+                      setEditingMoto({ ...editingMoto, officialUrl: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="field field-full">
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13.5, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(editingMoto.featured)}
+                      onChange={(e) =>
+                        setEditingMoto({ ...editingMoto, featured: e.target.checked })
+                      }
+                    />
+                    Tandai sebagai unit unggulan (featured)
+                  </label>
                 </div>
                 <div className="field field-full">
                   <label className="field-label">Tagline / Deskripsi Singkat</label>
@@ -2236,6 +2775,23 @@ export default function AdminPage({
                   }
                 />
               </div>
+              <div className="field">
+                <label className="field-label">Hubungkan ke Model Motor (untuk Simulasi Kredit)</label>
+                <select
+                  className="select"
+                  value={editingPromo.linkedSlug}
+                  onChange={(e) =>
+                    setEditingPromo({ ...editingPromo, linkedSlug: e.target.value })
+                  }
+                >
+                  <option value="">-- Tanpa model khusus --</option>
+                  {draft.motorcycles.map((m) => (
+                    <option key={m.id} value={m.slug}>
+                      {m.name} ({m.category})
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
                 <button
                   type="button"
@@ -2372,6 +2928,54 @@ export default function AdminPage({
                     })
                   }
                 />
+              </div>
+              <div className="field-grid">
+                <div className="field">
+                  <label className="field-label">Koordinat Peta X (Opsional, 0–720)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="720"
+                    className="input"
+                    value={editingBranch.mapNode?.x ?? ''}
+                    placeholder="Otomatis"
+                    onChange={(e) =>
+                      setEditingBranch({
+                        ...editingBranch,
+                        mapNode:
+                          e.target.value === ''
+                            ? undefined
+                            : {
+                                x: Number(e.target.value) || 0,
+                                y: editingBranch.mapNode?.y ?? 200,
+                              },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label className="field-label">Koordinat Peta Y (Opsional, 0–360)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="360"
+                    className="input"
+                    value={editingBranch.mapNode?.y ?? ''}
+                    placeholder="Otomatis"
+                    onChange={(e) =>
+                      setEditingBranch({
+                        ...editingBranch,
+                        mapNode:
+                          e.target.value === ''
+                            ? undefined
+                            : {
+                                x: editingBranch.mapNode?.x ?? 360,
+                                y: Number(e.target.value) || 0,
+                              },
+                      })
+                    }
+                  />
+                </div>
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
                 <button

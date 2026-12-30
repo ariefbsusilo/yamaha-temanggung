@@ -1,0 +1,457 @@
+rules_version = '2';
+
+// Assumed Data Model (normalized per-item collections — zero 1 MiB single-doc ceiling, zero admin PII on public docs):
+// - /site_settings/main: public dealer settings singleton (contentVersion, updatedAt == request.time, no admin email/UID).
+// - /motorcycles/{id}, /promotions/{id}, /branches/{id}, /reviews/{id}, /team/{id}, /gallery/{id},
+//   /heritage/{id}, /spare_parts/{id}, /service_options/{id}, /dealer_stats/{id}, /leasing_partners/{id},
+//   /certifications/{id}: individual validated public catalog documents (updatedAt == request.time).
+// - /admin_audit/{entryId}: admin-only immutable publish log recording updatedByUid, updatedByEmail, updatedAt == request.time.
+//
+// Access Matrix:
+// - Public catalog collections (/site_settings/main, /motorcycles, /promotions, /branches, /reviews, /team,
+//   /gallery, /heritage, /spare_parts, /service_options, /dealer_stats, /leasing_partners, /certifications):
+//   get/list = public (dealership catalog intentionally public, zero private user PII);
+//   create/update/delete = verified single bootstrapped admin only (delete disabled on /site_settings/main).
+// - /admin_audit/{entryId}: get/list/create = verified single bootstrapped admin only; update/delete = denied.
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && 'email' in request.auth.token
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email == 'ariefbees@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isNonEmptyBoundedString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isOptionalBoundedString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 254
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidAssetUrl(url) {
+      return url is string
+        && url.size() > 0
+        && url.size() <= 2048
+        && (
+          url.matches("^https://.+")
+          || url.matches("^http://.+")
+          || url.matches("^[.]/images/.+")
+        );
+    }
+
+    function isOptionalAssetUrl(data, key) {
+      return !(key in data) || data[key] == '' || isValidAssetUrl(data[key]);
+    }
+
+    function isOptionalHttpsUrl(data, key) {
+      return !(key in data)
+        || data[key] == ''
+        || (data[key] is string && data[key].size() <= 2048 && data[key].matches("^https://.+"));
+    }
+
+    function hasValidServerTimestamp(data) {
+      return data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidFleetContact(f) {
+      return f is map
+        && hasOnlyAllowedFields(f, ['title', 'description', 'contactName', 'whatsapp', 'email'])
+        && isOptionalBoundedString(f, 'title', 160)
+        && isOptionalBoundedString(f, 'description', 1000)
+        && isOptionalBoundedString(f, 'contactName', 120)
+        && isOptionalBoundedString(f, 'whatsapp', 30)
+        && (!('email' in f) || f.email == '' || isValidEmail(f.email));
+    }
+
+    function isValidGithubRepo(g) {
+      return g is map
+        && hasRequiredFields(g, ['owner', 'repo', 'branch', 'dataPath', 'sourcePath'])
+        && hasOnlyAllowedFields(g, ['owner', 'repo', 'branch', 'dataPath', 'sourcePath'])
+        && isNonEmptyBoundedString(g.owner, 100)
+        && isNonEmptyBoundedString(g.repo, 100)
+        && isNonEmptyBoundedString(g.branch, 100)
+        && isNonEmptyBoundedString(g.dataPath, 200)
+        && isNonEmptyBoundedString(g.sourcePath, 200);
+    }
+
+    function isValidSiteSettings(s) {
+      return hasRequiredFields(s, [
+          'dealerName', 'dealerSubtitle', 'heroTitle', 'heroDescription',
+          'heroImage', 'workshopImage', 'whatsappSales', 'whatsappService',
+          'phoneDisplay', 'email', 'operatingHours', 'headquartersAddress',
+          'contentVersion', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(s, [
+          'dealerName', 'dealerSubtitle', 'heroTitle', 'heroDescription',
+          'heroImage', 'heroPortraitImage', 'workshopImage', 'buildingImage',
+          'yacsCode', 'dealerStoryTitle', 'dealerStoryBody', 'foundedYear',
+          'dealerHistory', 'vision', 'mission', 'googleReviewsUrl',
+          'fleetContact', 'githubRepo', 'whatsappSales', 'whatsappService',
+          'phoneDisplay', 'email', 'operatingHours', 'headquartersAddress',
+          'contentVersion', 'updatedAt'
+        ])
+        && isNonEmptyBoundedString(s.dealerName, 140)
+        && isBoundedString(s.dealerSubtitle, 200)
+        && isNonEmptyBoundedString(s.heroTitle, 220)
+        && isBoundedString(s.heroDescription, 1200)
+        && isValidAssetUrl(s.heroImage)
+        && isOptionalAssetUrl(s, 'heroPortraitImage')
+        && isValidAssetUrl(s.workshopImage)
+        && isOptionalAssetUrl(s, 'buildingImage')
+        && isOptionalBoundedString(s, 'yacsCode', 60)
+        && isOptionalBoundedString(s, 'dealerStoryTitle', 220)
+        && isOptionalBoundedString(s, 'dealerStoryBody', 5000)
+        && isOptionalBoundedString(s, 'foundedYear', 20)
+        && isOptionalBoundedString(s, 'dealerHistory', 8000)
+        && isOptionalBoundedString(s, 'vision', 2000)
+        && isOptionalBoundedString(s, 'mission', 4000)
+        && isOptionalHttpsUrl(s, 'googleReviewsUrl')
+        && isBoundedString(s.whatsappSales, 30)
+        && isBoundedString(s.whatsappService, 30)
+        && isBoundedString(s.phoneDisplay, 60)
+        && (s.email == '' || isValidEmail(s.email))
+        && isBoundedString(s.operatingHours, 200)
+        && isBoundedString(s.headquartersAddress, 400)
+        && (!('fleetContact' in s) || isValidFleetContact(s.fleetContact))
+        && (!('githubRepo' in s) || isValidGithubRepo(s.githubRepo))
+        && s.contentVersion is number && s.contentVersion >= 0
+        && hasValidServerTimestamp(s);
+    }
+
+    function isValidMotorcycle(id, d) {
+      return hasRequiredFields(d, [
+          'id', 'slug', 'name', 'category', 'tagline', 'otrPrice', 'minDp',
+          'featured', 'image', 'engineCc', 'power', 'torque', 'transmission',
+          'fuelCapacity', 'weight', 'highlights', 'variants', 'colors',
+          'sortOrder', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(d, [
+          'id', 'slug', 'name', 'category', 'tagline', 'otrPrice', 'minDp',
+          'featured', 'badge', 'priceLabel', 'image', 'officialUrl',
+          'engineCc', 'power', 'torque', 'transmission', 'fuelCapacity',
+          'weight', 'highlights', 'variants', 'colors', 'sortOrder', 'updatedAt'
+        ])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.slug, 80)
+        && isNonEmptyBoundedString(d.name, 120)
+        && d.category in ['MAXi', 'Classy', 'Matic', 'Sport', 'Off-Road', 'Moped']
+        && isBoundedString(d.tagline, 600)
+        && d.otrPrice is number && d.otrPrice >= 0 && d.otrPrice <= 2000000000
+        && d.minDp is number && d.minDp >= 0 && d.minDp <= 2000000000
+        && d.featured is bool
+        && isOptionalBoundedString(d, 'badge', 60)
+        && isOptionalBoundedString(d, 'priceLabel', 60)
+        && isValidAssetUrl(d.image)
+        && isOptionalHttpsUrl(d, 'officialUrl')
+        && isBoundedString(d.engineCc, 60)
+        && isBoundedString(d.power, 100)
+        && isBoundedString(d.torque, 100)
+        && isBoundedString(d.transmission, 80)
+        && isBoundedString(d.fuelCapacity, 60)
+        && isBoundedString(d.weight, 60)
+        && d.highlights is list && d.highlights.size() <= 20
+        && d.variants is list && d.variants.size() >= 1 && d.variants.size() <= 20
+        && d.colors is list && d.colors.size() <= 25
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidPromotion(id, d) {
+      return hasRequiredFields(d, [
+          'id', 'title', 'subtitle', 'badge', 'discountLabel', 'promoCode',
+          'validUntil', 'terms', 'linkedSlug', 'sortOrder', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(d, [
+          'id', 'title', 'subtitle', 'badge', 'discountLabel', 'promoCode',
+          'validUntil', 'validUntilIso', 'terms', 'linkedSlug', 'sortOrder', 'updatedAt'
+        ])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.title, 160)
+        && isBoundedString(d.subtitle, 500)
+        && isBoundedString(d.badge, 60)
+        && isBoundedString(d.discountLabel, 80)
+        && isBoundedString(d.promoCode, 40)
+        && isBoundedString(d.validUntil, 80)
+        && isOptionalBoundedString(d, 'validUntilIso', 20)
+        && isBoundedString(d.terms, 1000)
+        && isBoundedString(d.linkedSlug, 80)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidBranch(id, d) {
+      return hasRequiredFields(d, [
+          'id', 'name', 'role', 'address', 'district', 'phone',
+          'hours', 'services', 'mapsQuery', 'sortOrder', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(d, [
+          'id', 'name', 'role', 'address', 'district', 'phone', 'whatsapp',
+          'hours', 'services', 'mapsQuery', 'mapNode', 'sortOrder', 'updatedAt'
+        ])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.name, 140)
+        && isBoundedString(d.role, 80)
+        && isBoundedString(d.address, 320)
+        && isBoundedString(d.district, 80)
+        && isBoundedString(d.phone, 40)
+        && isOptionalBoundedString(d, 'whatsapp', 30)
+        && isBoundedString(d.hours, 160)
+        && d.services is list && d.services.size() <= 15
+        && isBoundedString(d.mapsQuery, 320)
+        && (!('mapNode' in d) || (d.mapNode is map && hasRequiredFields(d.mapNode, ['x', 'y']) && hasOnlyAllowedFields(d.mapNode, ['x', 'y']) && d.mapNode.x is number && d.mapNode.y is number && d.mapNode.x >= 0 && d.mapNode.x <= 1000 && d.mapNode.y >= 0 && d.mapNode.y <= 1000))
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidReview(id, d) {
+      return hasRequiredFields(d, [
+          'id', 'authorName', 'district', 'motorcycleModel', 'rating',
+          'comment', 'verified', 'dateLabel', 'sortOrder', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(d, [
+          'id', 'authorName', 'district', 'motorcycleModel', 'rating',
+          'comment', 'verified', 'dateLabel', 'sortOrder', 'updatedAt'
+        ])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.authorName, 100)
+        && isBoundedString(d.district, 80)
+        && isBoundedString(d.motorcycleModel, 120)
+        && d.rating is number && d.rating >= 1 && d.rating <= 5
+        && isBoundedString(d.comment, 1200)
+        && d.verified is bool
+        && isBoundedString(d.dateLabel, 60)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidTeamMember(id, d) {
+      return hasRequiredFields(d, ['id', 'name', 'role', 'bio', 'image', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'name', 'role', 'bio', 'image', 'whatsapp', 'branchNote', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isBoundedString(d.name, 120)
+        && isNonEmptyBoundedString(d.role, 100)
+        && isBoundedString(d.bio, 600)
+        && isValidAssetUrl(d.image)
+        && isOptionalBoundedString(d, 'whatsapp', 30)
+        && isOptionalBoundedString(d, 'branchNote', 120)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidGalleryItem(id, d) {
+      return hasRequiredFields(d, ['id', 'title', 'caption', 'category', 'image', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'title', 'caption', 'category', 'image', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.title, 140)
+        && isBoundedString(d.caption, 400)
+        && d.category in ['Showroom', 'Ruang Tunggu', 'Bengkel & Spare Part', 'Layanan Counter']
+        && isValidAssetUrl(d.image)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidHeritageItem(id, d) {
+      return hasRequiredFields(d, ['id', 'year', 'title', 'subtitle', 'description', 'image', 'alt', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'year', 'title', 'subtitle', 'description', 'image', 'alt', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isBoundedString(d.year, 20)
+        && isNonEmptyBoundedString(d.title, 160)
+        && isBoundedString(d.subtitle, 240)
+        && isBoundedString(d.description, 1200)
+        && isValidAssetUrl(d.image)
+        && isBoundedString(d.alt, 240)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidSparePart(id, d) {
+      return hasRequiredFields(d, ['id', 'category', 'name', 'compatibility', 'note', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'category', 'name', 'compatibility', 'note', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && d.category in ['Oli Yamalube', 'Fast Moving', 'CVT & Transmisi', 'Rem & Rantai', 'Ban & Aki', 'Aksesoris Resmi']
+        && isNonEmptyBoundedString(d.name, 160)
+        && isBoundedString(d.compatibility, 240)
+        && isBoundedString(d.note, 400)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidServiceOption(id, d) {
+      return hasRequiredFields(d, ['id', 'kind', 'label', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'kind', 'label', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && d.kind in ['type', 'slot']
+        && isNonEmptyBoundedString(d.label, 140)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidDealerStat(id, d) {
+      return hasRequiredFields(d, ['id', 'kind', 'value', 'label', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'kind', 'value', 'label', 'source', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && d.kind in ['stats', 'verifiedStats']
+        && isNonEmptyBoundedString(d.value, 60)
+        && isNonEmptyBoundedString(d.label, 140)
+        && isOptionalBoundedString(d, 'source', 200)
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidLeasingPartner(id, d) {
+      return hasRequiredFields(d, ['id', 'name', 'flatRateMonthly', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'name', 'flatRateMonthly', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.name, 100)
+        && d.flatRateMonthly is number && d.flatRateMonthly >= 0 && d.flatRateMonthly <= 1
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidCertification(id, d) {
+      return hasRequiredFields(d, ['id', 'title', 'sortOrder', 'updatedAt'])
+        && hasOnlyAllowedFields(d, ['id', 'title', 'code', 'issuer', 'year', 'image', 'sortOrder', 'updatedAt'])
+        && d.id == id && isNonEmptyBoundedString(d.id, 80)
+        && isNonEmptyBoundedString(d.title, 160)
+        && isOptionalBoundedString(d, 'code', 60)
+        && isOptionalBoundedString(d, 'issuer', 140)
+        && isOptionalBoundedString(d, 'year', 20)
+        && isOptionalAssetUrl(d, 'image')
+        && d.sortOrder is number && d.sortOrder >= 0 && d.sortOrder <= 10000
+        && hasValidServerTimestamp(d);
+    }
+
+    function isValidAdminAudit(data) {
+      return hasRequiredFields(data, ['sectionId', 'summary', 'updatedAt', 'updatedByUid', 'updatedByEmail'])
+        && hasOnlyAllowedFields(data, ['sectionId', 'summary', 'updatedAt', 'updatedByUid', 'updatedByEmail'])
+        && data.sectionId in [
+          'settings', 'serviceConfig', 'motorcycles', 'promotions', 'branches',
+          'reviews', 'team', 'gallery', 'heritage', 'spareParts', 'stats',
+          'leasing', 'certifications', 'all'
+        ]
+        && isNonEmptyBoundedString(data.summary, 240)
+        && hasValidServerTimestamp(data)
+        && data.updatedByUid is string
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByUid.size() <= 128
+        && isValidEmail(data.updatedByEmail)
+        && data.updatedByEmail == request.auth.token.email;
+    }
+
+    match /site_settings/{docId} {
+      allow get: if docId == 'main';
+      allow list: if false;
+      allow create, update: if isAdmin() && docId == 'main' && isValidSiteSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /motorcycles/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidMotorcycle(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /promotions/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidPromotion(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /branches/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidBranch(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidReview(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /team/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidTeamMember(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /gallery/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidGalleryItem(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /heritage/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidHeritageItem(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /spare_parts/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidSparePart(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /service_options/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidServiceOption(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /dealer_stats/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidDealerStat(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /leasing_partners/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidLeasingPartner(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /certifications/{id} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidCertification(id, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /admin_audit/{entryId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidAdminAudit(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

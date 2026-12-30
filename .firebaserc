@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "prime-xenops-lc43l",
+    "production": "prime-xenops-lc43l"
+  }
+}

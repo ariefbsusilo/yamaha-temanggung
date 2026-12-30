@@ -1,42 +1,49 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, generateRefCode } from '../lib/dataStore';
-import type { Branch, DealerSettings, Motorcycle, SavedInquiry } from '../types';
+import {
+  DEFAULT_SERVICE_CONFIG,
+  type Branch,
+  type DealerSettings,
+  type Motorcycle,
+  type SavedInquiry,
+  type ServiceConfig,
+} from '../types';
 
 interface ServiceSectionProps {
   settings: DealerSettings;
   branches: Branch[];
   motorcycles: Motorcycle[];
+  serviceConfig?: ServiceConfig;
   hideHeader?: boolean;
   onSaveInquiry: (inquiry: SavedInquiry) => void;
 }
-
-const SERVICE_TYPES = [
-  'Servis Berkala / KSG',
-  'Klaim Garansi Resmi (YACS 09059)',
-  'Ganti Oli Yamalube & CVT',
-  'SKY — Service Kunjung Yamaha (Home Service)',
-  'Cek Kelistrikan & Injeksi',
-  'Suku Cadang & Aksesoris Asli',
-];
-
-const TIME_SLOTS = ['08.30 WIB', '10.00 WIB', '11.30 WIB', '13.30 WIB', '15.00 WIB'];
 
 export default function ServiceSection({
   settings,
   branches,
   motorcycles,
+  serviceConfig,
   hideHeader,
   onSaveInquiry,
 }: ServiceSectionProps) {
+  const serviceTypes =
+    serviceConfig?.serviceTypes && serviceConfig.serviceTypes.length > 0
+      ? serviceConfig.serviceTypes
+      : DEFAULT_SERVICE_CONFIG.serviceTypes;
+  const timeSlots =
+    serviceConfig?.timeSlots && serviceConfig.timeSlots.length > 0
+      ? serviceConfig.timeSlots
+      : DEFAULT_SERVICE_CONFIG.timeSlots;
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [serviceType, setServiceType] = useState(SERVICE_TYPES[0]);
+  const [serviceType, setServiceType] = useState(serviceTypes[0] || '');
   const [branchName, setBranchName] = useState(branches[0]?.name || 'Yamaha Sudirman Motor');
   const [modelName, setModelName] = useState(motorcycles[0]?.name || 'NMAX "TURBO"');
   const [plateNumber, setPlateNumber] = useState('');
   const [preferredDate, setPreferredDate] = useState('');
-  const [timeSlot, setTimeSlot] = useState(TIME_SLOTS[1]);
+  const [timeSlot, setTimeSlot] = useState(timeSlots[1] || timeSlots[0] || '');
   const [skyAddress, setSkyAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<{
@@ -184,7 +191,7 @@ export default function ServiceSection({
                   value={serviceType}
                   onChange={(e) => setServiceType(e.target.value)}
                 >
-                  {SERVICE_TYPES.map((st) => (
+                  {serviceTypes.map((st) => (
                     <option key={st} value={st}>
                       {st}
                     </option>
@@ -267,7 +274,7 @@ export default function ServiceSection({
                   value={timeSlot}
                   onChange={(e) => setTimeSlot(e.target.value)}
                 >
-                  {TIME_SLOTS.map((ts) => (
+                  {timeSlots.map((ts) => (
                     <option key={ts} value={ts}>
                       {ts}
                     </option>
