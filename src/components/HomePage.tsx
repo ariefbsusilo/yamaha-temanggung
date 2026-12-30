@@ -7,6 +7,7 @@ import {
   calculateMonthlyInstallment,
   formatRupiah,
   getActivePromotions,
+  getPromoDaysRemaining,
 } from '../lib/dataStore';
 import {
   CATEGORY_OPTIONS,
@@ -64,11 +65,55 @@ export default function HomePage({
   const [selectedCat, setSelectedCat] = useState<'ALL' | MotorcycleCategory>('ALL');
   const [budgetId, setBudgetId] = useState<BudgetRangeId>('all');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [activeColors, setActiveColors] = useState<Record<string, number>>({});
+  const [serviceStoryIdx, setServiceStoryIdx] = useState(0);
 
   const activePromotions = useMemo(
     () => getActivePromotions(promotions),
     [promotions]
   );
+
+  const serviceStories = useMemo(
+    () => [
+      {
+        title: 'Servis berkala & KSG dengan booking jadwal tanpa antre panjang',
+        caption: 'Area servis & pit resmi pusat Temanggung',
+        image: settings.workshopImage || './images/dealer/bengkel-pit.webp',
+        sideImage: './images/dealer/sparepart-yamalube.webp',
+        sideCaption: 'Oli Yamalube & YGP',
+        alt: `Bengkel resmi ${settings.dealerName} Temanggung dengan mekanik berseragam`,
+      },
+      {
+        title: 'Klaim garansi resmi dan pengecekan injeksi di bengkel pusat',
+        caption: settings.yacsCode
+          ? `Counter layanan & klaim garansi ${settings.yacsCode}`
+          : 'Counter layanan bengkel & klaim garansi resmi',
+        image: './images/dealer/counter-servis-yacs.webp',
+        sideImage: './images/dealer/ruang-tunggu-utama.webp',
+        sideCaption: 'Ruang tunggu pelanggan',
+        alt: `Counter servis dan klaim garansi ${settings.dealerName}`,
+      },
+      {
+        title: 'Layanan kunjung SKY ke rumah atau kantor wilayah Temanggung',
+        caption: 'Deretan pit servis siap melayani perawatan harian',
+        image: './images/dealer/bengkel-wide.webp',
+        sideImage: './images/dealer/bengkel-pit.webp',
+        sideCaption: 'Mekanik bersertifikat',
+        alt: `Area pit bengkel resmi ${settings.dealerName}`,
+      },
+      {
+        title: 'Stok fast moving, CVT, kampas rem, ban, aki, dan oli Yamalube asli',
+        caption: 'Rak suku cadang asli Yamaha Genuine Parts & Yamalube',
+        image: './images/dealer/sparepart-yamalube.webp',
+        sideImage: './images/dealer/counter-servis-yacs.webp',
+        sideCaption: 'Layanan suku cadang',
+        alt: 'Rak suku cadang asli Yamaha Genuine Parts dan oli Yamalube',
+      },
+    ],
+    [settings.workshopImage, settings.dealerName, settings.yacsCode]
+  );
+
+  const activeServiceStory = serviceStories[serviceStoryIdx] || serviceStories[0];
 
   const motosWithEst = useMemo(
     () =>
@@ -126,14 +171,16 @@ export default function HomePage({
 
   return (
     <>
-      {/* 1. Hero — concrete Temanggung message + real portrait & studio plinth */}
+      {/* 1. Hero — immersive studio stage + real portrait switcher + model rail */}
       <Hero
         settings={settings}
         motorcycles={motorcycles}
+        defaultLeasing={defaultLeasing}
         onSelectMotorcycle={onSelectMotorcycle}
+        onSimulateCredit={onSimulateCredit}
       />
 
-      {/* 2. Pencari Motor — underline category tabs + open gallery cards */}
+      {/* 2. Pencari Motor — underline category tabs + live color-switching gallery cards */}
       <section id="pencari-motor" className="section landing-band">
         <div className="container">
           <div className="landing-head">
@@ -141,7 +188,7 @@ export default function HomePage({
               <h2 className="section-title">Cari motor sesuai kebutuhan &amp; cicilan</h2>
               <p className="landing-sub">
                 Estimasi cicilan tenor 35 bulan dengan DP minimum melalui{' '}
-                {defaultLeasing.name}.
+                {defaultLeasing.name}. Klik titik warna untuk melihat varian langsung.
               </p>
             </div>
             <div className="finder-head-actions">
@@ -200,6 +247,9 @@ export default function HomePage({
                   </button>
                 ))}
               </div>
+              <span className="finder-result-count tabular">
+                {filteredMotos.length} unit cocok
+              </span>
             </div>
           </div>
 
@@ -218,59 +268,103 @@ export default function HomePage({
               </button>
             </div>
           ) : (
-            <div className="finder-results mobile-snap-row">
-              {displayMotos.map(({ moto, estMonthly }) => (
-                <article key={moto.id} className="finder-gallery-card">
-                  <button
-                    type="button"
-                    className="finder-img-wrap"
-                    onClick={() => onSelectMotorcycle(moto)}
-                    aria-label={`Detail ${moto.name}`}
-                  >
-                    <img
-                      src={moto.image}
-                      alt={`Yamaha ${moto.name}`}
-                      width={360}
-                      height={240}
-                      loading="lazy"
-                    />
-                  </button>
-                  <div className="finder-gallery-body">
-                    <div className="finder-title-line">
-                      <h3>
+            <div
+              key={`${selectedCat}-${budgetId}`}
+              className="finder-results finder-results-anim mobile-snap-row"
+            >
+              {displayMotos.map(({ moto, estMonthly }) => {
+                const miniColors = (moto.colors || []).slice(0, 5);
+                const selectedColorIdx = activeColors[moto.id] ?? 0;
+                const chosenColor = miniColors[selectedColorIdx] || miniColors[0];
+                const cardImg = chosenColor?.image || moto.image;
+
+                return (
+                  <article key={moto.id} className="finder-gallery-card">
+                    <button
+                      type="button"
+                      className="finder-img-wrap finder-img-stage"
+                      onClick={() => onSelectMotorcycle(moto)}
+                      aria-label={`Detail ${moto.name}`}
+                    >
+                      <img
+                        src={cardImg}
+                        alt={`Yamaha ${moto.name}${chosenColor ? ` warna ${chosenColor.name}` : ''}`}
+                        width={360}
+                        height={240}
+                        loading="lazy"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.src !== moto.image) img.src = moto.image;
+                        }}
+                      />
+                      <span className="finder-floor-shadow" aria-hidden="true" />
+                    </button>
+                    <div className="finder-gallery-body">
+                      <div className="finder-title-line">
+                        <h3>
+                          <button
+                            type="button"
+                            className="finder-name-btn"
+                            onClick={() => onSelectMotorcycle(moto)}
+                          >
+                            {moto.name}
+                          </button>
+                        </h3>
+                        <span className="finder-cat-text">{moto.category}</span>
+                      </div>
+
+                      {miniColors.length > 1 && (
+                        <div className="finder-swatches-row">
+                          <div
+                            className="finder-swatches"
+                            role="group"
+                            aria-label={`Pilihan warna ${moto.name}`}
+                          >
+                            {miniColors.map((col, idx) => (
+                              <button
+                                key={`${moto.id}-${col.name}-${idx}`}
+                                type="button"
+                                className={`mini-swatch ${idx === selectedColorIdx ? 'active' : ''}`}
+                                style={{ backgroundColor: col.hex }}
+                                title={col.name}
+                                aria-label={`Warna ${col.name}`}
+                                aria-pressed={idx === selectedColorIdx}
+                                onClick={() =>
+                                  setActiveColors((prev) => ({ ...prev, [moto.id]: idx }))
+                                }
+                              />
+                            ))}
+                          </div>
+                          {chosenColor?.name && (
+                            <span className="finder-swatch-name">{chosenColor.name}</span>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="finder-prices tabular">
+                        <strong>{formatRupiah(estMonthly)}/bln</strong>
+                        <span>OTR {formatRupiah(moto.otrPrice)}</span>
+                      </div>
+                      <div className="finder-actions">
                         <button
                           type="button"
-                          className="finder-name-btn"
+                          className="plain-link-subtle"
                           onClick={() => onSelectMotorcycle(moto)}
                         >
-                          {moto.name}
+                          Spesifikasi
                         </button>
-                      </h3>
-                      <span className="finder-cat-text">{moto.category}</span>
+                        <button
+                          type="button"
+                          className="btn-link-sm"
+                          onClick={() => onSimulateCredit(moto)}
+                        >
+                          Hitung cicilan
+                        </button>
+                      </div>
                     </div>
-                    <div className="finder-prices tabular">
-                      <strong>{formatRupiah(estMonthly)}/bln</strong>
-                      <span>OTR {formatRupiah(moto.otrPrice)}</span>
-                    </div>
-                    <div className="finder-actions">
-                      <button
-                        type="button"
-                        className="plain-link-subtle"
-                        onClick={() => onSelectMotorcycle(moto)}
-                      >
-                        Spesifikasi
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-link-sm"
-                        onClick={() => onSimulateCredit(moto)}
-                      >
-                        Hitung cicilan
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
 
@@ -285,7 +379,7 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 3. Promo aktif — 3-column architectural ledger with one-tap copy code */}
+      {/* 3. Promo aktif — 3-column architectural ledger with honest days-remaining & copy code */}
       {activePromotions.length > 0 && (
         <section id="promo-aktif" className="section section-white landing-band">
           <div className="container">
@@ -304,10 +398,21 @@ export default function HomePage({
             <div className="promo-ledger">
               {activePromotions.map((promo) => {
                 const isCopied = copiedCode === promo.promoCode;
+                const daysLeft = getPromoDaysRemaining(promo);
+                const urgencyLabel =
+                  daysLeft === null
+                    ? null
+                    : daysLeft === 0
+                      ? 'Berakhir hari ini'
+                      : `Sisa ${daysLeft} hari`;
+
                 return (
-                  <article key={promo.id} className="promo-ledger-row promo-ledger-v3">
+                  <article key={promo.id} className="promo-ledger-row promo-ledger-v3 promo-ledger-interactive">
                     <div className="promo-ledger-figure tabular">
                       {promo.discountLabel}
+                      {urgencyLabel && (
+                        <span className="promo-days-left tabular">{urgencyLabel}</span>
+                      )}
                     </div>
                     <div className="promo-ledger-main">
                       <h3>{promo.title}</h3>
@@ -344,29 +449,33 @@ export default function HomePage({
         </section>
       )}
 
-      {/* 4. Servis & spare part — staggered print-magazine real photo pair */}
+      {/* 4. Servis & spare part — interactive real-photo story switcher */}
       <section id="servis-sparepart" className="section landing-band">
         <div className="container service-split-v2 service-split-v3">
           <div className="service-split-photos service-photos-stagger">
-            <figure className="service-main-photo">
+            <figure className="service-main-photo service-photo-portrait">
               <img
-                src={settings.workshopImage}
-                alt={`Bengkel resmi ${settings.dealerName} Temanggung dengan mekanik berseragam`}
+                key={activeServiceStory.image}
+                src={activeServiceStory.image}
+                alt={activeServiceStory.alt}
                 width={640}
-                height={480}
+                height={800}
                 loading="lazy"
+                className="service-swap-img"
               />
-              <figcaption>Area servis &amp; pit resmi pusat</figcaption>
+              <figcaption>{activeServiceStory.caption}</figcaption>
             </figure>
             <figure className="service-side-photo">
               <img
-                src="./images/dealer/sparepart-yamalube.webp"
-                alt="Rak suku cadang asli Yamaha Genuine Parts dan oli Yamalube"
+                key={activeServiceStory.sideImage}
+                src={activeServiceStory.sideImage}
+                alt={activeServiceStory.sideCaption}
                 width={320}
                 height={400}
                 loading="lazy"
+                className="service-swap-img"
               />
-              <figcaption>Oli Yamalube &amp; YGP</figcaption>
+              <figcaption>{activeServiceStory.sideCaption}</figcaption>
             </figure>
           </div>
 
@@ -378,20 +487,35 @@ export default function HomePage({
               {settings.yacsCode ? (
                 <>
                   Terdaftar resmi sebagai <strong>{settings.yacsCode}</strong> (Yamaha
-                  Authorized Claim Shop). Perawatan berkala, klaim garansi, layanan
-                  kunjung SKY, dan suku cadang original di satu tempat.
+                  Authorized Claim Shop). Pilih layanan di bawah untuk melihat foto area
+                  bengkel kami.
                 </>
               ) : (
-                'Perawatan berkala, klaim garansi, layanan kunjung SKY, dan suku cadang original di satu tempat.'
+                'Pilih layanan di bawah untuk melihat foto area bengkel dan suku cadang resmi kami.'
               )}
             </p>
 
-            <ul className="service-ruled-list">
-              <li>Servis berkala / KSG dengan booking jadwal agar tanpa antre panjang</li>
-              <li>Klaim garansi resmi dan pengecekan injeksi di bengkel pusat</li>
-              <li>Layanan kunjung SKY ke rumah atau kantor wilayah Temanggung</li>
-              <li>Stok fast moving, CVT, kampas rem, ban, aki, dan oli Yamalube asli</li>
-            </ul>
+            <div className="service-ruled-list service-story-list" role="tablist" aria-label="Pilih sorotan layanan bengkel">
+              {serviceStories.map((story, idx) => {
+                const isActive = idx === serviceStoryIdx;
+                return (
+                  <button
+                    key={story.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`service-story-row ${isActive ? 'active' : ''}`}
+                    onClick={() => setServiceStoryIdx(idx)}
+                    onMouseEnter={() => setServiceStoryIdx(idx)}
+                  >
+                    <span className="service-story-num tabular">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="service-story-text">{story.title}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="service-split-actions">
               <a href="#/servis" className="btn btn-team">
@@ -483,10 +607,16 @@ export default function HomePage({
             </div>
           )}
 
-          <div className="closing-profile-link">
+          <div className="closing-profile-link closing-dock">
             <a href="#/profil" className="btn btn-outline-light">
               Baca profil lengkap dealer &amp; kenali tim kami
             </a>
+            <nav className="closing-quick-nav" aria-label="Akses cepat halaman">
+              <a href="#/motor">Katalog motor</a>
+              <a href="#/servis">Booking servis</a>
+              <a href="#/sparepart">Spare part</a>
+              <a href="#/kredit">Simulasi kredit</a>
+            </nav>
           </div>
         </div>
       </section>

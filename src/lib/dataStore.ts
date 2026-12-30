@@ -67,6 +67,100 @@ export function getActivePromotions(promotions: Promotion[], now: Date = new Dat
   return promotions.filter((p) => isPromoActive(p, now));
 }
 
+function getWibClock(now: Date = new Date()): {
+  year: number;
+  month: number;
+  day: number;
+  weekday: number;
+  minutes: number;
+} {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(now);
+  const map: Record<string, string> = {};
+  for (const part of parts) {
+    map[part.type] = part.value;
+  }
+  const dayMap: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+  };
+  const hour = Number(map.hour) % 24;
+  return {
+    year: Number(map.year),
+    month: Number(map.month),
+    day: Number(map.day),
+    weekday: dayMap[map.weekday] ?? 0,
+    minutes: hour * 60 + Number(map.minute),
+  };
+}
+
+export function getPromoDaysRemaining(promo: Promotion, now: Date = new Date()): number | null {
+  const expiry = parsePromoExpiry(promo);
+  if (!expiry) return null;
+  const wib = getWibClock(now);
+  const todayUtc = Date.UTC(wib.year, wib.month - 1, wib.day);
+  const expiryUtc = Date.UTC(expiry.getFullYear(), expiry.getMonth(), expiry.getDate());
+  const diffDays = Math.round((expiryUtc - todayUtc) / 86_400_000);
+  if (diffDays < 0 || diffDays > 30) return null;
+  return diffDays;
+}
+
+const ID_DAYS: Record<string, number> = {
+  minggu: 0,
+  senin: 1,
+  selasa: 2,
+  rabu: 3,
+  kamis: 4,
+  jumat: 5,
+  sabtu: 6,
+};
+
+export function getBranchOpenStatus(
+  hoursText: string,
+  now: Date = new Date()
+): { isOpen: boolean; label: string } | null {
+  const normalized = (hoursText || '').toLowerCase().replace(/[—–]/g, '-');
+  const dayMatch = normalized.match(
+    /(minggu|senin|selasa|rabu|kamis|jumat|sabtu)\s*-\s*(minggu|senin|selasa|rabu|kamis|jumat|sabtu)/
+  );
+  const timeMatch = normalized.match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
+  if (!dayMatch || !timeMatch) return null;
+
+  const startDay = ID_DAYS[dayMatch[1]];
+  const endDay = ID_DAYS[dayMatch[2]];
+  const openMin = Number(timeMatch[1]) * 60 + Number(timeMatch[2]);
+  const closeMin = Number(timeMatch[3]) * 60 + Number(timeMatch[4]);
+  const openStr = `${timeMatch[1].padStart(2, '0')}.${timeMatch[2]}`;
+  const closeStr = `${timeMatch[3].padStart(2, '0')}.${timeMatch[4]}`;
+
+  const wib = getWibClock(now);
+  const isOpenDay =
+    startDay <= endDay
+      ? wib.weekday >= startDay && wib.weekday <= endDay
+      : wib.weekday >= startDay || wib.weekday <= endDay;
+
+  if (isOpenDay && wib.minutes >= openMin && wib.minutes < closeMin) {
+    return { isOpen: true, label: `Buka sekarang · s/d ${closeStr} WIB` };
+  }
+  if (isOpenDay && wib.minutes < openMin) {
+    return { isOpen: false, label: `Tutup · buka ${openStr} WIB` };
+  }
+  return { isOpen: false, label: `Sedang tutup · buka ${openStr} WIB` };
+}
+
 export function calculateMonthlyInstallment(
   otrPrice: number,
   dpAmount: number,

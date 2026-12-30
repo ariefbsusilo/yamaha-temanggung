@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { buildWhatsAppUrl } from '../lib/dataStore';
+import { buildWhatsAppUrl, getBranchOpenStatus } from '../lib/dataStore';
 import type { Branch, DealerSettings } from '../types';
 
 interface BranchRouteMapProps {
@@ -44,6 +44,7 @@ export default function BranchRouteMap({
     activeBranch.mapsQuery
   )}`;
   const telHref = `tel:${activeBranch.phone.replace(/[^\d+]/g, '')}`;
+  const openStatus = getBranchOpenStatus(activeBranch.hours);
 
   const positioned = branches.map((branch, idx) => {
     const preset = DEFAULT_COORDS[branch.id] || FALLBACK_COORDS[idx % FALLBACK_COORDS.length];
@@ -272,7 +273,8 @@ export default function BranchRouteMap({
                     fill="none"
                     stroke={node.isHq ? '#c8102e' : '#1d3fa6'}
                     strokeWidth="1.5"
-                    opacity={isSelected ? 0.5 : 0}
+                    opacity={isSelected ? 0.55 : 0}
+                    className={isSelected ? 'map-node-pulse' : undefined}
                   />
                   <circle
                     cx="0"
@@ -310,9 +312,17 @@ export default function BranchRouteMap({
         </div>
 
         {/* Crisp white architectural branch detail panel */}
-        <aside className="route-map-panel route-map-panel-v3" aria-live="polite">
+        <aside key={activeBranch.id} className="route-map-panel route-map-panel-v3 route-panel-swap" aria-live="polite">
           <div className="route-panel-head">
-            <span className="route-panel-role">{activeBranch.role}</span>
+            <div className="route-panel-meta-top">
+              <span className="route-panel-role">{activeBranch.role}</span>
+              {openStatus && (
+                <span className={`branch-live-status ${openStatus.isOpen ? 'is-open' : 'is-closed'}`}>
+                  <span className="status-dot" aria-hidden="true" />
+                  {openStatus.label}
+                </span>
+              )}
+            </div>
             <h3>{activeBranch.name}</h3>
           </div>
 

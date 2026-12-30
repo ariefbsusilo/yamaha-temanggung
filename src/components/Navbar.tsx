@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Heart, Menu, Search, Settings, X } from 'lucide-react';
 import type { DealerSettings } from '../types';
 
@@ -54,7 +54,41 @@ export default function Navbar({
   onOpenTestRide,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLSpanElement | null>(null);
   const totalSaved = favoritesCount + inquiriesCount;
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const scrollTop = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (!reduced && activeRoute === 'home') {
+        const shift = Math.min(28, scrollTop * 0.06);
+        document.documentElement.style.setProperty('--hero-shift', `${shift.toFixed(1)}px`);
+      } else {
+        document.documentElement.style.setProperty('--hero-shift', '0px');
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [activeRoute]);
 
   return (
     <header className="navbar">
@@ -162,6 +196,7 @@ export default function Navbar({
           Jadwalkan Test Ride
         </button>
       </div>
+      <span ref={progressRef} className="nav-scroll-progress" aria-hidden="true" />
     </header>
   );
 }

@@ -7583,3 +7583,759 @@ a {
   }
 }
 
+/* =========================================================
+   V5 IMMERSIVE & MINIMALIST BERANDA
+   Seamless studio cyclorama, real photo switcher, live color
+   swatches on finder cards, honest WIB branch status, GPU
+   scroll hairline, strict prefers-reduced-motion compliance.
+   ========================================================= */
+
+:root {
+  --hero-shift: 0px;
+}
+
+/* Ultra-thin GPU scroll reading hairline inside frosted navbar */
+.nav-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Hero — Seamless obsidian drafting stage + cyclorama unit plinth */
+.hero-immersive {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 28px;
+  background: #0e1013;
+}
+
+.hero-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, #000 30%, transparent 100%);
+}
+
+.hero-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-immersive-grid {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 36px;
+}
+
+.hero-parallax-copy {
+  transform: translate3d(0, calc(var(--hero-shift, 0px) * -0.45), 0);
+  will-change: transform;
+  padding-top: 10px;
+}
+
+.hero-loc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-right: 8px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+.hero-immersive-title {
+  font-variation-settings: 'wdth' 116;
+  font-weight: 700;
+  font-size: clamp(32px, 3.85vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.hero-immersive-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 14px;
+  min-width: 0;
+  align-items: stretch;
+}
+
+/* 3-scene real dealer portrait frame */
+.hero-scene-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 390px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  background: #171a1f;
+  transform: translate3d(0, calc(var(--hero-shift, 0px) * 0.25), 0);
+}
+
+.hero-scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  animation: heroMediaFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-scene-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px 12px 12px;
+  background: linear-gradient(to top, rgba(14, 16, 19, 0.92) 0%, rgba(14, 16, 19, 0.56) 62%, transparent 100%);
+  color: #f7f8fa;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.hero-scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-scene-dot {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(14, 16, 19, 0.45);
+  color: rgba(247, 248, 250, 0.86);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.hero-scene-dot:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.hero-scene-dot.active {
+  background: #f7f8fa;
+  border-color: #f7f8fa;
+  color: #0e1013;
+}
+
+/* Live automotive cyclorama studio stage */
+.hero-cyclorama-card {
+  --unit-tint: #d8dde5;
+  --px: 0px;
+  --py: 0px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 0;
+  overflow: hidden;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.36);
+  min-width: 0;
+}
+
+.hero-cyclorama-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 10px;
+  background: radial-gradient(
+    circle at 52% 48%,
+    #ffffff 18%,
+    color-mix(in srgb, var(--unit-tint) 11%, #eef1f5) 100%
+  );
+  flex: 1;
+  min-height: 260px;
+  transition: background 0.45s ease;
+}
+
+.hero-stage-bike-btn {
+  padding: 12px 6px 10px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.hero-stage-bike-img {
+  max-height: 235px;
+  width: 100%;
+  object-fit: contain;
+  transform: translate3d(var(--px), var(--py), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: heroBikeEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-cyclorama-card:hover .hero-stage-bike-img {
+  transform: translate3d(var(--px), var(--py), 0) scale(1.028);
+}
+
+.hero-stage-shadow {
+  width: 66%;
+  height: 14px;
+  margin-top: -12px;
+  background: radial-gradient(ellipse at center, rgba(14, 16, 19, 0.22) 0%, rgba(14, 16, 19, 0) 74%);
+  transform: translate3d(calc(var(--px) * -0.4), 0, 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stage-meta {
+  padding: 14px 18px 16px;
+  background: #ffffff;
+  border-top: 1px solid rgba(14, 16, 19, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-stage-meta .hero-v2-unit-info {
+  padding-top: 0;
+  border-top: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-stage-installment {
+  color: var(--team-blue);
+  font-weight: 600;
+}
+
+.hero-stage-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hero-stage-sim-btn {
+  appearance: none;
+  border: 1px solid rgba(14, 16, 19, 0.16);
+  background: transparent;
+  color: var(--ink-primary);
+  border-radius: 4px;
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.hero-stage-sim-btn:hover {
+  border-color: var(--obsidian);
+  background: var(--obsidian);
+  color: #f7f8fa;
+}
+
+/* Full-width bottom 4-model interactive selector rail */
+.hero-model-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 4px;
+}
+
+.hero-rail-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 0 8px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hero-rail-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.hero-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: heroRailProgress linear forwards;
+}
+
+.hero-rail-fill.is-static {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.hero-rail-num {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(185, 190, 196, 0.72);
+  transition: color 0.18s ease;
+}
+
+.hero-rail-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 108;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(247, 248, 250, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.hero-rail-meta {
+  font-size: 12px;
+  color: rgba(185, 190, 196, 0.74);
+}
+
+.hero-rail-item:hover .hero-rail-name,
+.hero-rail-item.active .hero-rail-name {
+  color: #f7f8fa;
+}
+
+.hero-rail-item.active .hero-rail-num {
+  color: #f7f8fa;
+}
+
+/* Finder — live count, floor shadow, smooth swap, mini color swatches */
+.finder-result-count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.finder-results-anim {
+  animation: panelSwapFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.finder-img-stage {
+  position: relative;
+  flex-direction: column;
+  padding: 16px 20px 14px;
+}
+
+.finder-img-stage img {
+  position: relative;
+  z-index: 1;
+}
+
+.finder-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 62%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(14, 16, 19, 0.13) 0%, rgba(14, 16, 19, 0) 75%);
+  pointer-events: none;
+}
+
+.finder-swatches-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.finder-swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 16, 19, 0.22);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mini-swatch:hover {
+  transform: scale(1.15);
+}
+
+.mini-swatch.active {
+  box-shadow: 0 0 0 2px #f7f8fa, 0 0 0 3.5px var(--obsidian);
+}
+
+.finder-swatch-name {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Promo ledger — honest countdown & crisp crimson hover edge */
+.promo-ledger-interactive {
+  padding-left: 14px;
+  margin-left: -14px;
+  transition: box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.promo-ledger-interactive:hover {
+  box-shadow: inset 2.5px 0 0 var(--brand);
+  background: rgba(247, 248, 250, 0.72);
+}
+
+.promo-days-left {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Interactive Servis & Spare Part photo story switcher */
+.service-photo-portrait img {
+  aspect-ratio: 4 / 5;
+  object-position: center 35%;
+}
+
+.service-swap-img {
+  animation: heroMediaFade 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.service-story-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-story-row {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid rgba(14, 16, 19, 0.1);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: 13px 12px 13px 10px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  line-height: 1.48;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.service-story-row:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.service-story-row.active {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background: #ffffff;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.service-story-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.service-story-row.active .service-story-num {
+  color: var(--brand);
+}
+
+/* BranchRouteMap — live WIB open/closed pill & gentle marker pulse */
+.route-panel-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.route-panel-meta-top .route-panel-role {
+  margin-bottom: 0;
+}
+
+.branch-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.branch-live-status.is-open {
+  background: #eaf6ef;
+  color: #13653f;
+}
+
+.branch-live-status.is-closed {
+  background: #eef0f3;
+  color: #4b525c;
+}
+
+.branch-live-status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.route-panel-swap {
+  animation: panelSwapFade 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.map-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapRingPulse 2.4s ease-out infinite;
+}
+
+/* Closing dark band quick-nav dock */
+.closing-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.closing-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.closing-quick-nav a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--obsidian-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(185, 190, 196, 0.35);
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.closing-quick-nav a:hover {
+  color: #f7f8fa;
+  text-decoration-color: #f7f8fa;
+}
+
+@keyframes heroRailProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroBikeEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 4px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1);
+  }
+}
+
+@keyframes heroMediaFade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes panelSwapFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mapRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+/* Responsive V5 Overrides */
+@media (max-width: 1080px) {
+  .hero-immersive-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-parallax-copy {
+    transform: none;
+    padding-top: 0;
+  }
+
+  .hero-scene-frame {
+    transform: none;
+    min-height: 320px;
+  }
+
+  .hero-model-rail {
+    gap: 12px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .finder-result-count {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .promo-ledger-interactive {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .promo-ledger-interactive:hover {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .hero-model-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    margin: 22px -16px 0;
+    padding: 4px 16px 4px;
+  }
+
+  .hero-model-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-rail-item {
+    flex: 0 0 148px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-immersive {
+    padding: 24px 0 24px;
+  }
+
+  .hero-immersive-title {
+    font-size: clamp(28px, 7.6vw, 36px);
+  }
+
+  .hero-immersive-visuals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .hero-scene-frame {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-stage-bike-img {
+    max-height: 195px;
+  }
+
+  .hero-stage-meta .hero-v2-unit-info {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .service-photo-portrait img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .closing-dock {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax-copy,
+  .hero-scene-frame,
+  .hero-stage-bike-img,
+  .hero-stage-shadow {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-scene-img,
+  .service-swap-img,
+  .finder-results-anim,
+  .route-panel-swap,
+  .map-node-pulse,
+  .hero-rail-fill {
+    animation: none !important;
+  }
+
+  .hero-rail-fill {
+    transform: scaleX(1) !important;
+  }
+}
+
+
