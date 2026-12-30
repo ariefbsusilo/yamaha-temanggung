@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import HomePage from './components/HomePage';
 import MobileBottomNav from './components/MobileBottomNav';
 import Navbar, { type NavRouteId } from './components/Navbar';
+import Toast, { type ToastNotice } from './components/Toast';
 import type { KreditTab } from './components/KreditPromoPage';
 import type { ProfileSectionId } from './components/ProfilePage';
 import {
@@ -26,9 +27,11 @@ const AdminPage = lazy(() => import('./components/AdminPage'));
 const CatalogSection = lazy(() => import('./components/CatalogSection'));
 const CompareModal = lazy(() => import('./components/CompareModal'));
 const KreditPromoPage = lazy(() => import('./components/KreditPromoPage'));
+const MotorMatcherModal = lazy(() => import('./components/MotorMatcherModal'));
 const MotorcycleModal = lazy(() => import('./components/MotorcycleModal'));
 const ProfilePage = lazy(() => import('./components/ProfilePage'));
 const SavedModal = lazy(() => import('./components/SavedModal'));
+const SearchPalette = lazy(() => import('./components/SearchPalette'));
 const ServiceSection = lazy(() => import('./components/ServiceSection'));
 const SparePartPage = lazy(() => import('./components/SparePartPage'));
 const TestRideModal = lazy(() => import('./components/TestRideModal'));
@@ -154,6 +157,9 @@ export default function App() {
   const [selectedMoto, setSelectedMoto] = useState<Motorcycle | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [matcherOpen, setMatcherOpen] = useState(false);
+  const [toast, setToast] = useState<ToastNotice | null>(null);
   const [testRideMoto, setTestRideMoto] = useState<Motorcycle | null | undefined>(
     undefined
   );
@@ -164,13 +170,53 @@ export default function App() {
   );
   const [creditPromoCode, setCreditPromoCode] = useState<string | undefined>(undefined);
 
+  function showToast(message: string, actionLabel?: string, onAction?: () => void) {
+    const id = Date.now();
+    setToast({ id, message, actionLabel, onAction });
+    window.setTimeout(() => {
+      setToast((curr) => (curr && curr.id === id ? null : curr));
+    }, 3200);
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === '/' && !isTyping && route.page !== 'admin') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [route.page]);
+
   useEffect(() => {
     const onHashChange = () => {
       const next = parseRoute(window.location.hash);
-      setRoute(next);
-      // Scroll to top when switching top-level pages; ProfilePage scrolls internally to section
-      if (next.page !== 'profil' || !next.section || next.section === 'tentang') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+      const doc = document as Document & {
+        startViewTransition?: (cb: () => void) => void;
+      };
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const applyRoute = () => {
+        setRoute(next);
+        if (next.page !== 'profil' || !next.section || next.section === 'tentang') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      };
+      if (doc.startViewTransition && !prefersReduced) {
+        doc.startViewTransition(applyRoute);
+      } else {
+        applyRoute();
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -236,20 +282,34 @@ export default function App() {
   );
 
   function handleToggleFavorite(id: string) {
+    const motoName = data?.motorcycles.find((m) => m.id === id)?.name || 'Unit';
     setFavorites((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : [...prev, id];
+      const removing = prev.includes(id);
+      const next = removing ? prev.filter((x) => x !== id) : [...prev, id];
       saveFavorites(next);
+      showToast(
+        removing ? `${motoName} dihapus dari favorit` : `${motoName} disimpan ke favorit`,
+        removing ? undefined : 'Lihat',
+        removing ? undefined : () => setSavedOpen(true)
+      );
       return next;
     });
   }
 
   function handleToggleCompare(id: string) {
+    const motoName = data?.motorcycles.find((m) => m.id === id)?.name || 'Unit';
     setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= 3) return [...prev.slice(1), id];
-      return [...prev, id];
+      if (prev.includes(id)) {
+        showToast(`${motoName} dikeluarkan dari perbandingan`);
+        return prev.filter((x) => x !== id);
+      }
+      const next = prev.length >= 3 ? [...prev.slice(1), id] : [...prev, id];
+      showToast(
+        `${motoName} siap dibandingkan (${next.length}/3)`,
+        'Bandingkan',
+        () => setCompareOpen(true)
+      );
+      return next;
     });
   }
 
@@ -372,6 +432,7 @@ export default function App() {
         activeRoute={activeNavRoute}
         favoritesCount={favorites.length}
         inquiriesCount={inquiries.length}
+        onOpenSearch={() => setSearchOpen(true)}
         onOpenFavorites={() => setSavedOpen(true)}
         onOpenTestRide={() => setTestRideMoto(null)}
       />
@@ -389,6 +450,8 @@ export default function App() {
               onSelectMotorcycle={setSelectedMoto}
               onUsePromo={handleUsePromo}
               onSimulateCredit={handleSimulateCredit}
+              onOpenMatcher={() => setMatcherOpen(true)}
+              onNotify={(msg) => showToast(msg)}
             />
           )}
 
@@ -567,7 +630,34 @@ export default function App() {
             onClearInquiries={handleClearInquiries}
           />
         )}
+
+        {searchOpen && (
+          <SearchPalette
+            motorcycles={data.motorcycles}
+            branches={data.branches}
+            promotions={data.promotions}
+            defaultLeasing={defaultLeasing}
+            onClose={() => setSearchOpen(false)}
+            onSelectMotorcycle={setSelectedMoto}
+            onUsePromo={handleUsePromo}
+            onOpenTestRide={() => setTestRideMoto(null)}
+            onNavigate={navigateTo}
+          />
+        )}
+
+        {matcherOpen && (
+          <MotorMatcherModal
+            motorcycles={data.motorcycles}
+            settings={data.settings}
+            defaultLeasing={defaultLeasing}
+            onClose={() => setMatcherOpen(false)}
+            onSelectMotorcycle={setSelectedMoto}
+            onSimulateCredit={handleSimulateCredit}
+          />
+        )}
       </Suspense>
+
+      <Toast notice={toast} onDismiss={() => setToast(null)} />
     </>
   );
 }

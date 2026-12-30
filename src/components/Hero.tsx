@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, formatRupiah } from '../lib/dataStore';
 import type { DealerSettings, Motorcycle } from '../types';
@@ -25,6 +25,7 @@ export default function Hero({
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [colorIdx, setColorIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   const activeMoto = spotlight[activeIdx] || spotlight[0];
   const heroColors = useMemo(
@@ -50,6 +51,20 @@ export default function Hero({
 
   function goNext() {
     setActiveIdx((prev) => (prev + 1) % spotlight.length);
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 42) return;
+    if (delta < 0) goNext();
+    else goPrev();
   }
 
   const indexLabel = `${String(activeIdx + 1).padStart(2, '0')} / ${String(spotlight.length).padStart(2, '0')}`;
@@ -118,7 +133,11 @@ export default function Hero({
           </figure>
 
           {activeMoto && (
-            <div className="hero-v2-unit">
+            <div
+              className="hero-v2-unit"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
               <div className="hero-v2-unit-top">
                 <span className="hero-v2-unit-cat">
                   {activeMoto.category} · {activeMoto.engineCc}

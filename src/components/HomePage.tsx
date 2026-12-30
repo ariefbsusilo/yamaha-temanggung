@@ -29,6 +29,8 @@ interface HomePageProps {
   onSelectMotorcycle: (moto: Motorcycle) => void;
   onUsePromo: (promo: Promotion) => void;
   onSimulateCredit: (moto: Motorcycle) => void;
+  onOpenMatcher: () => void;
+  onNotify: (message: string) => void;
 }
 
 type BudgetRangeId = 'all' | 'under-800' | '800-1200' | '1200-1800' | 'over-1800';
@@ -56,6 +58,8 @@ export default function HomePage({
   onSelectMotorcycle,
   onUsePromo,
   onSimulateCredit,
+  onOpenMatcher,
+  onNotify,
 }: HomePageProps) {
   const [selectedCat, setSelectedCat] = useState<'ALL' | MotorcycleCategory>('ALL');
   const [budgetId, setBudgetId] = useState<BudgetRangeId>('all');
@@ -114,6 +118,7 @@ export default function HomePage({
   function handleCopyCode(code: string) {
     navigator.clipboard?.writeText(code).catch(() => {});
     setCopiedCode(code);
+    onNotify(`Kode promo ${code} disalin`);
     window.setTimeout(() => {
       setCopiedCode((prev) => (prev === code ? null : prev));
     }, 1800);
@@ -139,9 +144,19 @@ export default function HomePage({
                 {defaultLeasing.name}.
               </p>
             </div>
-            <a href="#/motor" className="plain-link">
-              Semua model ({motorcycles.length})
-            </a>
+            <div className="finder-head-actions">
+              <button
+                type="button"
+                id="open-matcher-btn"
+                className="btn btn-dark btn-sm"
+                onClick={onOpenMatcher}
+              >
+                Bantu saya pilih
+              </button>
+              <a href="#/motor" className="plain-link">
+                Semua model ({motorcycles.length})
+              </a>
+            </div>
           </div>
 
           <div className="finder-controls finder-controls-v3">

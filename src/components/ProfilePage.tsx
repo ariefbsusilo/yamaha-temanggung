@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Mail, MessageCircle, Star, X } from 'lucide-react';
 import BranchRouteMap from './BranchRouteMap';
 import HeritageSection from './HeritageSection';
@@ -48,6 +48,7 @@ export default function ProfilePage({
   const [activeChapter, setActiveChapter] = useState<ProfileSectionId>(
     scrollTarget || 'tentang'
   );
+  const lightboxTouchX = useRef<number | null>(null);
 
   const hasHistory = Boolean(
     settings.foundedYear?.trim() ||
@@ -608,7 +609,25 @@ export default function ProfilePage({
               <X size={20} />
             </button>
 
-            <div className="lightbox-media">
+            <div
+              className="lightbox-media"
+              onTouchStart={(e) => {
+                lightboxTouchX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (lightboxTouchX.current === null) return;
+                const delta =
+                  (e.changedTouches[0]?.clientX ?? lightboxTouchX.current) -
+                  lightboxTouchX.current;
+                lightboxTouchX.current = null;
+                if (Math.abs(delta) < 42) return;
+                setLightboxIdx(
+                  delta < 0
+                    ? (lightboxIdx + 1) % filteredGallery.length
+                    : (lightboxIdx - 1 + filteredGallery.length) % filteredGallery.length
+                );
+              }}
+            >
               <button
                 type="button"
                 className="lightbox-nav prev"

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, Menu, Settings, X } from 'lucide-react';
+import { Heart, Menu, Search, Settings, X } from 'lucide-react';
 import type { DealerSettings } from '../types';
 
 export type NavRouteId = 'home' | 'motor' | 'sparepart' | 'servis' | 'kredit' | 'profil';
@@ -9,6 +9,7 @@ interface NavbarProps {
   activeRoute: NavRouteId;
   favoritesCount: number;
   inquiriesCount: number;
+  onOpenSearch: () => void;
   onOpenFavorites: () => void;
   onOpenTestRide: () => void;
 }
@@ -48,6 +49,7 @@ export default function Navbar({
   activeRoute,
   favoritesCount,
   inquiriesCount,
+  onOpenSearch,
   onOpenFavorites,
   onOpenTestRide,
 }: NavbarProps) {
@@ -81,6 +83,17 @@ export default function Navbar({
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            id="nav-search-btn"
+            className="nav-icon-btn nav-icon-compact"
+            onClick={onOpenSearch}
+            aria-label="Cari motor atau layanan (Ctrl+K)"
+            title="Cari cepat (Ctrl+K)"
+          >
+            <Search size={16} aria-hidden="true" />
+          </button>
+
           <button
             type="button"
             id="nav-saved-btn"
