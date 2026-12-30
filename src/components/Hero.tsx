@@ -52,10 +52,12 @@ export default function Hero({
     setActiveIdx((prev) => (prev + 1) % spotlight.length);
   }
 
+  const indexLabel = `${String(activeIdx + 1).padStart(2, '0')} / ${String(spotlight.length).padStart(2, '0')}`;
+
   return (
     <section id="beranda" className="hero-v2">
       <div className="container hero-v2-grid">
-        {/* Left — concrete local proposition */}
+        {/* Left — architectural editorial proposition */}
         <div className="hero-v2-copy">
           <p className="hero-v2-location">
             {settings.dealerName} · Temanggung Kota, Ngadirejo &amp; Kandangan
@@ -65,7 +67,7 @@ export default function Hero({
           </h1>
           <p className="hero-v2-lead">
             {settings.heroDescription ||
-              `Dealer resmi 3S dan bengkel garansi ${settings.yacsCode || 'YACS 09059'}. Cek harga, hitung cicilan, booking servis atau SKY, lalu langsung chat WhatsApp tanpa ribet.`}
+              `Dealer resmi 3S dan bengkel garansi ${settings.yacsCode || 'YACS 09059'}. Cek harga, hitung cicilan, booking servis atau SKY, lalu langsung chat WhatsApp.`}
           </p>
 
           <div className="hero-v2-ctas">
@@ -76,7 +78,7 @@ export default function Hero({
               id="hero-wa-cta"
               className="btn btn-primary btn-lg"
             >
-              <MessageCircle size={18} aria-hidden="true" />
+              <MessageCircle size={17} aria-hidden="true" />
               Chat WhatsApp
             </a>
             <a
@@ -102,7 +104,7 @@ export default function Hero({
           </dl>
         </div>
 
-        {/* Right — real portrait photo side-by-side with unstretched featured unit */}
+        {/* Right — clean unboxed showroom portrait paired with studio motorcycle plinth */}
         <div className="hero-v2-visuals">
           <figure className="hero-v2-portrait">
             <img
@@ -122,6 +124,9 @@ export default function Hero({
                   {activeMoto.category} · {activeMoto.engineCc}
                 </span>
                 <div className="hero-v2-pager">
+                  <span className="hero-v2-count tabular" aria-hidden="true">
+                    {indexLabel}
+                  </span>
                   <button
                     type="button"
                     className="hero-v2-arrow"
@@ -141,6 +146,13 @@ export default function Hero({
                 </div>
               </div>
 
+              <div className="hero-v2-progress-track" aria-hidden="true">
+                <span
+                  className="hero-v2-progress-fill"
+                  style={{ width: `${((activeIdx + 1) / spotlight.length) * 100}%` }}
+                />
+              </div>
+
               <button
                 type="button"
                 className="hero-v2-bike-btn"
@@ -158,6 +170,7 @@ export default function Hero({
                     if (img.src !== activeMoto.image) img.src = activeMoto.image;
                   }}
                 />
+                <span className="hero-v2-floor-shadow" aria-hidden="true" />
               </button>
 
               <div className="hero-v2-unit-info">

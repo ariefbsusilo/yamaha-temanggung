@@ -45,6 +45,9 @@ export default function ProfilePage({
 }: ProfilePageProps) {
   const [galleryCat, setGalleryCat] = useState<'ALL' | GalleryCategory>('ALL');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeChapter, setActiveChapter] = useState<ProfileSectionId>(
+    scrollTarget || 'tentang'
+  );
 
   const hasHistory = Boolean(
     settings.foundedYear?.trim() ||
@@ -68,6 +71,44 @@ export default function ProfilePage({
         : gallery.filter((item) => item.category === galleryCat),
     [gallery, galleryCat]
   );
+
+  useEffect(() => {
+    if (scrollTarget) setActiveChapter(scrollTarget);
+  }, [scrollTarget]);
+
+  useEffect(() => {
+    const ids: ProfileSectionId[] = [
+      'tentang',
+      'galeri',
+      'tim',
+      'cabang',
+      'sertifikasi',
+      'warisan',
+      'armada',
+      'ulasan',
+    ];
+    const elements = ids
+      .map((id) => ({ id, el: document.getElementById(`profil-${id}`) }))
+      .filter((item): item is { id: ProfileSectionId; el: HTMLElement } => Boolean(item.el));
+
+    if (elements.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          const hit = visible[0].target.id.replace('profil-', '') as ProfileSectionId;
+          setActiveChapter(hit);
+        }
+      },
+      { rootMargin: '-130px 0px -55% 0px', threshold: 0.05 }
+    );
+
+    elements.forEach(({ el }) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [gallery.length, team.length, branches.length, heritage.length, reviews.length, hasFleet]);
 
   // Smoothly scroll to section when legacy hash routes (#/cabang, #/galeri, #/tim, etc.) open #/profil
   useEffect(() => {
@@ -152,8 +193,12 @@ export default function ProfilePage({
               <button
                 key={item.id}
                 type="button"
-                className={`profile-jump-btn ${scrollTarget === item.id ? 'active' : ''}`}
-                onClick={() => scrollToSection(item.id)}
+                className={`profile-jump-btn ${activeChapter === item.id ? 'active' : ''}`}
+                aria-current={activeChapter === item.id ? 'true' : undefined}
+                onClick={() => {
+                  setActiveChapter(item.id);
+                  scrollToSection(item.id);
+                }}
               >
                 {item.label}
               </button>

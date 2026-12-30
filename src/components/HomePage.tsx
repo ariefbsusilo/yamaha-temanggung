@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MessageCircle, Star } from 'lucide-react';
+import { Check, Copy, MessageCircle, Star } from 'lucide-react';
 import BranchRouteMap from './BranchRouteMap';
 import Hero from './Hero';
 import {
@@ -59,6 +59,7 @@ export default function HomePage({
 }: HomePageProps) {
   const [selectedCat, setSelectedCat] = useState<'ALL' | MotorcycleCategory>('ALL');
   const [budgetId, setBudgetId] = useState<BudgetRangeId>('all');
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const activePromotions = useMemo(
     () => getActivePromotions(promotions),
@@ -94,7 +95,6 @@ export default function HomePage({
     `Halo Bengkel Resmi ${settings.dealerName} (${settings.yacsCode || 'YACS 09059'}), saya ingin tanya jadwal servis, layanan SKY, atau stok spare part Yamaha.`
   );
 
-  // Strictly verifiable stats only — derived from live JSON or admin-entered verifiedStats
   const verifiedFacts = useMemo(() => {
     if (settings.verifiedStats && settings.verifiedStats.length > 0) {
       return settings.verifiedStats;
@@ -111,61 +111,66 @@ export default function HomePage({
 
   const displayMotos = filteredMotos.slice(0, 6);
 
+  function handleCopyCode(code: string) {
+    navigator.clipboard?.writeText(code).catch(() => {});
+    setCopiedCode(code);
+    window.setTimeout(() => {
+      setCopiedCode((prev) => (prev === code ? null : prev));
+    }, 1800);
+  }
+
   return (
     <>
-      {/* 1. Hero — concrete Temanggung message + real portrait & unstretched unit */}
+      {/* 1. Hero — concrete Temanggung message + real portrait & studio plinth */}
       <Hero
         settings={settings}
         motorcycles={motorcycles}
         onSelectMotorcycle={onSelectMotorcycle}
       />
 
-      {/* 2. Pencari Motor — kategori & budget cicilan/bulan */}
+      {/* 2. Pencari Motor — underline category tabs + open gallery cards */}
       <section id="pencari-motor" className="section landing-band">
         <div className="container">
           <div className="landing-head">
             <div>
               <h2 className="section-title">Cari motor sesuai kebutuhan &amp; cicilan</h2>
               <p className="landing-sub">
-                Estimasi cicilan dihitung untuk tenor 35 bulan dengan DP minimum melalui{' '}
+                Estimasi cicilan tenor 35 bulan dengan DP minimum melalui{' '}
                 {defaultLeasing.name}.
               </p>
             </div>
             <a href="#/motor" className="plain-link">
-              Lihat katalog lengkap ({motorcycles.length})
+              Semua model ({motorcycles.length})
             </a>
           </div>
 
-          <div className="finder-controls">
-            <div className="finder-group">
-              <span className="finder-label">Kategori</span>
-              <div className="finder-chips" role="tablist" aria-label="Pilih kategori motor">
+          <div className="finder-controls finder-controls-v3">
+            <div className="finder-underline-bar" role="tablist" aria-label="Pilih kategori motor">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCat === 'ALL'}
+                className={`finder-tab-line ${selectedCat === 'ALL' ? 'active' : ''}`}
+                onClick={() => setSelectedCat('ALL')}
+              >
+                Semua
+              </button>
+              {CATEGORY_OPTIONS.map((cat) => (
                 <button
+                  key={cat}
                   type="button"
                   role="tab"
-                  aria-selected={selectedCat === 'ALL'}
-                  className={`finder-chip ${selectedCat === 'ALL' ? 'active' : ''}`}
-                  onClick={() => setSelectedCat('ALL')}
+                  aria-selected={selectedCat === cat}
+                  className={`finder-tab-line ${selectedCat === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCat(cat)}
                 >
-                  Semua
+                  {cat}
                 </button>
-                {CATEGORY_OPTIONS.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedCat === cat}
-                    className={`finder-chip ${selectedCat === cat ? 'active' : ''}`}
-                    onClick={() => setSelectedCat(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+              ))}
             </div>
 
-            <div className="finder-group">
-              <span className="finder-label">Budget cicilan / bulan</span>
+            <div className="finder-budget-row">
+              <span className="finder-label">Budget per bulan</span>
               <div className="finder-chips" role="tablist" aria-label="Pilih kisaran cicilan">
                 {BUDGET_RANGES.map((range) => (
                   <button
@@ -200,7 +205,7 @@ export default function HomePage({
           ) : (
             <div className="finder-results mobile-snap-row">
               {displayMotos.map(({ moto, estMonthly }) => (
-                <article key={moto.id} className="finder-row-card">
+                <article key={moto.id} className="finder-gallery-card">
                   <button
                     type="button"
                     className="finder-img-wrap"
@@ -215,7 +220,7 @@ export default function HomePage({
                       loading="lazy"
                     />
                   </button>
-                  <div className="finder-body">
+                  <div className="finder-gallery-body">
                     <div className="finder-title-line">
                       <h3>
                         <button
@@ -235,14 +240,14 @@ export default function HomePage({
                     <div className="finder-actions">
                       <button
                         type="button"
-                        className="btn btn-outline btn-sm"
+                        className="plain-link-subtle"
                         onClick={() => onSelectMotorcycle(moto)}
                       >
                         Spesifikasi
                       </button>
                       <button
                         type="button"
-                        className="btn btn-link-sm"
+                        className="btn-link-sm"
                         onClick={() => onSimulateCredit(moto)}
                       >
                         Hitung cicilan
@@ -258,14 +263,14 @@ export default function HomePage({
             <p className="finder-more-note">
               Menampilkan {displayMotos.length} dari {filteredMotos.length} unit yang cocok.{' '}
               <a href="#/motor" className="plain-link">
-                Buka semua di halaman Motor
+                Buka katalog lengkap
               </a>
             </p>
           )}
         </div>
       </section>
 
-      {/* 3. Promo aktif — otomatis tersembunyi jika seluruh promo sudah kedaluwarsa */}
+      {/* 3. Promo aktif — 3-column architectural ledger with one-tap copy code */}
       {activePromotions.length > 0 && (
         <section id="promo-aktif" className="section section-white landing-band">
           <div className="container">
@@ -273,7 +278,7 @@ export default function HomePage({
               <div>
                 <h2 className="section-title">Promo aktif saat ini</h2>
                 <p className="landing-sub">
-                  Program yang sudah melewati tanggal berlaku otomatis tidak ditampilkan.
+                  Program yang sudah melewati masa berlaku otomatis disembunyikan.
                 </p>
               </div>
               <a href="#/kredit/promo" className="plain-link">
@@ -282,33 +287,52 @@ export default function HomePage({
             </div>
 
             <div className="promo-ledger">
-              {activePromotions.map((promo) => (
-                <article key={promo.id} className="promo-ledger-row">
-                  <div className="promo-ledger-main">
-                    <h3>{promo.title}</h3>
-                    <p>{promo.subtitle}</p>
-                    <span className="promo-ledger-meta tabular">
-                      {promo.discountLabel} · Kode {promo.promoCode} · s/d {promo.validUntil}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
-                    onClick={() => onUsePromo(promo)}
-                  >
-                    Pakai di simulasi
-                  </button>
-                </article>
-              ))}
+              {activePromotions.map((promo) => {
+                const isCopied = copiedCode === promo.promoCode;
+                return (
+                  <article key={promo.id} className="promo-ledger-row promo-ledger-v3">
+                    <div className="promo-ledger-figure tabular">
+                      {promo.discountLabel}
+                    </div>
+                    <div className="promo-ledger-main">
+                      <h3>{promo.title}</h3>
+                      <p>{promo.subtitle}</p>
+                      <div className="promo-ledger-meta-row">
+                        <span className="promo-ledger-valid tabular">
+                          Berlaku s/d {promo.validUntil}
+                        </span>
+                        <button
+                          type="button"
+                          className={`promo-copy-btn ${isCopied ? 'copied' : ''}`}
+                          onClick={() => handleCopyCode(promo.promoCode)}
+                          aria-label={`Salin kode promo ${promo.promoCode}`}
+                        >
+                          {isCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                          <span className="tabular">{isCopied ? 'Tersalin' : promo.promoCode}</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="promo-ledger-cta">
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => onUsePromo(promo)}
+                      >
+                        Pakai di simulasi
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Servis & spare part — foto bengkel asli */}
+      {/* 4. Servis & spare part — staggered print-magazine real photo pair */}
       <section id="servis-sparepart" className="section landing-band">
-        <div className="container service-split-v2">
-          <div className="service-split-photos">
+        <div className="container service-split-v2 service-split-v3">
+          <div className="service-split-photos service-photos-stagger">
             <figure className="service-main-photo">
               <img
                 src={settings.workshopImage}
@@ -317,6 +341,7 @@ export default function HomePage({
                 height={480}
                 loading="lazy"
               />
+              <figcaption>Area servis &amp; pit resmi pusat</figcaption>
             </figure>
             <figure className="service-side-photo">
               <img
@@ -326,6 +351,7 @@ export default function HomePage({
                 height={400}
                 loading="lazy"
               />
+              <figcaption>Oli Yamalube &amp; YGP</figcaption>
             </figure>
           </div>
 
@@ -333,23 +359,22 @@ export default function HomePage({
             <h2 className="section-title">
               Servis resmi, klaim garansi, dan spare part asli
             </h2>
-            <p className="landing-sub" style={{ maxWidth: '52ch' }}>
+            <p className="landing-sub" style={{ maxWidth: '50ch' }}>
               {settings.yacsCode ? (
                 <>
-                  Bengkel kami terdaftar sebagai <strong>{settings.yacsCode}</strong>{' '}
-                  (Yamaha Authorized Claim Shop). Ditangani mekanik resmi untuk servis
-                  berkala, layanan kunjung SKY ke rumah, serta stok oli Yamalube dan
-                  Yamaha Genuine Parts.
+                  Terdaftar resmi sebagai <strong>{settings.yacsCode}</strong> (Yamaha
+                  Authorized Claim Shop). Perawatan berkala, klaim garansi, layanan
+                  kunjung SKY, dan suku cadang original di satu tempat.
                 </>
               ) : (
-                'Ditangani mekanik resmi untuk servis berkala, layanan kunjung SKY ke rumah, serta stok oli Yamalube dan Yamaha Genuine Parts.'
+                'Perawatan berkala, klaim garansi, layanan kunjung SKY, dan suku cadang original di satu tempat.'
               )}
             </p>
 
-            <ul className="service-plain-list">
-              <li>Servis berkala / KSG dengan booking jadwal agar tidak menunggu lama</li>
+            <ul className="service-ruled-list">
+              <li>Servis berkala / KSG dengan booking jadwal agar tanpa antre panjang</li>
               <li>Klaim garansi resmi dan pengecekan injeksi di bengkel pusat</li>
-              <li>Layanan kunjung SKY untuk area Kabupaten Temanggung</li>
+              <li>Layanan kunjung SKY ke rumah atau kantor wilayah Temanggung</li>
               <li>Stok fast moving, CVT, kampas rem, ban, aki, dan oli Yamalube asli</li>
             </ul>
 
@@ -374,22 +399,22 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 5. Peta cabang — elemen khas interaktif Sindoro–Sumbing */}
+      {/* 5. Peta cabang — Sindoro–Sumbing topographic interactive map */}
       <section id="peta-cabang" className="section section-white landing-band">
         <div className="container">
           <BranchRouteMap branches={branches} settings={settings} />
         </div>
       </section>
 
-      {/* 6. Ulasan & angka yang bisa diverifikasi */}
+      {/* 6. Fakta terverifikasi & ulasan — sculptural dark editorial closing band */}
       <section id="ulasan-fakta" className="section section-dark landing-band">
         <div className="container">
-          <div className="verified-strip">
+          <div className="verified-strip verified-strip-v3">
             <div className="verified-lead">
               <h2 className="section-title">Fakta dealer &amp; cerita pelanggan</h2>
               <p className="verified-note">
-                Hanya angka yang bersumber langsung dari data katalog, jaringan cabang, dan
-                status resmi bengkel.
+                Angka di samping ditarik langsung dari katalog aktif, daftar cabang resmi,
+                dan status bengkel terverifikasi.
               </p>
               {settings.googleReviewsUrl && (
                 <a
@@ -403,7 +428,7 @@ export default function HomePage({
               )}
             </div>
 
-            <dl className="verified-metrics">
+            <dl className="verified-metrics verified-metrics-v3">
               {verifiedFacts.map((item, idx) => (
                 <div key={`${item.label}-${idx}`}>
                   <dt className="tabular">{item.value}</dt>
@@ -414,7 +439,7 @@ export default function HomePage({
           </div>
 
           {reviews.length > 0 && (
-            <div className="reviews-editorial-row">
+            <div className="reviews-editorial-row reviews-editorial-v3">
               {reviews.slice(0, 3).map((rev) => (
                 <article key={rev.id} className="review-editorial-item">
                   <div
