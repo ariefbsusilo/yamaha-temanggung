@@ -44,7 +44,7 @@ export default function Hero({
       },
       {
         src: './images/dealer/counter-servis-yacs.webp',
-        label: settings.yacsCode || 'Garansi',
+        label: 'Garansi',
         caption: settings.yacsCode
           ? `Layanan garansi ${settings.yacsCode}`
           : 'Counter layanan servis & garansi',
@@ -325,8 +325,7 @@ export default function Hero({
                         {activeMoto.priceLabel || 'Mulai'} {formatRupiah(activeMoto.otrPrice)}
                         {estMonthly > 0 && (
                           <span className="hero-stage-installment">
-                            {' '}
-                            · ± {formatRupiah(estMonthly)}/bln
+                            Cicilan ± {formatRupiah(estMonthly)}/bln
                           </span>
                         )}
                       </p>

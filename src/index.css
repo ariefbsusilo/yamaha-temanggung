@@ -7612,7 +7612,7 @@ a {
 .hero-immersive {
   position: relative;
   overflow: hidden;
-  padding: 40px 0 28px;
+  padding: 26px 0 22px;
   background: #0e1013;
 }
 
@@ -7636,13 +7636,22 @@ a {
 .hero-immersive-grid {
   align-items: stretch;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 36px;
+  gap: 32px;
 }
 
 .hero-parallax-copy {
   transform: translate3d(0, calc(var(--hero-shift, 0px) * -0.45), 0);
   will-change: transform;
-  padding-top: 10px;
+  padding-top: 6px;
+}
+
+.hero-immersive .hero-v2-copy {
+  gap: 16px;
+}
+
+.hero-immersive .hero-v2-facts {
+  margin-top: 6px;
+  padding-top: 14px;
 }
 
 .hero-loc-dot {
@@ -7659,14 +7668,14 @@ a {
 .hero-immersive-title {
   font-variation-settings: 'wdth' 116;
   font-weight: 700;
-  font-size: clamp(32px, 3.85vw, 50px);
-  line-height: 1.04;
+  font-size: clamp(30px, 3.5vw, 45px);
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
 .hero-immersive-visuals {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   gap: 14px;
   min-width: 0;
   align-items: stretch;
@@ -7676,7 +7685,7 @@ a {
 .hero-scene-frame {
   position: relative;
   min-width: 0;
-  min-height: 390px;
+  min-height: 318px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
@@ -7702,7 +7711,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 40px 12px 12px;
+  padding: 36px 12px 11px;
   background: linear-gradient(to top, rgba(14, 16, 19, 0.92) 0%, rgba(14, 16, 19, 0.56) 62%, transparent 100%);
   color: #f7f8fa;
   font-size: 12px;
@@ -7711,8 +7720,8 @@ a {
 
 .hero-scene-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
 }
 
 .hero-scene-dot {
@@ -7723,8 +7732,9 @@ a {
   font-size: 11px;
   font-weight: 600;
   min-height: 24px;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -7760,25 +7770,25 @@ a {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 16px 18px 10px;
+  padding: 13px 16px 8px;
   background: radial-gradient(
     circle at 52% 48%,
     #ffffff 18%,
     color-mix(in srgb, var(--unit-tint) 11%, #eef1f5) 100%
   );
   flex: 1;
-  min-height: 260px;
+  min-height: 224px;
   transition: background 0.45s ease;
 }
 
 .hero-stage-bike-btn {
-  padding: 12px 6px 10px;
+  padding: 6px 6px 8px;
   margin-top: auto;
   margin-bottom: auto;
 }
 
 .hero-stage-bike-img {
-  max-height: 235px;
+  max-height: 202px;
   width: 100%;
   object-fit: contain;
   transform: translate3d(var(--px), var(--py), 0);
@@ -7792,20 +7802,20 @@ a {
 
 .hero-stage-shadow {
   width: 66%;
-  height: 14px;
-  margin-top: -12px;
+  height: 12px;
+  margin-top: -10px;
   background: radial-gradient(ellipse at center, rgba(14, 16, 19, 0.22) 0%, rgba(14, 16, 19, 0) 74%);
   transform: translate3d(calc(var(--px) * -0.4), 0, 0);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-stage-meta {
-  padding: 14px 18px 16px;
+  padding: 12px 16px 13px;
   background: #ffffff;
   border-top: 1px solid rgba(14, 16, 19, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-stage-meta .hero-v2-unit-info {
@@ -7816,8 +7826,12 @@ a {
 }
 
 .hero-stage-installment {
+  display: block;
+  margin-top: 1px;
   color: var(--team-blue);
+  font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .hero-stage-links {
@@ -7852,7 +7866,7 @@ a {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  margin-top: 32px;
+  margin-top: 20px;
   padding-top: 4px;
 }
 
