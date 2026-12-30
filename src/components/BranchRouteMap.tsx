@@ -255,7 +255,7 @@ export default function BranchRouteMap({
                   transform={`translate(${node.x}, ${node.y})`}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${node.branch.district}${node.isHq && settings.yacsCode ? ` Pusat ${settings.yacsCode}` : ''} — ${node.branch.name}`}
+                  aria-label={`${node.branch.district}${node.isHq && settings.yacsCode ? ` Pusat · ${settings.yacsCode}` : ''} — ${node.branch.name}`}
                   aria-pressed={isSelected}
                   className="map-node"
                   onClick={() => setSelectedId(node.branch.id)}

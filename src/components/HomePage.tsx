@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Check, Copy, MessageCircle, Star } from 'lucide-react';
 import BranchRouteMap from './BranchRouteMap';
 import Hero from './Hero';
@@ -276,7 +276,8 @@ export default function HomePage({
                 const miniColors = (moto.colors || []).slice(0, 5);
                 const selectedColorIdx = activeColors[moto.id] ?? 0;
                 const chosenColor = miniColors[selectedColorIdx] || miniColors[0];
-                const cardImg = chosenColor?.image || moto.image;
+                const cardImg =
+                  selectedColorIdx === 0 ? moto.image : chosenColor?.image || moto.image;
 
                 return (
                   <article key={moto.id} className="finder-gallery-card">
@@ -325,7 +326,7 @@ export default function HomePage({
                                 key={`${moto.id}-${col.name}-${idx}`}
                                 type="button"
                                 className={`mini-swatch ${idx === selectedColorIdx ? 'active' : ''}`}
-                                style={{ backgroundColor: col.hex }}
+                                style={{ '--swatch-hex': col.hex } as CSSProperties}
                                 title={col.name}
                                 aria-label={`Warna ${col.name}`}
                                 aria-pressed={idx === selectedColorIdx}
