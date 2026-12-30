@@ -8344,6 +8344,18 @@ a {
   }
 }
 
+@media (min-width: 1024px) {
+  .wa-fab {
+    transition: opacity 0.24s ease, transform 0.24s ease, background 0.18s ease;
+  }
+
+  body[data-hero-top='true'] .wa-fab {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-parallax-copy,
   .hero-scene-frame,

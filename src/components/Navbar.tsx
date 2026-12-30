@@ -74,6 +74,8 @@ export default function Navbar({
       } else {
         document.documentElement.style.setProperty('--hero-shift', '0px');
       }
+      document.body.dataset.heroTop =
+        activeRoute === 'home' && scrollTop < 260 ? 'true' : 'false';
     };
     const onScroll = () => {
       if (!ticking) {
@@ -87,6 +89,7 @@ export default function Navbar({
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      document.body.dataset.heroTop = 'false';
     };
   }, [activeRoute]);
 
